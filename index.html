@@ -1,659 +1,660 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
- <meta charset="UTF-8" />
- <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
- <meta name="apple-mobile-web-app-capable" content="yes" />
- <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
- <meta name="theme-color" content="#0f172a" />
- <meta name="mobile-web-app-capable" content="yes" />
- <meta name="application-name" content="瑪奇M符文模擬器" />
- <meta name="apple-mobile-web-app-title" content="瑪奇M符文模擬器" />
- <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%2338bdf8' stroke-width='16'/%3E%3Ctext x='256' y='235' font-size='135' font-weight='bold' text-anchor='middle' fill='%23f59e0b' font-family='sans-serif'%3ES1%3C/text%3E%3Ctext x='256' y='370' font-size='95' font-weight='bold' text-anchor='middle' fill='%23f8fafc' font-family='sans-serif'%3E%E7%AC%A6%E6%96%87%3C/text%3E%3C/svg%3E" />
- <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Ctext x='256' y='235' font-size='135' font-weight='bold' text-anchor='middle' fill='%23f59e0b' font-family='sans-serif'%3ES1%3C/text%3E%3Ctext x='256' y='370' font-size='95' font-weight='bold' text-anchor='middle' fill='%23f8fafc' font-family='sans-serif'%3E%E7%AC%A6%E6%96%87%3C/text%3E%3C/svg%3E" />
- <link rel="manifest" id="pwa-manifest" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="application-name" content="瑪奇M符文模擬器" />
+  <meta name="apple-mobile-web-app-title" content="瑪奇M符文模擬器" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%2338bdf8' stroke-width='16'/%3E%3Ctext x='256' y='235' font-size='135' font-weight='bold' text-anchor='middle' fill='%23f59e0b' font-family='sans-serif'%3ES1%3C/text%3E%3Ctext x='256' y='370' font-size='95' font-weight='bold' text-anchor='middle' fill='%23f8fafc' font-family='sans-serif'%3E%E7%AC%A6%E6%96%87%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Ctext x='256' y='235' font-size='135' font-weight='bold' text-anchor='middle' fill='%23f59e0b' font-family='sans-serif'%3ES1%3C/text%3E%3Ctext x='256' y='370' font-size='95' font-weight='bold' text-anchor='middle' fill='%23f8fafc' font-family='sans-serif'%3E%E7%AC%A6%E6%96%87%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" id="pwa-manifest" />
 
- <title>瑪奇M S1 符文配裝模擬器</title>
- <style>
- :root {
- --bg: #0f172a;
- --card: #1e293b;
- --card-hover: #273549;
- --border: #334155;
- --text: #f8fafc;
- --muted: #94a3b8;
- --primary: #38bdf8;
- --mythic: #f59e0b;
- --legend: #fb923c;
- --danger: #ef4444;
- --danger-bg: rgba(239, 68, 68, 0.15);
- --warn: #eab308;
- --warn-bg: rgba(234, 179, 8, 0.15);
- --ok: #22c55e;
- }
- * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
- body {
- margin: 0; padding: 0;
- font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
- background: var(--bg); color: var(--text);
- padding-bottom: 84px;
- }
- header {
- position: sticky; top: 0; z-index: 20;
- background: rgba(15, 23, 42, 0.94); backdrop-filter: blur(10px);
- border-bottom: 1px solid var(--border);
- padding: 12px 16px;
- display: flex; justify-content: space-between; align-items: center;
- }
- header h1 { font-size: 16px; margin: 0; font-weight: 700; letter-spacing: 0.5px; }
- .badge-s1 {
- background: linear-gradient(135deg, #f59e0b, #ea580c);
- color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 6px; margin-left: 6px;
- }
- .container { max-width: 720px; margin: 0 auto; padding: 14px; }
- .card {
- background: var(--card); border: 1px solid var(--border);
- border-radius: 14px; padding: 14px; margin-bottom: 14px;
- }
- .card-title {
- font-size: 13px; color: var(--muted); font-weight: 600;
- margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
- }
- select, input, button {
- font-family: inherit; font-size: 14px; border-radius: 10px;
- border: 1px solid var(--border); background: #0f172a; color: var(--text);
- padding: 10px 12px; width: 100%;
- }
- select:focus, input:focus { outline: none; border-color: var(--primary); }
- .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
- .preset-bar {
- display: flex; gap: 6px; margin-bottom: 10px;
- }
- .preset-btn {
- flex: 1; padding: 8px 6px; font-size: 13px; font-weight: 600;
- background: #0f172a; border: 1px solid var(--border); color: var(--muted);
- cursor: pointer; transition: all 0.15s;
- }
- .preset-btn.active {
- background: rgba(56, 189, 248, 0.18); border-color: var(--primary); color: var(--primary);
- }
- .slot-item {
- background: #0f172a; border: 1px solid var(--border);
- border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
- transition: border-color 0.2s;
- }
- .slot-item.error { border-color: var(--danger); background: var(--danger-bg); }
- .slot-item.warning { border-color: var(--warn); background: var(--warn-bg); }
- .slot-header {
- display: flex; justify-content: space-between; align-items: center;
- margin-bottom: 6px; font-size: 12px; color: var(--muted);
- }
- .tag {
- font-size: 11px; padding: 2px 6px; border-radius: 5px; font-weight: 600;
- }
- .tag-mythic { background: rgba(245, 158, 11, 0.2); color: var(--mythic); }
- .tag-legend { background: rgba(251, 146, 60, 0.2); color: var(--legend); }
- .tag-unique { background: rgba(56, 189, 248, 0.15); color: var(--primary); margin-left: 4px; }
- .rune-desc { font-size: 12px; color: #cbd5e1; margin-top: 6px; line-height: 1.45; }
- .alert-box {
- border-radius: 10px; padding: 10px 12px; margin-bottom: 8px;
- font-size: 13px; line-height: 1.45; display: flex; gap: 8px; align-items: flex-start;
- }
- .alert-danger { background: var(--danger-bg); border: 1px solid var(--danger); color: #fecaca; }
- .alert-warn { background: var(--warn-bg); border: 1px solid var(--warn); color: #fef08a; }
- .alert-ok { background: rgba(34, 197, 94, 0.12); border: 1px solid var(--ok); color: #bbf7d0; }
- .stat-grid {
- display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
- }
- .stat-box {
- background: #0f172a; border: 1px solid var(--border);
- border-radius: 10px; padding: 10px;
- }
- .stat-label { font-size: 11px; color: var(--muted); }
- .stat-val { font-size: 17px; font-weight: 700; color: var(--primary); margin-top: 2px; }
- .effect-list { list-style: none; padding: 0; margin: 8px 0 0 0; }
- .effect-list li {
- font-size: 13px; padding: 7px 10px; background: #0f172a;
- border-left: 3px solid var(--primary); border-radius: 6px; margin-bottom: 6px;
- }
- .effect-list li.ignored {
- border-left-color: var(--danger); opacity: 0.55; text-decoration: line-through;
- }
- .chart-group { margin-bottom: 14px; }
- .chart-label {
- font-size: 12px; color: #cbd5e1; margin-bottom: 5px;
- display: flex; justify-content: space-between;
- }
- .bar-row {
- display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 11px;
- }
- .bar-tag { width: 42px; color: var(--muted); font-weight: 600; }
- .bar-track {
- flex: 1; height: 14px; background: #0f172a; border-radius: 7px; overflow: hidden;
- border: 1px solid #1e293b;
- }
- .bar-fill { height: 100%; border-radius: 7px; transition: width 0.3s ease; }
- .fill-a { background: linear-gradient(90deg, #0284c7, #38bdf8); }
- .fill-b { background: linear-gradient(90deg, #d97706, #fbbf24); }
- .fill-c { background: linear-gradient(90deg, #059669, #34d399); }
- .bar-num { width: 54px; text-align: right; font-weight: 700; color: var(--text); }
- .tab-bar {
- position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
- background: rgba(15, 23, 42, 0.96); border-top: 1px solid var(--border);
- display: flex; justify-content: space-around; padding: 8px 0 max(8px, env(safe-area-inset-bottom));
- }
- .tab-btn {
- background: none; border: none; color: var(--muted);
- font-size: 12px; display: flex; flex-direction: column; align-items: center; gap: 3px;
- width: auto; padding: 4px 16px; cursor: pointer;
- }
- .tab-btn.active { color: var(--primary); font-weight: 700; }
- .btn-sm {
- width: auto; padding: 6px 10px; font-size: 12px; cursor: pointer;
- background: #1e293b; border-color: #475569;
- }
- .btn-accent {
- background: rgba(56, 189, 248, 0.15); border-color: var(--primary); color: var(--primary);
- }
- .hidden { display: none; }
- .info-note {
- font-size: 12px; color: #cbd5e1; background: #0f172a;
- border-radius: 10px; padding: 10px 12px; line-height: 1.55; margin-top: 10px;
- border: 1px solid var(--border);
- }
- </style>
+  <title>瑪奇M S1 符文配裝模擬器</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #273549;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --mythic: #f59e0b;
+      --legend: #fb923c;
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.15);
+      --warn: #eab308;
+      --warn-bg: rgba(234, 179, 8, 0.15);
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: var(--bg); color: var(--text);
+      padding-bottom: 84px;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(15, 23, 42, 0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    header h1 { font-size: 16px; margin: 0; font-weight: 700; letter-spacing: 0.5px; }
+    .badge-s1 {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 6px; margin-left: 6px;
+    }
+    .container { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 13px; color: var(--muted); font-weight: 600;
+      margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
+    }
+    select, input, button {
+      font-family: inherit; font-size: 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: #0f172a; color: var(--text);
+      padding: 10px 12px; width: 100%;
+    }
+    select:focus, input:focus { outline: none; border-color: var(--primary); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .preset-bar {
+      display: flex; gap: 6px; margin-bottom: 10px;
+    }
+    .preset-btn {
+      flex: 1; padding: 8px 6px; font-size: 13px; font-weight: 600;
+      background: #0f172a; border: 1px solid var(--border); color: var(--muted);
+      cursor: pointer; transition: all 0.15s;
+    }
+    .preset-btn.active {
+      background: rgba(56, 189, 248, 0.18); border-color: var(--primary); color: var(--primary);
+    }
+    .slot-item {
+      background: #0f172a; border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
+      transition: border-color 0.2s;
+    }
+    .slot-item.error { border-color: var(--danger); background: var(--danger-bg); }
+    .slot-item.warning { border-color: var(--warn); background: var(--warn-bg); }
+    .slot-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 6px; font-size: 12px; color: var(--muted);
+    }
+    .tag {
+      font-size: 11px; padding: 2px 6px; border-radius: 5px; font-weight: 600;
+    }
+    .tag-mythic { background: rgba(245, 158, 11, 0.2); color: var(--mythic); }
+    .tag-legend { background: rgba(251, 146, 60, 0.2); color: var(--legend); }
+    .tag-unique { background: rgba(56, 189, 248, 0.15); color: var(--primary); margin-left: 4px; }
+    .rune-desc { font-size: 12px; color: #cbd5e1; margin-top: 6px; line-height: 1.45; }
+    .alert-box {
+      border-radius: 10px; padding: 10px 12px; margin-bottom: 8px;
+      font-size: 13px; line-height: 1.45; display: flex; gap: 8px; align-items: flex-start;
+    }
+    .alert-danger { background: var(--danger-bg); border: 1px solid var(--danger); color: #fecaca; }
+    .alert-warn { background: var(--warn-bg); border: 1px solid var(--warn); color: #fef08a; }
+    .alert-ok { background: rgba(34, 197, 94, 0.12); border: 1px solid var(--ok); color: #bbf7d0; }
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+    }
+    .stat-box {
+      background: #0f172a; border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px;
+    }
+    .stat-label { font-size: 11px; color: var(--muted); }
+    .stat-val { font-size: 17px; font-weight: 700; color: var(--primary); margin-top: 2px; }
+    .effect-list { list-style: none; padding: 0; margin: 8px 0 0 0; }
+    .effect-list li {
+      font-size: 13px; padding: 7px 10px; background: #0f172a;
+      border-left: 3px solid var(--primary); border-radius: 6px; margin-bottom: 6px;
+    }
+    .effect-list li.ignored {
+      border-left-color: var(--danger); opacity: 0.55; text-decoration: line-through;
+    }
+    .chart-group { margin-bottom: 14px; }
+    .chart-label {
+      font-size: 12px; color: #cbd5e1; margin-bottom: 5px;
+      display: flex; justify-content: space-between;
+    }
+    .bar-row {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 11px;
+    }
+    .bar-tag { width: 42px; color: var(--muted); font-weight: 600; }
+    .bar-track {
+      flex: 1; height: 14px; background: #0f172a; border-radius: 7px; overflow: hidden;
+      border: 1px solid #1e293b;
+    }
+    .bar-fill { height: 100%; border-radius: 7px; transition: width 0.3s ease; }
+    .fill-a { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+    .fill-b { background: linear-gradient(90deg, #d97706, #fbbf24); }
+    .fill-c { background: linear-gradient(90deg, #059669, #34d399); }
+    .bar-num { width: 54px; text-align: right; font-weight: 700; color: var(--text); }
+    .tab-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: rgba(15, 23, 42, 0.96); border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around; padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+    }
+    .tab-btn {
+      background: none; border: none; color: var(--muted);
+      font-size: 12px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      width: auto; padding: 4px 16px; cursor: pointer;
+    }
+    .tab-btn.active { color: var(--primary); font-weight: 700; }
+    .btn-sm {
+      width: auto; padding: 6px 10px; font-size: 12px; cursor: pointer;
+      background: #1e293b; border-color: #475569;
+    }
+    .btn-accent {
+      background: rgba(56, 189, 248, 0.15); border-color: var(--primary); color: var(--primary);
+    }
+    .hidden { display: none; }
+    .info-note {
+      font-size: 12px; color: #cbd5e1; background: #0f172a;
+      border-radius: 10px; padding: 10px 12px; line-height: 1.55; margin-top: 10px;
+      border: 1px solid var(--border);
+    }
+  </style>
 </head>
 <body>
 
 <header>
- <div>
- <h1>瑪奇M 符文模擬器<span class="badge-s1">S1 台版實測校準版 v8.1</span></h1>
- <div style="font-size:11px; color:#94a3b8; margin-top:2px;">作者：<span style="color:#38bdf8; font-weight:600;">佛格斯殺手</span></div>
- </div>
- <div style="display:flex; gap:6px;">
- <button class="btn-sm btn-accent" onclick="applyRecommended()">推薦套裝</button>
- <button class="btn-sm" onclick="resetCurrent()">清空</button>
- </div>
+  <div>
+    <h1>瑪奇M 符文模擬器<span class="badge-s1">S1 台版實測校準版 v8.1</span></h1>
+    <div style="font-size:11px; color:#94a3b8; margin-top:2px;">作者：<span style="color:#38bdf8; font-weight:600;">佛格斯殺手</span></div>
+  </div>
+  <div style="display:flex; gap:6px;">
+    <button type="button" class="btn-sm btn-accent" onclick="applyRecommended()">推薦套裝</button>
+    <button type="button" class="btn-sm" onclick="resetCurrent()">清空</button>
+  </div>
 </header>
 
 <div class="container">
- <div id="view-builder">
- <div class="card">
- <div class="card-title">
- <span>配裝存檔槽（可自由切換比較）</span>
- <span style="font-size:11px; color:var(--primary);">自動本機存檔</span>
- </div>
- <div class="preset-bar">
- <button class="preset-btn active" id="preset-A" onclick="switchPreset('A')">套裝 A</button>
- <button class="preset-btn" id="preset-B" onclick="switchPreset('B')">套裝 B</button>
- <button class="preset-btn" id="preset-C" onclick="switchPreset('C')">套裝 C（理論頂配）</button>
- </div>
- <div class="row-2" style="margin-bottom:10px;">
- <button class="btn-sm btn-accent" style="width:100%; padding:9px; font-weight:700;" onclick="exportBuildCode()">📤 一鍵複製分享碼</button>
- <button class="btn-sm" style="width:100%; padding:9px; font-weight:700;" onclick="openImportBox()">📥 匯入朋友配置</button>
- </div>
- <div id="shareBox" class="hidden" style="background:#0f172a; border:1px solid var(--primary); border-radius:10px; padding:10px; margin-bottom:10px;">
- <div style="font-size:12px; color:#34d399; font-weight:700; margin-bottom:6px;" id="shareBoxTitle"></div>
- <textarea id="shareCodeInput" rows="4" style="width:100%; border-radius:8px; border:1px solid var(--border); background:#1e293b; color:#f8fafc; font-size:12px; padding:8px; font-family:monospace;" placeholder="請貼上朋友傳來的配置碼（MABI:...）"></textarea>
- <div id="exportBtnRow" class="row-2" style="margin-top:6px;">
- <button class="btn-sm btn-accent" style="width:100%; font-weight:700;" onclick="copyShareTextarea()">📋 一鍵全選複製</button>
- <button class="btn-sm" style="width:100%;" onclick="closeShareBox()">關閉</button>
- </div>
- <div id="importBtnRow" class="row-2 hidden" style="margin-top:6px;">
- <button class="btn-sm btn-accent" style="width:100%; font-weight:700;" onclick="importBuildCode()">✅ 確認匯入到目前套裝</button>
- <button class="btn-sm" style="width:100%;" onclick="closeShareBox()">關閉</button>
- </div>
- </div>
- <div class="row-2" style="margin-bottom:8px;">
- <div>
- <select id="jobSelect" onchange="onJobChange()">
- <optgroup label="戰士系（3職）">
- <option value="大劍戰士">戰士系 - 大劍戰士</option>
- <option value="劍術士">戰士系 - 劍術士</option>
- <option value="戰士">戰士系 - 戰士</option>
- </optgroup>
- <optgroup label="弓手系（3職）">
- <option value="弓手">弓手系 - 弓手</option>
- <option value="長弓兵">弓手系 - 長弓兵</option>
- <option value="弩手">弓手系 - 弩手</option>
- </optgroup>
- <optgroup label="魔法系（5職）">
- <option value="法師">魔法系 - 法師</option>
- <option value="火焰術士">魔法系 - 火焰術士</option>
- <option value="冰霜術士">魔法系 - 冰霜術士</option>
- <option value="電擊術士">魔法系 - 電擊術士</option>
- <option value="暗黑術士">魔法系 - 暗黑術士</option>
- </optgroup>
- <optgroup label="信仰系（3職）">
- <option value="祭司">信仰系 - 祭司</option>
- <option value="治癒師">信仰系 - 治癒師</option>
- <option value="修道士">信仰系 - 修道士</option>
- </optgroup>
- <optgroup label="吟遊系（3職）">
- <option value="吟遊詩人">吟遊系 - 吟遊詩人</option>
- <option value="舞者">吟遊系 - 舞者</option>
- <option value="樂師">吟遊系 - 樂師</option>
- </optgroup>
- <optgroup label="盜賊系（3職）">
- <option value="盜賊">盜賊系 - 盜賊</option>
- <option value="格鬥家">盜賊系 - 格鬥家</option>
- <option value="雙刀客">盜賊系 - 雙刀客</option>
- </optgroup>
- </select>
- </div>
- <div>
- <select id="conditionSelect" onchange="recalculate()">
- <option value="normal">常駐狀態計算</option>
- <option value="awakened">開啟徽章「覺醒」爆發</option>
- </select>
- </div>
- </div>
- <input type="text" id="searchInput" placeholder="🔍 搜名稱或重點（例：攻擊趴數、攻速、追擊率、暴傷、蓄力）" oninput="renderAllDropdowns()" />
- <div style="margin-top:8px;">
- <button type="button" class="btn-sm" id="advToggleBtn" style="width:100%; display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:#0f172a; border-color:#334155; color:#cbd5e1;" onclick="toggleAdvPanel()">
- <span>⚙️ 進階條件設定（<span id="advSummaryBadge" style="color:var(--primary);">Lv.1000・滿層100%・暴15%/150%</span>）</span>
- <span id="advArrow">▼</span>
- </button>
- <div id="advPanel" class="hidden" style="background:#0f172a; border:1px solid #334155; border-top:none; border-radius:0 0 10px 10px; padding:10px 12px;">
- <div class="row-2" style="margin-bottom:8px;">
- <div>
- <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">職業等級（影響《萬道水流》每50級+1%）</div>
- <input type="number" id="jobLevelInput" value="1000" min="0" max="1500" step="50" oninput="recalculate()" />
- </div>
- <div>
- <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">戰鬥疊層符文達成率（劍舞/忘卻/狂怒等）</div>
- <div class="preset-bar" style="margin:0;">
- <button type="button" class="preset-btn" id="stack-0.5" style="padding:9px 4px; font-size:12px;" onclick="setStackRatio(0.5)">50% 暖機</button>
- <button type="button" class="preset-btn" id="stack-0.8" style="padding:9px 4px; font-size:12px;" onclick="setStackRatio(0.8)">80% 實戰</button>
- <button type="button" class="preset-btn active" id="stack-1" style="padding:9px 4px; font-size:12px;" onclick="setStackRatio(1)">100% 滿層</button>
- </div>
- </div>
- </div>
- <div class="row-2">
- <div>
- <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">角色基礎面板暴擊率 %（脫符文基底）</div>
- <input type="number" id="baseCritRateInput" value="15" min="0" max="100" step="1" oninput="recalculate()" />
- </div>
- <div>
- <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">角色基礎面板暴擊傷害 %（預設 150%）</div>
- <input type="number" id="baseCritDmgInput" value="150" min="100" max="500" step="5" oninput="recalculate()" />
- </div>
- </div>
- <div style="font-size:11px; color:#94a3b8; margin-top:6px; display:flex; justify-content:space-between; align-items:center;">
- <span id="streamsPreviewText">💧 當前《萬道水流》計算：20 層（共 +35% 攻擊力）</span>
- <button type="button" class="btn-sm" style="padding:3px 8px; font-size:11px;" onclick="resetAdvSettings()">恢復預設</button>
- </div>
- </div>
- </div>
- </div>
+  <div id="view-builder">
+    <div class="card">
+      <div class="card-title">
+        <span>配裝存檔槽（可自由切換比較）</span>
+        <span style="font-size:11px; color:var(--primary);">自動本機存檔</span>
+      </div>
+      <div class="preset-bar">
+        <button type="button" class="preset-btn active" id="preset-A" onclick="switchPreset('A')">套裝 A</button>
+        <button type="button" class="preset-btn" id="preset-B" onclick="switchPreset('B')">套裝 B</button>
+        <button type="button" class="preset-btn" id="preset-C" onclick="switchPreset('C')">套裝 C（理論頂配）</button>
+      </div>
+      <div class="row-2" style="margin-bottom:10px;">
+        <button type="button" class="btn-sm btn-accent" style="width:100%; padding:9px; font-weight:700;" onclick="exportBuildCode()">📤 一鍵複製分享碼</button>
+        <button type="button" class="btn-sm" style="width:100%; padding:9px; font-weight:700;" onclick="openImportBox()">📥 匯入朋友配置</button>
+      </div>
+      <div id="shareBox" class="hidden" style="background:#0f172a; border:1px solid var(--primary); border-radius:10px; padding:10px; margin-bottom:10px;">
+        <div style="font-size:12px; color:#34d399; font-weight:700; margin-bottom:6px;" id="shareBoxTitle"></div>
+        <textarea id="shareCodeInput" rows="4" style="width:100%; border-radius:8px; border:1px solid var(--border); background:#1e293b; color:#f8fafc; font-size:12px; padding:8px; font-family:monospace;" placeholder="請貼上朋友傳來的配置碼（MABI:...）"></textarea>
+        <div id="exportBtnRow" class="row-2" style="margin-top:6px;">
+          <button type="button" class="btn-sm btn-accent" style="width:100%; font-weight:700;" onclick="copyShareTextarea()">📋 一鍵全選複製</button>
+          <button type="button" class="btn-sm" style="width:100%;" onclick="closeShareBox()">關閉</button>
+        </div>
+        <div id="importBtnRow" class="row-2 hidden" style="margin-top:6px;">
+          <button type="button" class="btn-sm btn-accent" style="width:100%; font-weight:700;" onclick="importBuildCode()">✅ 確認匯入到目前套裝</button>
+          <button type="button" class="btn-sm" style="width:100%;" onclick="closeShareBox()">關閉</button>
+        </div>
+      </div>
+      <div class="row-2" style="margin-bottom:8px;">
+        <div>
+          <select id="jobSelect" onchange="onJobChange()">
+            <optgroup label="戰士系（3職）">
+              <option value="大劍戰士">戰士系 - 大劍戰士</option>
+              <option value="劍術士">戰士系 - 劍術士</option>
+              <option value="戰士">戰士系 - 戰士</option>
+            </optgroup>
+            <optgroup label="弓手系（3職）">
+              <option value="弓手">弓手系 - 弓手</option>
+              <option value="長弓兵">弓手系 - 長弓兵</option>
+              <option value="弩手">弓手系 - 弩手</option>
+            </optgroup>
+            <optgroup label="魔法系（5職）">
+              <option value="法師">魔法系 - 法師</option>
+              <option value="火焰術士">魔法系 - 火焰術士</option>
+              <option value="冰霜術士">魔法系 - 冰霜術士</option>
+              <option value="電擊術士">魔法系 - 電擊術士</option>
+              <option value="暗黑術士">魔法系 - 暗黑術士</option>
+            </optgroup>
+            <optgroup label="信仰系（3職）">
+              <option value="祭司">信仰系 - 祭司</option>
+              <option value="治癒師">信仰系 - 治癒師</option>
+              <option value="修道士">信仰系 - 修道士</option>
+            </optgroup>
+            <optgroup label="吟遊系（3職）">
+              <option value="吟遊詩人">吟遊系 - 吟遊詩人</option>
+              <option value="舞者">吟遊系 - 舞者</option>
+              <option value="樂師">吟遊系 - 樂師</option>
+            </optgroup>
+            <optgroup label="盜賊系（3職）">
+              <option value="盜賊">盜賊系 - 盜賊</option>
+              <option value="格鬥家">盜賊系 - 格鬥家</option>
+              <option value="雙刀客">盜賊系 - 雙刀客</option>
+            </optgroup>
+          </select>
+        </div>
+        <div>
+          <select id="conditionSelect" onchange="recalculate()">
+            <option value="normal">常駐狀態計算</option>
+            <option value="awakened">開啟徽章「覺醒」爆發</option>
+          </select>
+        </div>
+      </div>
+      <input type="text" id="searchInput" placeholder="🔍 搜名稱或重點（例：攻擊趴數、攻速、追擊率、暴傷、蓄力）" oninput="renderAllDropdowns()" />
+      <div style="margin-top:8px;">
+        <button type="button" class="btn-sm" id="advToggleBtn" style="width:100%; display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:#0f172a; border-color:#334155; color:#cbd5e1;" onclick="toggleAdvPanel()">
+          <span>⚙️ 進階條件設定（<span id="advSummaryBadge" style="color:var(--primary);">Lv.1000・滿層100%・暴15%/150%</span>）</span>
+          <span id="advArrow">▼</span>
+        </button>
+        <div id="advPanel" class="hidden" style="background:#0f172a; border:1px solid #334155; border-top:none; border-radius:0 0 10px 10px; padding:10px 12px;">
+          <div class="row-2" style="margin-bottom:8px;">
+            <div>
+              <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">職業等級（影響《萬道水流》每50級+1%）</div>
+              <input type="number" id="jobLevelInput" value="1000" min="0" max="1500" step="50" oninput="recalculate()" />
+            </div>
+            <div>
+              <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">戰鬥疊層符文達成率（劍舞/忘卻/狂怒等）</div>
+              <div class="preset-bar" style="margin:0;">
+                <button type="button" class="preset-btn" id="stack-0.5" style="padding:9px 4px; font-size:12px;" onclick="setStackRatio(0.5)">50% 暖機</button>
+                <button type="button" class="preset-btn" id="stack-0.8" style="padding:9px 4px; font-size:12px;" onclick="setStackRatio(0.8)">80% 實戰</button>
+                <button type="button" class="preset-btn active" id="stack-1" style="padding:9px 4px; font-size:12px;" onclick="setStackRatio(1)">100% 滿層</button>
+              </div>
+            </div>
+          </div>
+          <div class="row-2">
+            <div>
+              <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">角色基礎面板暴擊率 %（脫符文基底）</div>
+              <input type="number" id="baseCritRateInput" value="15" min="0" max="100" step="1" oninput="recalculate()" />
+            </div>
+            <div>
+              <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">角色基礎面板暴擊傷害 %（預設 150%）</div>
+              <input type="number" id="baseCritDmgInput" value="150" min="100" max="500" step="5" oninput="recalculate()" />
+            </div>
+          </div>
+          <div style="font-size:11px; color:#94a3b8; margin-top:6px; display:flex; justify-content:space-between; align-items:center;">
+            <span id="streamsPreviewText">💧 當前《萬道水流》計算：20 層（共 +35% 攻擊力）</span>
+            <button type="button" class="btn-sm" style="padding:3px 8px; font-size:11px;" onclick="resetAdvSettings()">恢復預設</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
- <div id="alertContainer"></div>
+    <div id="alertContainer"></div>
 
- <div class="card">
- <div class="card-title">武器 & 徽章（核心乘區與覺醒）</div>
- <div id="slots-main"></div>
- </div>
+    <div class="card">
+      <div class="card-title">武器 & 徽章（核心乘區與覺醒）</div>
+      <div id="slots-main"></div>
+    </div>
 
- <div class="card">
- <div class="card-title">防具部位（5 格・自動過濾重複唯一效果）</div>
- <div id="slots-armor"></div>
- </div>
+    <div class="card">
+      <div class="card-title">防具部位（5 格・自動過濾重複唯一效果）</div>
+      <div id="slots-armor"></div>
+    </div>
 
- <div class="card">
- <div class="card-title">飾品部位（3 格・自動置頂本職專屬符文）</div>
- <div id="slots-acc"></div>
- </div>
- </div>
+    <div class="card">
+      <div class="card-title">飾品部位（3 格・自動置頂本職專屬符文）</div>
+      <div id="slots-acc"></div>
+    </div>
+  </div>
 
- <div id="view-summary" class="hidden">
- <div id="alertContainerSummary"></div>
+  <div id="view-summary" class="hidden">
+    <div id="alertContainerSummary"></div>
 
- <div class="card">
- <div class="card-title">
- <span>A / B / C 三組配裝戰力分析對比圖表</span>
- <span id="modeBadgeChart" class="tag tag-unique">常駐模式</span>
- </div>
- <div id="comparisonCharts"></div>
- </div>
+    <div class="card">
+      <div class="card-title">
+        <span>A / B / C 三組配裝戰力分析對比圖表</span>
+        <span id="modeBadgeChart" class="tag tag-unique">常駐模式</span>
+      </div>
+      <div id="comparisonCharts"></div>
+    </div>
 
- <div class="card">
- <div class="card-title">
- <span>當前套裝綜合屬性加成（已排除唯一重複）</span>
- <span id="currentPresetBadge" class="tag tag-mythic">套裝 A</span>
- </div>
- <div class="stat-grid" id="statGrid"></div>
- </div>
+    <div class="card">
+      <div class="card-title">
+        <span>當前套裝綜合屬性加成（已排除唯一重複）</span>
+        <span id="currentPresetBadge" class="tag tag-mythic">套裝 A</span>
+      </div>
+      <div class="stat-grid" id="statGrid"></div>
+    </div>
 
- <div class="card">
- <div class="card-title">官方與實測「追擊」機率與多重追擊試算</div>
- <div class="row-2" style="align-items:center;">
- <div>
- <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">輸入面板「追擊值（追加打擊點數）」</div>
- <input type="number" id="chasePointInput" value="3900" min="0" step="100" oninput="recalculate()" />
- </div>
- <div class="stat-box" style="margin:0;">
- <div class="stat-label">最終總追擊機率</div>
- <div class="stat-val" id="finalChaseRate">30.0%</div>
- <div style="font-size:11px; color:#34d399; margin-top:2px;" id="multiChaseNote">單次攻擊額外跳出 1 段追擊</div>
- </div>
- </div>
- <div class="info-note">
- <strong>📌 官方與實測「追擊」核心規則：</strong><br/>
- 1. <strong>不改變揮刀動作與攻速</strong>：大劍不會再揮第二刀，而是在命中瞬間在背景擲骰，直接於原傷害旁跳出額外「追擊」數字。<br/>
- 2. <strong>二次獨立判定</strong>：追擊以該招式基礎倍率再算一次傷害，且<strong>獨立重新判定暴擊與重擊</strong>（原招沒暴擊、追擊仍可能暴擊）。<br/>
- 3. <strong>超過 100% 觸發多重追擊</strong>：面板追擊值約每 130 點 = +1%（13,000 點 = 100%），公式為 <code>(1 + 面板點數/13000) × (1 + 符文追擊%) - 1</code>。超過 100% 時，超出部分為單次攻擊觸發「第 2 次追擊」的機率。
- </div>
- </div>
+    <div class="card">
+      <div class="card-title">官方與實測「追擊」機率與多重追擊試算</div>
+      <div class="row-2" style="align-items:center;">
+        <div>
+          <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">輸入面板「追擊值（追加打擊點數）」</div>
+          <input type="number" id="chasePointInput" value="3900" min="0" step="100" oninput="recalculate()" />
+        </div>
+        <div class="stat-box" style="margin:0;">
+          <div class="stat-label">最終總追擊機率</div>
+          <div class="stat-val" id="finalChaseRate">30.0%</div>
+          <div style="font-size:11px; color:#34d399; margin-top:2px;" id="multiChaseNote">單次攻擊額外跳出 1 段追擊</div>
+        </div>
+      </div>
+      <div class="info-note">
+        <strong>📌 官方與實測「追擊」核心規則：</strong><br/>
+        1. <strong>不改變揮刀動作與攻速</strong>：大劍不會再揮第二刀，而是在命中瞬間在背景擲骰，直接於原傷害旁跳出額外「追擊」數字。<br/>
+        2. <strong>二次獨立判定</strong>：追擊以該招式基礎倍率再算一次傷害，且<strong>獨立重新判定暴擊與重擊</strong>（原招沒暴擊、追擊仍可能暴擊）。<br/>
+        3. <strong>超過 100% 觸發多重追擊</strong>：面板追擊值約每 130 點 = +1%（13,000 點 = 100%），公式為 <code>(1 + 面板點數/13000) × (1 + 符文追擊%) - 1</code>。超過 100% 時，超出部分為單次攻擊觸發「第 2 次追擊」的機率。
+      </div>
+    </div>
 
- <div class="card">
- <div class="card-title">當前套裝生效明細</div>
- <ul class="effect-list" id="activeEffectsList"></ul>
- </div>
- </div>
+    <div class="card">
+      <div class="card-title">當前套裝生效明細</div>
+      <ul class="effect-list" id="activeEffectsList"></ul>
+    </div>
+  </div>
 </div>
 
 <div style="text-align:center; font-size:11px; color:#64748b; padding:6px 0 14px;">瑪奇M S1 符文配裝模擬器・製作：佛格斯殺手</div>
 <nav class="tab-bar">
- <button class="tab-btn active" id="tab-builder" onclick="switchTab('builder')">
- <span>⚔️</span><span>部位選配</span>
- </button>
- <button class="tab-btn" id="tab-summary" onclick="switchTab('summary')">
- <span>📊</span><span>數據與圖表 (<span id="issueCount">0</span>)</span>
- </button>
+  <button type="button" class="tab-btn active" id="tab-builder" onclick="switchTab('builder')">
+    <span>⚔️</span><span>部位選配</span>
+  </button>
+  <button type="button" class="tab-btn" id="tab-summary" onclick="switchTab('summary')">
+    <span>📊</span><span>數據與圖表 (<span id="issueCount">0</span>)</span>
+  </button>
 </nav>
 
 <script>
 const RUNES = [
- // ================= 武器符文（台版 S1 ☆8 神話 / 傳說 & S0 過渡） =================
- { id: "w_infinite", slot: "weapon", name: "無限（神話武器）", tier: "☆8 神話", jobs: ["ALL"], uniqueId: "u_w_infinite", baseStats: { atkFlat: 780 }, passiveStats: { atkPct: 24, dmgPct: 16, critDmg: 15 }, awakenedStats: {}, desc: "【台版實測頂級神話】攻擊力+24%、造成傷害+16%、暴擊傷害+15%。" },
- { id: "w_thousand_streams", slot: "weapon", name: "萬道水流", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_streams", baseStats: { atkFlat: 720 }, passiveStats: { atkPct: 35 }, awakenedStats: {}, desc: "攻擊力+15%，職業每50級額外+1%（最高疊滿20層共+35%，平均常駐+30%~35%）。" },
- { id: "w_tyrant", slot: "weapon", name: "暴君", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_tyrant", requiresCleanse: true, baseStats: { atkFlat: 720 }, passiveStats: { critDmg: 35 }, awakenedStats: {}, desc: "【台版實測高上限】常駐暴擊傷害+35%（帶有「缺陷」負面狀態，必須搭配防具《永恆》消除缺陷）。" },
- { id: "w_crystal", slot: "weapon", name: "結晶", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_crystal", baseStats: { atkFlat: 720 }, passiveStats: { chasePct: 18, dmgPct: 8 }, awakenedStats: {}, desc: "【台版實測】以冰凍觸發連擊；常駐追加打擊（追擊）機率+18%、傷害+8%。" },
- { id: "w_flame", slot: "weapon", name: "烈焰", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_flame", baseStats: { atkFlat: 720 }, passiveStats: { critRate: 18, dmgPct: 8 }, awakenedStats: {}, desc: "【台版實測】以灼燒觸發連擊；常駐暴擊率+18%、傷害+8%。" },
- { id: "w_frost_wind", slot: "weapon", name: "霜風+", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_frostwind", baseStats: { atkFlat: 720 }, passiveStats: { atkPct: 20, castSpd: 25 }, awakenedStats: {}, desc: "【台版實測】無條件常駐攻擊力+20%、施法與蓄力速度+25%（蓄力/詠唱職業手感核心）。" },
- { id: "w_oblivion", stackable: true, slot: "weapon", name: "忘卻的刻印+（遺忘+）", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_oblivion", baseStats: { atkFlat: 720 }, passiveStats: { atkPct: 22, castSpd: 12 }, awakenedStats: {}, desc: "【台版實測】常駐攻擊力+22%且普攻縮短技能冷卻，施法/蓄力速+12%。" },
- { id: "w_night_plus", slot: "weapon", name: "夜晚+", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_night", baseStats: { atkFlat: 720 }, passiveStats: { atkPct: 20, dmgPct: 6 }, awakenedStats: {}, desc: "攻擊力+20%，攻擊命中附加額外「恐懼」持續傷害（約+6%持續輸出）。" },
- { id: "w_sword_dance", stackable: true, slot: "weapon", name: "劍舞+", tier: "☆8 傳說", jobs: ["劍術士", "大劍戰士", "戰士", "雙刀客"], uniqueId: "u_w_dance", baseStats: { atkFlat: 720 }, passiveStats: { atkPct: 20, critRate: 10 }, awakenedStats: {}, desc: "【台版實測】連續命中疊滿攻擊力+20%、暴擊率+10%。" },
- { id: "w_gemini_star", slot: "weapon", name: "雙子星", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_gemini", hasStarLink: true, baseStats: { atkFlat: 720 }, passiveStats: { atkPct: 18, chasePct: 12 }, awakenedStats: {}, desc: "攻擊力+18%、追擊率+12%（與防具《天體排列》同時裝備可觸發星象雙重增幅）。" },
- { id: "w_giant_cleaver", slot: "weapon", name: "巨神兵之刃（重壓）", tier: "☆8 傳說", jobs: ["大劍戰士", "戰士", "修道士", "格鬥家"], uniqueId: "u_w_cleaver", baseStats: { atkFlat: 720 }, passiveStats: { heavyDmg: 24, atkPct: 10 }, awakenedStats: {}, desc: "【限重擊/蓄力職業】蓄力與重擊技能傷害+24%、攻擊力+10%。" },
- { id: "w_blood_moon", slot: "weapon", name: "血月", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_bloodmoon", requiresCleanse: true, baseStats: { atkFlat: 720 }, passiveStats: { atkPct: 26, critRate: 8 }, awakenedStats: {}, desc: "攻擊力+26%、暴擊率+8%（帶有「缺陷」負面狀態，建議搭配《永恆》）。" },
- { id: "w_dawn_breaker", slot: "weapon", name: "破曉之光", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_dawn", baseStats: { atkFlat: 720 }, passiveStats: { dmgPct: 16, critDmg: 14 }, awakenedStats: {}, desc: "對首領與菁英造成傷害+16%、暴擊傷害+14%。" },
- { id: "w_thousand_swords", stackable: true, slot: "weapon", name: "千把劍的刻印 (S0)", tier: "☆6 傳說", jobs: ["劍術士", "大劍戰士", "戰士", "冰霜術士", "盜賊", "雙刀客"], uniqueId: "u_w_1000swords", baseStats: { atkFlat: 550 }, passiveStats: { atkPct: 24 }, awakenedStats: {}, desc: "【S0過渡】每有1個40級劍類職業攻+4%（最高6層+24%）。" },
- { id: "w_duel_s0", slot: "weapon", name: "決鬥的刻印 (S0)", tier: "☆6 傳說", jobs: ["ALL"], uniqueId: "u_w_duel", baseStats: { atkFlat: 550 }, passiveStats: { dmgPct: 15, critRate: 5 }, awakenedStats: {}, desc: "【S0過渡】對單體目標造成傷害+15%、暴擊率+5%。" },
- { id: "w_ruin_s0", slot: "weapon", name: "破滅的刻印 (S0)", tier: "☆6 傳說", jobs: ["ALL"], uniqueId: "u_w_ruin", baseStats: { atkFlat: 550 }, passiveStats: { critDmg: 28 }, awakenedStats: {}, desc: "【S0過渡】暴擊傷害+28%。" },
+  // ================= 武器符文（台版 S1 ☆8 神話 / 傳說 & S0 過渡） =================
+  { id: "w_infinite", slot: "weapon", name: "無限（神話武器）", tier: "☆8 神話", jobs: ["ALL"], uniqueId: "u_w_infinite", baseStats: { atkFlat: 780 }, passiveStats: { atkPct: 24, dmgPct: 16, critDmg: 15 }, awakenedStats: {}, desc: "【台版實測頂級神話】攻擊力+24%、造成傷害+16%、暴擊傷害+15%。" },
+  { id: "w_thousand_streams", slot: "weapon", name: "萬道水流", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_streams", baseStats: { atkFlat: 720 }, passiveStats: { atkPct: 35 }, awakenedStats: {}, desc: "攻擊力+15%，職業每50級額外+1%（最高疊滿20層共+35%，平均常駐+30%~35%）。" },
+  { id: "w_tyrant", slot: "weapon", name: "暴君", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_tyrant", requiresCleanse: true, baseStats: { atkFlat: 720 }, passiveStats: { critDmg: 35 }, awakenedStats: {}, desc: "【台版實測高上限】常駐暴擊傷害+35%（帶有「缺陷」負面狀態，必須搭配防具《永恆》消除缺陷）。" },
+  { id: "w_crystal", slot: "weapon", name: "結晶", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_crystal", baseStats: { atkFlat: 720 }, passiveStats: { chasePct: 18, dmgPct: 8 }, awakenedStats: {}, desc: "【台版實測】以冰凍觸發連擊；常駐追加打擊（追擊）機率+18%、傷害+8%。" },
+  { id: "w_flame", slot: "weapon", name: "烈焰", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_flame", baseStats: { atkFlat: 720 }, passiveStats: { critRate: 18, dmgPct: 8 }, awakenedStats: {}, desc: "【台版實測】以灼燒觸發連擊；常駐暴擊率+18%、傷害+8%。" },
+  { id: "w_frost_wind", slot: "weapon", name: "霜風+", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_frostwind", baseStats: { atkFlat: 720 }, passiveStats: { atkPct: 20, castSpd: 25 }, awakenedStats: {}, desc: "【台版實測】無條件常駐攻擊力+20%、施法與蓄力速度+25%（蓄力/詠唱職業手感核心）。" },
+  { id: "w_oblivion", stackable: true, slot: "weapon", name: "忘卻的刻印+（遺忘+）", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_oblivion", baseStats: { atkFlat: 720 }, passiveStats: { atkPct: 22, castSpd: 12 }, awakenedStats: {}, desc: "【台版實測】常駐攻擊力+22%且普攻縮短技能冷卻，施法/蓄力速+12%。" },
+  { id: "w_night_plus", slot: "weapon", name: "夜晚+", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_night", baseStats: { atkFlat: 720 }, passiveStats: { atkPct: 20, dmgPct: 6 }, awakenedStats: {}, desc: "攻擊力+20%，攻擊命中附加額外「恐懼」持續傷害（約+6%持續輸出）。" },
+  { id: "w_sword_dance", stackable: true, slot: "weapon", name: "劍舞+", tier: "☆8 傳說", jobs: ["劍術士", "大劍戰士", "戰士", "雙刀客"], uniqueId: "u_w_dance", baseStats: { atkFlat: 720 }, passiveStats: { atkPct: 20, critRate: 10 }, awakenedStats: {}, desc: "【台版實測】連續命中疊滿攻擊力+20%、暴擊率+10%。" },
+  { id: "w_gemini_star", slot: "weapon", name: "雙子星", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_gemini", hasStarLink: true, baseStats: { atkFlat: 720 }, passiveStats: { atkPct: 18, chasePct: 12 }, awakenedStats: {}, desc: "攻擊力+18%、追擊率+12%（與防具《天體排列》同時裝備可觸發星象雙重增幅）。" },
+  { id: "w_giant_cleaver", slot: "weapon", name: "巨神兵之刃（重壓）", tier: "☆8 傳說", jobs: ["大劍戰士", "戰士", "修道士", "格鬥家"], uniqueId: "u_w_cleaver", baseStats: { atkFlat: 720 }, passiveStats: { heavyDmg: 24, atkPct: 10 }, awakenedStats: {}, desc: "【限重擊/蓄力職業】蓄力與重擊技能傷害+24%、攻擊力+10%。" },
+  { id: "w_blood_moon", slot: "weapon", name: "血月", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_bloodmoon", requiresCleanse: true, baseStats: { atkFlat: 720 }, passiveStats: { atkPct: 26, critRate: 8 }, awakenedStats: {}, desc: "攻擊力+26%、暴擊率+8%（帶有「缺陷」負面狀態，建議搭配《永恆》）。" },
+  { id: "w_dawn_breaker", slot: "weapon", name: "破曉之光", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_dawn", baseStats: { atkFlat: 720 }, passiveStats: { dmgPct: 16, critDmg: 14 }, awakenedStats: {}, desc: "對首領與菁英造成傷害+16%、暴擊傷害+14%。" },
+  { id: "w_thousand_swords", stackable: true, slot: "weapon", name: "千把劍的刻印 (S0)", tier: "☆6 傳說", jobs: ["劍術士", "大劍戰士", "戰士", "冰霜術士", "盜賊", "雙刀客"], uniqueId: "u_w_1000swords", baseStats: { atkFlat: 550 }, passiveStats: { atkPct: 24 }, awakenedStats: {}, desc: "【S0過渡】每有1個40級劍類職業攻+4%（最高6層+24%）。" },
+  { id: "w_duel_s0", slot: "weapon", name: "決鬥的刻印 (S0)", tier: "☆6 傳說", jobs: ["ALL"], uniqueId: "u_w_duel", baseStats: { atkFlat: 550 }, passiveStats: { dmgPct: 15, critRate: 5 }, awakenedStats: {}, desc: "【S0過渡】對單體目標造成傷害+15%、暴擊率+5%。" },
+  { id: "w_ruin_s0", slot: "weapon", name: "破滅的刻印 (S0)", tier: "☆6 傳說", jobs: ["ALL"], uniqueId: "u_w_ruin", baseStats: { atkFlat: 550 }, passiveStats: { critDmg: 28 }, awakenedStats: {}, desc: "【S0過渡】暴擊傷害+28%。" },
 
- // ================= 徽章符文（台版 S1 覺醒核心 & S0 過渡） =================
- { id: "e_distant_light", slot: "emblem", name: "遙遠之光", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_e_light", hasAwakening: true, baseStats: {}, passiveStats: { critRate: 5, critDmg: 10, dmgPct: 5 }, awakenedStats: { critRate: 20, critDmg: 50 }, desc: "【台版實測】常駐暴率+5%/暴傷+10%/傷+5%；【覺醒】20秒內暴率+20%、暴傷+50%（冷卻90秒）。" },
- { id: "e_scattering_swords", slot: "emblem", name: "飛散之劍", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_e_scatter", hasAwakening: true, baseStats: {}, passiveStats: { atkPct: 5 }, awakenedStats: { atkPct: 35, atkSpd: 20, chasePct: 20 }, desc: "【台版實測】常駐攻+5%；【覺醒】35秒內攻擊力+35%、基本攻速+20%、追擊率+20%。" },
- { id: "e_rapid_chant", slot: "emblem", name: "疾速詠唱", tier: "☆8 傳說", jobs: ["大劍戰士", "法師", "火焰術士", "冰霜術士", "電擊術士", "暗黑術士", "祭司", "長弓兵"], uniqueId: "u_e_chant", hasAwakening: true, baseStats: {}, passiveStats: { heavyDmg: 8, castSpd: 10 }, awakenedStats: { castSpd: 35, heavyDmg: 15 }, desc: "【蓄力/施法推薦】常駐重擊傷+8%、蓄力/施法速+10%；【覺醒】大幅加速蓄力與重擊。" },
- { id: "e_overwhelming_aura", slot: "emblem", name: "壓倒性威壓", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_e_aura", hasAwakening: true, baseStats: {}, passiveStats: { dmgPct: 6, atkPct: 4 }, awakenedStats: { dmgPct: 25, atkPct: 20 }, desc: "常駐總傷+6%/攻+4%；【覺醒】25秒內造成傷害+25%、攻擊力+20%。" },
- { id: "e_zealous_will", slot: "emblem", name: "狂熱戰意", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_e_zeal", hasAwakening: true, baseStats: {}, passiveStats: { chasePct: 6, critRate: 4 }, awakenedStats: { chasePct: 30, critRate: 15 }, desc: "常駐追擊率+6%/暴率+4%；【覺醒】25秒內追擊率+30%、暴率+15%。" },
- { id: "e_brilliant", slot: "emblem", name: "絢爛的刻印 (S0)", tier: "☆6 傳說", jobs: ["ALL"], uniqueId: "u_e_brilliant", hasAwakening: false, baseStats: {}, passiveStats: { atkPct: 12, critRate: 4 }, awakenedStats: {}, desc: "【S0過渡】常駐攻擊力+12%、暴擊率+4%（無S1覺醒機制）。" },
- { id: "e_sharp_s0", slot: "emblem", name: "銳利的刻印 (S0)", tier: "☆6 傳說", jobs: ["ALL"], uniqueId: "u_e_sharp", hasAwakening: false, baseStats: {}, passiveStats: { critRate: 8, critDmg: 15 }, awakenedStats: {}, desc: "【S0過渡】常駐暴擊率+8%、暴擊傷害+15%（無S1覺醒機制）。" },
+  // ================= 徽章符文（台版 S1 覺醒核心 & S0 過渡） =================
+  { id: "e_distant_light", slot: "emblem", name: "遙遠之光", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_e_light", hasAwakening: true, baseStats: {}, passiveStats: { critRate: 5, critDmg: 10, dmgPct: 5 }, awakenedStats: { critRate: 20, critDmg: 50 }, desc: "【台版實測】常駐暴率+5%/暴傷+10%/傷+5%；【覺醒】20秒內暴率+20%、暴傷+50%（冷卻90秒）。" },
+  { id: "e_scattering_swords", slot: "emblem", name: "飛散之劍", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_e_scatter", hasAwakening: true, baseStats: {}, passiveStats: { atkPct: 5 }, awakenedStats: { atkPct: 35, atkSpd: 20, chasePct: 20 }, desc: "【台版實測】常駐攻+5%；【覺醒】35秒內攻擊力+35%、基本攻速+20%、追擊率+20%。" },
+  { id: "e_rapid_chant", slot: "emblem", name: "疾速詠唱", tier: "☆8 傳說", jobs: ["大劍戰士", "法師", "火焰術士", "冰霜術士", "電擊術士", "暗黑術士", "祭司", "長弓兵"], uniqueId: "u_e_chant", hasAwakening: true, baseStats: {}, passiveStats: { heavyDmg: 8, castSpd: 10 }, awakenedStats: { castSpd: 35, heavyDmg: 15 }, desc: "【蓄力/施法推薦】常駐重擊傷+8%、蓄力/施法速+10%；【覺醒】大幅加速蓄力與重擊。" },
+  { id: "e_overwhelming_aura", slot: "emblem", name: "壓倒性威壓", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_e_aura", hasAwakening: true, baseStats: {}, passiveStats: { dmgPct: 6, atkPct: 4 }, awakenedStats: { dmgPct: 25, atkPct: 20 }, desc: "常駐總傷+6%/攻+4%；【覺醒】25秒內造成傷害+25%、攻擊力+20%。" },
+  { id: "e_zealous_will", slot: "emblem", name: "狂熱戰意", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_e_zeal", hasAwakening: true, baseStats: {}, passiveStats: { chasePct: 6, critRate: 4 }, awakenedStats: { chasePct: 30, critRate: 15 }, desc: "常駐追擊率+6%/暴率+4%；【覺醒】25秒內追擊率+30%、暴率+15%。" },
+  { id: "e_brilliant", slot: "emblem", name: "絢爛的刻印 (S0)", tier: "☆6 傳說", jobs: ["ALL"], uniqueId: "u_e_brilliant", hasAwakening: false, baseStats: {}, passiveStats: { atkPct: 12, critRate: 4 }, awakenedStats: {}, desc: "【S0過渡】常駐攻擊力+12%、暴擊率+4%（無S1覺醒機制）。" },
+  { id: "e_sharp_s0", slot: "emblem", name: "銳利的刻印 (S0)", tier: "☆6 傳說", jobs: ["ALL"], uniqueId: "u_e_sharp", hasAwakening: false, baseStats: {}, passiveStats: { critRate: 8, critDmg: 15 }, awakenedStats: {}, desc: "【S0過渡】常駐暴擊率+8%、暴擊傷害+15%（無S1覺醒機制）。" },
 
- // ================= 防具符文（台版 S1 覺醒套組 / 團本光環 / 缺陷套裝） =================
- { id: "a_sealed_fate", slot: "armor", name: "封閉命運的刻印", tier: "☆8 神話", jobs: ["ALL"], uniqueId: "u_a_fate", baseStats: { defFlat: 310 }, passiveStats: { dmgPct: 10 }, awakenedStats: {}, desc: "【唯一・神話】命中生成結界造成6.8倍傷害，並賦予「防具破壞」使敵受傷害+10%。" },
- { id: "a_overwhelming", slot: "armor", name: "壓倒性力量（覺醒套組）", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_overwhelm", requiresAwakening: true, baseStats: { defFlat: 310 }, passiveStats: { heavyDmg: 6, atkPct: 6, critRate: 4 }, awakenedStats: { heavyDmg: 6, atkPct: 6, critRate: 4 }, desc: "【台版實測・覺醒套組】重擊傷+6%、攻擊力+6%、暴擊率+4%；徽章「覺醒」期間數值翻倍。" },
- { id: "a_delicate", slot: "armor", name: "細膩手法（細膩的手藝・覺醒套組）", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_delicate", requiresAwakening: true, baseStats: { defFlat: 310 }, passiveStats: { dmgPct: 6, atkPct: 6, chasePct: 4 }, awakenedStats: { dmgPct: 6, atkPct: 6, chasePct: 4 }, desc: "【台版實測・覺醒套組】連擊傷+6%、攻擊力+6%、追擊率+4%；徽章「覺醒」期間數值翻倍。" },
- { id: "a_blind_prophet", slot: "armor", name: "盲眼預言者（覺醒套組）", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_prophet", requiresAwakening: true, baseStats: { defFlat: 310 }, passiveStats: { dmgPct: 8, critDmg: 10 }, awakenedStats: { dmgPct: 6, critDmg: 12 }, desc: "【台版實測・覺醒套組】覺醒冷卻時間大幅縮短38秒（覆蓋率大幅提升），並提供傷害與暴傷加成。" },
- { id: "a_pale_flash", slot: "armor", name: "蒼白閃光（團本光環）", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_pale", conflictGroup: "raid_aura", baseStats: { defFlat: 310 }, passiveStats: { critRate: 21, critDmg: 32 }, awakenedStats: {}, desc: "【台版實測・團本擇一】暴擊率+20~22%、暴擊傷害+32%（需充能附魔，與《搖曳火焰》互斥）。" },
- { id: "a_flickering_flame", slot: "armor", name: "搖曳火焰（團本光環）", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_flame", conflictGroup: "raid_aura", baseStats: { defFlat: 310 }, passiveStats: { chasePct: 21, dmgPct: 12 }, awakenedStats: {}, desc: "【台版實測・團本擇一】追加打擊（追擊）+20~22%、前一擊30%追加攻擊（與《蒼白閃光》互斥）。" },
- { id: "a_nameless_chaos", stackable: true, slot: "armor", name: "無名混沌", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_chaos", baseStats: { defFlat: 310 }, passiveStats: { atkPct: 30 }, awakenedStats: {}, desc: "【台版實測】戰鬥中每5秒使攻擊力提升10%~30%（強化+15上限變更為40%）。" },
- { id: "a_eternal", slot: "armor", name: "永恆（缺陷套組核心）", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_eternal", providesCleanse: true, baseStats: { defFlat: 310 }, passiveStats: { defPct: 10, dmgPct: 6 }, awakenedStats: {}, desc: "【台版實測・缺陷套組】抵銷《暴君》《無法者》《血月》的「缺陷」負面狀態，並提供傷害+6%、防禦+10%。" },
- { id: "a_outlaw", slot: "armor", name: "無法者（缺陷套組）", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_outlaw", requiresCleanse: true, baseStats: { defFlat: 310 }, passiveStats: { dmgPct: 16, critDmg: 14 }, awakenedStats: {}, desc: "【台版實測・缺陷套組】造成傷害+16%、暴擊傷害+14%（帶有「缺陷」狀態，必須搭配《永恆》）。" },
- { id: "a_celestial", stackable: true, slot: "armor", name: "天體排列", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_celestial", needsStarLink: true, baseStats: { defFlat: 310 }, passiveStats: { atkPct: 18, dmgPct: 18 }, awakenedStats: {}, desc: "【台版實測】滿層攻擊力及傷害各+18%（搭配武器《雙子星》觸發星象連動）。" },
- { id: "a_resolver_plus", slot: "armor", name: "解決者+", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_resolver", baseStats: { defFlat: 310 }, passiveStats: { atkSpd: 30, chasePct: 15 }, awakenedStats: {}, desc: "【台版實測】攻擊速度+30%、普攻追加打擊機率+30%（折算綜合追擊+15%）。" },
- { id: "a_obsession", slot: "armor", name: "執念的刻印+", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_obsession", baseStats: { defFlat: 310 }, passiveStats: { castSpd: 25, dmgPct: 8 }, awakenedStats: {}, desc: "【唯一】蓄力與施法速度+25%、總傷害+8%（大劍/法師極推）。" },
- { id: "a_resonance_crystal", stackable: true, slot: "armor", name: "共鳴水晶的刻印 (S0)", tier: "☆6 傳說", jobs: ["ALL"], uniqueId: "u_a_crystal", baseStats: { defFlat: 236 }, passiveStats: { atkPct: 10 }, awakenedStats: {}, desc: "【S0過渡】疊滿攻擊力+10%（同名不可疊加）。" },
+  // ================= 防具符文（台版 S1 覺醒套組 / 團本光環 / 缺陷套裝） =================
+  { id: "a_sealed_fate", slot: "armor", name: "封閉命運的刻印", tier: "☆8 神話", jobs: ["ALL"], uniqueId: "u_a_fate", baseStats: { defFlat: 310 }, passiveStats: { dmgPct: 10 }, awakenedStats: {}, desc: "【唯一・神話】命中生成結界造成6.8倍傷害，並賦予「防具破壞」使敵受傷害+10%。" },
+  { id: "a_overwhelming", slot: "armor", name: "壓倒性力量（覺醒套組）", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_overwhelm", requiresAwakening: true, baseStats: { defFlat: 310 }, passiveStats: { heavyDmg: 6, atkPct: 6, critRate: 4 }, awakenedStats: { heavyDmg: 6, atkPct: 6, critRate: 4 }, desc: "【台版實測・覺醒套組】重擊傷+6%、攻擊力+6%、暴擊率+4%；徽章「覺醒」期間數值翻倍。" },
+  { id: "a_delicate", slot: "armor", name: "細膩手法（細膩的手藝・覺醒套組）", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_delicate", requiresAwakening: true, baseStats: { defFlat: 310 }, passiveStats: { dmgPct: 6, atkPct: 6, chasePct: 4 }, awakenedStats: { dmgPct: 6, atkPct: 6, chasePct: 4 }, desc: "【台版實測・覺醒套組】連擊傷+6%、攻擊力+6%、追擊率+4%；徽章「覺醒」期間數值翻倍。" },
+  { id: "a_blind_prophet", slot: "armor", name: "盲眼預言者（覺醒套組）", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_prophet", requiresAwakening: true, baseStats: { defFlat: 310 }, passiveStats: { dmgPct: 8, critDmg: 10 }, awakenedStats: { dmgPct: 6, critDmg: 12 }, desc: "【台版實測・覺醒套組】覺醒冷卻時間大幅縮短38秒（覆蓋率大幅提升），並提供傷害與暴傷加成。" },
+  { id: "a_pale_flash", slot: "armor", name: "蒼白閃光（團本光環）", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_pale", conflictGroup: "raid_aura", baseStats: { defFlat: 310 }, passiveStats: { critRate: 21, critDmg: 32 }, awakenedStats: {}, desc: "【台版實測・團本擇一】暴擊率+20~22%、暴擊傷害+32%（需充能附魔，與《搖曳火焰》互斥）。" },
+  { id: "a_flickering_flame", slot: "armor", name: "搖曳火焰（團本光環）", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_flame", conflictGroup: "raid_aura", baseStats: { defFlat: 310 }, passiveStats: { chasePct: 21, dmgPct: 12 }, awakenedStats: {}, desc: "【台版實測・團本擇一】追加打擊（追擊）+20~22%、前一擊30%追加攻擊（與《蒼白閃光》互斥）。" },
+  { id: "a_nameless_chaos", stackable: true, slot: "armor", name: "無名混沌", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_chaos", baseStats: { defFlat: 310 }, passiveStats: { atkPct: 30 }, awakenedStats: {}, desc: "【台版實測】戰鬥中每5秒使攻擊力提升10%~30%（強化+15上限變更為40%）。" },
+  { id: "a_eternal", slot: "armor", name: "永恆（缺陷套組核心）", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_eternal", providesCleanse: true, baseStats: { defFlat: 310 }, passiveStats: { defPct: 10, dmgPct: 6 }, awakenedStats: {}, desc: "【台版實測・缺陷套組】抵銷《暴君》《無法者》《血月》的「缺陷」負面狀態，並提供傷害+6%、防禦+10%。" },
+  { id: "a_outlaw", slot: "armor", name: "無法者（缺陷套組）", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_outlaw", requiresCleanse: true, baseStats: { defFlat: 310 }, passiveStats: { dmgPct: 16, critDmg: 14 }, awakenedStats: {}, desc: "【台版實測・缺陷套組】造成傷害+16%、暴擊傷害+14%（帶有「缺陷」狀態，必須搭配《永恆》）。" },
+  { id: "a_celestial", stackable: true, slot: "armor", name: "天體排列", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_celestial", needsStarLink: true, baseStats: { defFlat: 310 }, passiveStats: { atkPct: 18, dmgPct: 18 }, awakenedStats: {}, desc: "【台版實測】滿層攻擊力及傷害各+18%（搭配武器《雙子星》觸發星象連動）。" },
+  { id: "a_resolver_plus", slot: "armor", name: "解決者+", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_resolver", baseStats: { defFlat: 310 }, passiveStats: { atkSpd: 30, chasePct: 15 }, awakenedStats: {}, desc: "【台版實測】攻擊速度+30%、普攻追加打擊機率+30%（折算綜合追擊+15%）。" },
+  { id: "a_obsession", slot: "armor", name: "執念的刻印+", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_obsession", baseStats: { defFlat: 310 }, passiveStats: { castSpd: 25, dmgPct: 8 }, awakenedStats: {}, desc: "【唯一】蓄力與施法速度+25%、總傷害+8%（大劍/法師極推）。" },
+  { id: "a_resonance_crystal", stackable: true, slot: "armor", name: "共鳴水晶的刻印 (S0)", tier: "☆6 傳說", jobs: ["ALL"], uniqueId: "u_a_crystal", baseStats: { defFlat: 236 }, passiveStats: { atkPct: 10 }, awakenedStats: {}, desc: "【S0過渡】疊滿攻擊力+10%（同名不可疊加）。" },
 
- // ================= 飾品符文：戰士系（戰士 / 大劍戰士 / 劍術士） =================
- { id: "acc_gs_whirl", slot: "accessory", name: "迴旋的刻印+（迴旋+）", tier: "☆8 傳說", jobs: ["大劍戰士"], uniqueId: "u_acc_gs_whirl", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 12, atkSpd: 12 }, awakenedStats: {}, desc: "【限大劍戰士・台版實測】大幅縮短迴旋斬旋轉次數與冷卻，總傷+12%、攻速+12%。" },
- { id: "acc_gs_elastic", slot: "accessory", name: "彈力的刻印+（彈力+）", tier: "☆8 傳說", jobs: ["大劍戰士"], uniqueId: "u_acc_gs_elastic", baseStats: { hpFlat: 756 }, passiveStats: { castSpd: 20, heavyDmg: 14 }, awakenedStats: {}, desc: "【限大劍戰士・台版實測】變更劈斬為蓄力並賦予「彈力」加速後續蓄力，重擊傷+14%。" },
- { id: "acc_gs_critical", slot: "accessory", name: "會心的刻印+（會心+）", tier: "☆8 傳說", jobs: ["大劍戰士"], uniqueId: "u_acc_gs_crit", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 8, critDmg: 18 }, awakenedStats: {}, desc: "【限大劍戰士・台版實測】蓄力滿層必出會心強化，暴率+8%、暴傷+18%。" },
- { id: "acc_gs_blockade", slot: "accessory", name: "封鎖的刻印+（封鎖+）", tier: "☆8 傳說", jobs: ["大劍戰士"], uniqueId: "u_acc_gs_blockade", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 14, critDmg: 14 }, awakenedStats: {}, desc: "【限大劍戰士・台版實測】S1八星實測核心，壓制敵人並提供總傷+14%、暴傷+14%。" },
- { id: "acc_gs_sever", slot: "accessory", name: "截斷的刻印+（截斷+）", tier: "☆8 傳說", jobs: ["大劍戰士"], uniqueId: "u_acc_gs_sever", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 18, dmgPct: 6 }, awakenedStats: {}, desc: "【限大劍戰士】終結斬擊倍率大幅強化，重擊傷+18%、總傷+6%。" },
- { id: "acc_gs_berserk", slot: "accessory", name: "狂戰士的刻印+", tier: "☆8 傳說", jobs: ["大劍戰士"], uniqueId: "u_acc_gs_berserk", baseStats: { hpFlat: 756 }, passiveStats: { atkPct: 12, atkSpd: 15 }, awakenedStats: {}, desc: "【限大劍戰士】狂暴狀態攻擊力+12%、攻速+15%。" },
- { id: "acc_gs_counter", slot: "accessory", name: "反擊的刻印+", tier: "☆8 傳說", jobs: ["大劍戰士"], uniqueId: "u_acc_gs_counter", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 12, critDmg: 12 }, awakenedStats: {}, desc: "【限大劍戰士】格擋反擊後傷害+12%、暴傷+12%。" },
- { id: "acc_gs_cleave", slot: "accessory", name: "重劈的刻印+", tier: "☆8 傳說", jobs: ["大劍戰士"], uniqueId: "u_acc_gs_cleave", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 16, atkPct: 8 }, awakenedStats: {}, desc: "【限大劍戰士】強化縱向重劈範圍與破甲，重擊傷+16%、攻擊力+8%。" },
+  // ================= 飾品符文：戰士系（戰士 / 大劍戰士 / 劍術士） =================
+  { id: "acc_gs_whirl", slot: "accessory", name: "迴旋的刻印+（迴旋+）", tier: "☆8 傳說", jobs: ["大劍戰士"], uniqueId: "u_acc_gs_whirl", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 12, atkSpd: 12 }, awakenedStats: {}, desc: "【限大劍戰士・台版實測】大幅縮短迴旋斬旋轉次數與冷卻，總傷+12%、攻速+12%。" },
+  { id: "acc_gs_elastic", slot: "accessory", name: "彈力的刻印+（彈力+）", tier: "☆8 傳說", jobs: ["大劍戰士"], uniqueId: "u_acc_gs_elastic", baseStats: { hpFlat: 756 }, passiveStats: { castSpd: 20, heavyDmg: 14 }, awakenedStats: {}, desc: "【限大劍戰士・台版實測】變更劈斬為蓄力並賦予「彈力」加速後續蓄力，重擊傷+14%。" },
+  { id: "acc_gs_critical", slot: "accessory", name: "會心的刻印+（會心+）", tier: "☆8 傳說", jobs: ["大劍戰士"], uniqueId: "u_acc_gs_crit", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 8, critDmg: 18 }, awakenedStats: {}, desc: "【限大劍戰士・台版實測】蓄力滿層必出會心強化，暴率+8%、暴傷+18%。" },
+  { id: "acc_gs_blockade", slot: "accessory", name: "封鎖的刻印+（封鎖+）", tier: "☆8 傳說", jobs: ["大劍戰士"], uniqueId: "u_acc_gs_blockade", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 14, critDmg: 14 }, awakenedStats: {}, desc: "【限大劍戰士・台版實測】S1八星實測核心，壓制敵人並提供總傷+14%、暴傷+14%。" },
+  { id: "acc_gs_sever", slot: "accessory", name: "截斷的刻印+（截斷+）", tier: "☆8 傳說", jobs: ["大劍戰士"], uniqueId: "u_acc_gs_sever", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 18, dmgPct: 6 }, awakenedStats: {}, desc: "【限大劍戰士】終結斬擊倍率大幅強化，重擊傷+18%、總傷+6%。" },
+  { id: "acc_gs_berserk", slot: "accessory", name: "狂戰士的刻印+", tier: "☆8 傳說", jobs: ["大劍戰士"], uniqueId: "u_acc_gs_berserk", baseStats: { hpFlat: 756 }, passiveStats: { atkPct: 12, atkSpd: 15 }, awakenedStats: {}, desc: "【限大劍戰士】狂暴狀態攻擊力+12%、攻速+15%。" },
+  { id: "acc_gs_counter", slot: "accessory", name: "反擊的刻印+", tier: "☆8 傳說", jobs: ["大劍戰士"], uniqueId: "u_acc_gs_counter", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 12, critDmg: 12 }, awakenedStats: {}, desc: "【限大劍戰士】格擋反擊後傷害+12%、暴傷+12%。" },
+  { id: "acc_gs_cleave", slot: "accessory", name: "重劈的刻印+", tier: "☆8 傳說", jobs: ["大劍戰士"], uniqueId: "u_acc_gs_cleave", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 16, atkPct: 8 }, awakenedStats: {}, desc: "【限大劍戰士】強化縱向重劈範圍與破甲，重擊傷+16%、攻擊力+8%。" },
 
- { id: "acc_sm_pierce", slot: "accessory", name: "貫通的刻印+", tier: "☆8 傳說", jobs: ["劍術士"], uniqueId: "u_acc_sm_pierce", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 16, dmgPct: 8 }, awakenedStats: {}, desc: "【限劍術士】突刺看破連段強化，重擊傷+16%、總傷+8%。" },
- { id: "acc_sm_dancer", slot: "accessory", name: "舞者的刻印+", tier: "☆8 傳說", jobs: ["劍術士"], uniqueId: "u_acc_sm_dancer", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 8, atkSpd: 12 }, awakenedStats: {}, desc: "【限劍術士】劍氣循環優化，暴率+8%、攻速+12%。" },
- { id: "acc_sm_flower", slot: "accessory", name: "落花的刻印+", tier: "☆8 傳說", jobs: ["劍術士"], uniqueId: "u_acc_sm_flower", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 22, dmgPct: 6 }, awakenedStats: {}, desc: "【限劍術士】滿層劍氣爆發，暴傷+22%、總傷+6%。" },
- { id: "acc_sm_moonlight", slot: "accessory", name: "月光的刻印+", tier: "☆8 傳說", jobs: ["劍術士"], uniqueId: "u_acc_sm_moon", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 12, chasePct: 10 }, awakenedStats: {}, desc: "【限劍術士】月光斬擊延伸劍氣，總傷+12%、追擊率+10%。" },
+  { id: "acc_sm_pierce", slot: "accessory", name: "貫通的刻印+", tier: "☆8 傳說", jobs: ["劍術士"], uniqueId: "u_acc_sm_pierce", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 16, dmgPct: 8 }, awakenedStats: {}, desc: "【限劍術士】突刺看破連段強化，重擊傷+16%、總傷+8%。" },
+  { id: "acc_sm_dancer", slot: "accessory", name: "舞者的刻印+", tier: "☆8 傳說", jobs: ["劍術士"], uniqueId: "u_acc_sm_dancer", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 8, atkSpd: 12 }, awakenedStats: {}, desc: "【限劍術士】劍氣循環優化，暴率+8%、攻速+12%。" },
+  { id: "acc_sm_flower", slot: "accessory", name: "落花的刻印+", tier: "☆8 傳說", jobs: ["劍術士"], uniqueId: "u_acc_sm_flower", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 22, dmgPct: 6 }, awakenedStats: {}, desc: "【限劍術士】滿層劍氣爆發，暴傷+22%、總傷+6%。" },
+  { id: "acc_sm_moonlight", slot: "accessory", name: "月光的刻印+", tier: "☆8 傳說", jobs: ["劍術士"], uniqueId: "u_acc_sm_moon", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 12, chasePct: 10 }, awakenedStats: {}, desc: "【限劍術士】月光斬擊延伸劍氣，總傷+12%、追擊率+10%。" },
 
- { id: "acc_wa_onslaught", slot: "accessory", name: "猛攻的刻印+", tier: "☆8 傳說", jobs: ["戰士"], uniqueId: "u_acc_wa_onslaught", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 16, atkPct: 8 }, awakenedStats: {}, desc: "【限戰士】重擊傷+16%、攻擊力+8%。" },
- { id: "acc_wa_charge", slot: "accessory", name: "突擊的刻印+（突擊+）", tier: "☆8 傳說", jobs: ["戰士"], uniqueId: "u_acc_wa_charge", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 12, atkSpd: 12 }, awakenedStats: {}, desc: "【限戰士・台版實測】盾擊衝鋒技能4增傷+12%、攻速+12%。" },
- { id: "acc_wa_apex", slot: "accessory", name: "極點的刻印+（極點+）", tier: "☆8 傳說", jobs: ["戰士"], uniqueId: "u_acc_wa_apex", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 18, dmgPct: 8 }, awakenedStats: {}, desc: "【限戰士・台版實測】技能4連擊觸發爆發，暴傷+18%、總傷+8%。" },
- { id: "acc_wa_collapse", slot: "accessory", name: "崩壞的刻印+", tier: "☆8 傳說", jobs: ["戰士"], uniqueId: "u_acc_wa_collapse", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 16, dmgPct: 6 }, awakenedStats: {}, desc: "【限戰士】破防暴傷+16%、總傷+6%。" },
+  { id: "acc_wa_onslaught", slot: "accessory", name: "猛攻的刻印+", tier: "☆8 傳說", jobs: ["戰士"], uniqueId: "u_acc_wa_onslaught", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 16, atkPct: 8 }, awakenedStats: {}, desc: "【限戰士】重擊傷+16%、攻擊力+8%。" },
+  { id: "acc_wa_charge", slot: "accessory", name: "突擊的刻印+（突擊+）", tier: "☆8 傳說", jobs: ["戰士"], uniqueId: "u_acc_wa_charge", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 12, atkSpd: 12 }, awakenedStats: {}, desc: "【限戰士・台版實測】盾擊衝鋒技能4增傷+12%、攻速+12%。" },
+  { id: "acc_wa_apex", slot: "accessory", name: "極點的刻印+（極點+）", tier: "☆8 傳說", jobs: ["戰士"], uniqueId: "u_acc_wa_apex", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 18, dmgPct: 8 }, awakenedStats: {}, desc: "【限戰士・台版實測】技能4連擊觸發爆發，暴傷+18%、總傷+8%。" },
+  { id: "acc_wa_collapse", slot: "accessory", name: "崩壞的刻印+", tier: "☆8 傳說", jobs: ["戰士"], uniqueId: "u_acc_wa_collapse", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 16, dmgPct: 6 }, awakenedStats: {}, desc: "【限戰士】破防暴傷+16%、總傷+6%。" },
 
- // ================= 飾品符文：弓手系（弓手 / 長弓兵 / 弩手） =================
- { id: "acc_ar_sonic", slot: "accessory", name: "超音波的刻印+", tier: "☆8 傳說", jobs: ["弓手"], uniqueId: "u_acc_ar_sonic", baseStats: { hpFlat: 756 }, passiveStats: { atkSpd: 15, chasePct: 12 }, awakenedStats: {}, desc: "【限弓手】高速連射強化，攻速+15%、追擊率+12%。" },
- { id: "acc_ar_wound", slot: "accessory", name: "內傷的刻印+", tier: "☆8 傳說", jobs: ["弓手"], uniqueId: "u_acc_ar_wound", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 12, critDmg: 14 }, awakenedStats: {}, desc: "【限弓手】附加流血內傷，總傷+12%、暴傷+14%。" },
- { id: "acc_ar_fatal", slot: "accessory", name: "致命性的刻印+", tier: "☆8 傳說", jobs: ["弓手"], uniqueId: "u_acc_ar_fatal", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 9, critDmg: 16 }, awakenedStats: {}, desc: "【限弓手】暴擊率+9%、暴擊傷害+16%。" },
- { id: "acc_ar_hawkeye", slot: "accessory", name: "鷹眼的刻印+", tier: "☆8 傳說", jobs: ["弓手"], uniqueId: "u_acc_ar_hawk", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 10, dmgPct: 6 }, awakenedStats: {}, desc: "【限弓手】遠距精準鎖定，暴率+10%、總傷+6%。" },
+  // ================= 飾品符文：弓手系（弓手 / 長弓兵 / 弩手） =================
+  { id: "acc_ar_sonic", slot: "accessory", name: "超音波的刻印+", tier: "☆8 傳說", jobs: ["弓手"], uniqueId: "u_acc_ar_sonic", baseStats: { hpFlat: 756 }, passiveStats: { atkSpd: 15, chasePct: 12 }, awakenedStats: {}, desc: "【限弓手】高速連射強化，攻速+15%、追擊率+12%。" },
+  { id: "acc_ar_wound", slot: "accessory", name: "內傷的刻印+", tier: "☆8 傳說", jobs: ["弓手"], uniqueId: "u_acc_ar_wound", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 12, critDmg: 14 }, awakenedStats: {}, desc: "【限弓手】附加流血內傷，總傷+12%、暴傷+14%。" },
+  { id: "acc_ar_fatal", slot: "accessory", name: "致命性的刻印+", tier: "☆8 傳說", jobs: ["弓手"], uniqueId: "u_acc_ar_fatal", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 9, critDmg: 16 }, awakenedStats: {}, desc: "【限弓手】暴擊率+9%、暴擊傷害+16%。" },
+  { id: "acc_ar_hawkeye", slot: "accessory", name: "鷹眼的刻印+", tier: "☆8 傳說", jobs: ["弓手"], uniqueId: "u_acc_ar_hawk", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 10, dmgPct: 6 }, awakenedStats: {}, desc: "【限弓手】遠距精準鎖定，暴率+10%、總傷+6%。" },
 
- { id: "acc_lb_chain", slot: "accessory", name: "連鎖的刻印+", tier: "☆8 傳說", jobs: ["長弓兵"], uniqueId: "u_acc_lb_chain", baseStats: { hpFlat: 756 }, passiveStats: { chasePct: 14, dmgPct: 8 }, awakenedStats: {}, desc: "【限長弓兵】箭矢連鎖彈射，追擊率+14%、總傷+8%。" },
- { id: "acc_lb_falcon", slot: "accessory", name: "隼的刻印+", tier: "☆8 傳說", jobs: ["長弓兵"], uniqueId: "u_acc_lb_falcon", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 20, castSpd: 14 }, awakenedStats: {}, desc: "【限長弓兵】瞄準蓄力加速+14%、暴傷+20%。" },
- { id: "acc_lb_pierce", slot: "accessory", name: "貫穿箭的刻印+", tier: "☆8 傳說", jobs: ["長弓兵"], uniqueId: "u_acc_lb_pierce", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 18, dmgPct: 6 }, awakenedStats: {}, desc: "【限長弓兵】重擊傷害+18%、總傷+6%。" },
- { id: "acc_lb_snipe", slot: "accessory", name: "狙擊的刻印+", tier: "☆8 傳說", jobs: ["長弓兵"], uniqueId: "u_acc_lb_snipe", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 8, heavyDmg: 12 }, awakenedStats: {}, desc: "【限長弓兵】滿蓄力狙擊暴率+8%、重擊傷+12%。" },
+  { id: "acc_lb_chain", slot: "accessory", name: "連鎖的刻印+", tier: "☆8 傳說", jobs: ["長弓兵"], uniqueId: "u_acc_lb_chain", baseStats: { hpFlat: 756 }, passiveStats: { chasePct: 14, dmgPct: 8 }, awakenedStats: {}, desc: "【限長弓兵】箭矢連鎖彈射，追擊率+14%、總傷+8%。" },
+  { id: "acc_lb_falcon", slot: "accessory", name: "隼的刻印+", tier: "☆8 傳說", jobs: ["長弓兵"], uniqueId: "u_acc_lb_falcon", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 20, castSpd: 14 }, awakenedStats: {}, desc: "【限長弓兵】瞄準蓄力加速+14%、暴傷+20%。" },
+  { id: "acc_lb_pierce", slot: "accessory", name: "貫穿箭的刻印+", tier: "☆8 傳說", jobs: ["長弓兵"], uniqueId: "u_acc_lb_pierce", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 18, dmgPct: 6 }, awakenedStats: {}, desc: "【限長弓兵】重擊傷害+18%、總傷+6%。" },
+  { id: "acc_lb_snipe", slot: "accessory", name: "狙擊的刻印+", tier: "☆8 傳說", jobs: ["長弓兵"], uniqueId: "u_acc_lb_snipe", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 8, heavyDmg: 12 }, awakenedStats: {}, desc: "【限長弓兵】滿蓄力狙擊暴率+8%、重擊傷+12%。" },
 
- { id: "acc_cb_scatter", slot: "accessory", name: "散彈的刻印+", tier: "☆8 傳說", jobs: ["弩手"], uniqueId: "u_acc_cb_scatter", baseStats: { hpFlat: 756 }, passiveStats: { chasePct: 16, dmgPct: 8 }, awakenedStats: {}, desc: "【限弩手】多重弩箭散射，追擊率+16%、總傷+8%。" },
- { id: "acc_cb_powder", slot: "accessory", name: "火藥的刻印+", tier: "☆8 傳說", jobs: ["弩手"], uniqueId: "u_acc_cb_powder", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 18, heavyDmg: 10 }, awakenedStats: {}, desc: "【限弩手】爆裂弩箭暴傷+18%、重擊傷+10%。" },
- { id: "acc_cb_rapid", slot: "accessory", name: "速射的刻印+", tier: "☆8 傳說", jobs: ["弩手"], uniqueId: "u_acc_cb_rapid", baseStats: { hpFlat: 756 }, passiveStats: { atkSpd: 18, critRate: 7 }, awakenedStats: {}, desc: "【限弩手】攻速+18%、暴率+7%。" },
- { id: "acc_cb_reload", slot: "accessory", name: "裝填的刻印+", tier: "☆8 傳說", jobs: ["弩手"], uniqueId: "u_acc_cb_reload", baseStats: { hpFlat: 756 }, passiveStats: { atkPct: 12, atkSpd: 10 }, awakenedStats: {}, desc: "【限弩手】快速裝填強化，攻擊力+12%、攻速+10%。" },
+  { id: "acc_cb_scatter", slot: "accessory", name: "散彈的刻印+", tier: "☆8 傳說", jobs: ["弩手"], uniqueId: "u_acc_cb_scatter", baseStats: { hpFlat: 756 }, passiveStats: { chasePct: 16, dmgPct: 8 }, awakenedStats: {}, desc: "【限弩手】多重弩箭散射，追擊率+16%、總傷+8%。" },
+  { id: "acc_cb_powder", slot: "accessory", name: "火藥的刻印+", tier: "☆8 傳說", jobs: ["弩手"], uniqueId: "u_acc_cb_powder", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 18, heavyDmg: 10 }, awakenedStats: {}, desc: "【限弩手】爆裂弩箭暴傷+18%、重擊傷+10%。" },
+  { id: "acc_cb_rapid", slot: "accessory", name: "速射的刻印+", tier: "☆8 傳說", jobs: ["弩手"], uniqueId: "u_acc_cb_rapid", baseStats: { hpFlat: 756 }, passiveStats: { atkSpd: 18, critRate: 7 }, awakenedStats: {}, desc: "【限弩手】攻速+18%、暴率+7%。" },
+  { id: "acc_cb_reload", slot: "accessory", name: "裝填的刻印+", tier: "☆8 傳說", jobs: ["弩手"], uniqueId: "u_acc_cb_reload", baseStats: { hpFlat: 756 }, passiveStats: { atkPct: 12, atkSpd: 10 }, awakenedStats: {}, desc: "【限弩手】快速裝填強化，攻擊力+12%、攻速+10%。" },
 
- // ================= 飾品符文：魔法系（法師 / 火焰 / 冰霜 / 電擊 / 暗黑） =================
- { id: "acc_mg_meteor", slot: "accessory", name: "隕石的刻印+", tier: "☆8 傳說", jobs: ["法師"], uniqueId: "u_acc_mg_meteor", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 18, dmgPct: 8 }, awakenedStats: {}, desc: "【限法師】隕石術強化，重擊傷+18%、總傷+8%。" },
- { id: "acc_mg_arcane", slot: "accessory", name: "奧術爆發的刻印+", tier: "☆8 傳說", jobs: ["法師"], uniqueId: "u_acc_mg_arcane", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 8, critDmg: 16 }, awakenedStats: {}, desc: "【限法師】暴率+8%、暴傷+16%。" },
- { id: "acc_mg_surge", slot: "accessory", name: "魔力湧動的刻印+", tier: "☆8 傳說", jobs: ["法師"], uniqueId: "u_acc_mg_surge", baseStats: { hpFlat: 756 }, passiveStats: { castSpd: 16, atkPct: 10 }, awakenedStats: {}, desc: "【限法師】施法速+16%、攻擊力+10%。" },
+  // ================= 飾品符文：魔法系（法師 / 火焰 / 冰霜 / 電擊 / 暗黑） =================
+  { id: "acc_mg_meteor", slot: "accessory", name: "隕石的刻印+", tier: "☆8 傳說", jobs: ["法師"], uniqueId: "u_acc_mg_meteor", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 18, dmgPct: 8 }, awakenedStats: {}, desc: "【限法師】隕石術強化，重擊傷+18%、總傷+8%。" },
+  { id: "acc_mg_arcane", slot: "accessory", name: "奧術爆發的刻印+", tier: "☆8 傳說", jobs: ["法師"], uniqueId: "u_acc_mg_arcane", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 8, critDmg: 16 }, awakenedStats: {}, desc: "【限法師】暴率+8%、暴傷+16%。" },
+  { id: "acc_mg_surge", slot: "accessory", name: "魔力湧動的刻印+", tier: "☆8 傳說", jobs: ["法師"], uniqueId: "u_acc_mg_surge", baseStats: { hpFlat: 756 }, passiveStats: { castSpd: 16, atkPct: 10 }, awakenedStats: {}, desc: "【限法師】施法速+16%、攻擊力+10%。" },
 
- { id: "acc_py_landslide", slot: "accessory", name: "山崩的刻印+", tier: "☆8 傳說", jobs: ["火焰術士"], uniqueId: "u_acc_py_land", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 16, dmgPct: 8 }, awakenedStats: {}, desc: "【限火焰術士】地火熔岩重擊傷+16%、總傷+8%。" },
- { id: "acc_py_fireball", slot: "accessory", name: "爆裂火球的刻印+", tier: "☆8 傳說", jobs: ["火焰術士"], uniqueId: "u_acc_py_fb", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 20, critRate: 5 }, awakenedStats: {}, desc: "【限火焰術士】暴擊傷害+20%、暴率+5%。" },
- { id: "acc_py_heart", slot: "accessory", name: "熾熱之心的刻印+", tier: "☆8 傳說", jobs: ["火焰術士"], uniqueId: "u_acc_py_heart", baseStats: { hpFlat: 756 }, passiveStats: { atkPct: 12, castSpd: 12 }, awakenedStats: {}, desc: "【限火焰術士】攻擊力+12%、施法速+12%。" },
+  { id: "acc_py_landslide", slot: "accessory", name: "山崩的刻印+", tier: "☆8 傳說", jobs: ["火焰術士"], uniqueId: "u_acc_py_land", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 16, dmgPct: 8 }, awakenedStats: {}, desc: "【限火焰術士】地火熔岩重擊傷+16%、總傷+8%。" },
+  { id: "acc_py_fireball", slot: "accessory", name: "爆裂火球的刻印+", tier: "☆8 傳說", jobs: ["火焰術士"], uniqueId: "u_acc_py_fb", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 20, critRate: 5 }, awakenedStats: {}, desc: "【限火焰術士】暴擊傷害+20%、暴率+5%。" },
+  { id: "acc_py_heart", slot: "accessory", name: "熾熱之心的刻印+", tier: "☆8 傳說", jobs: ["火焰術士"], uniqueId: "u_acc_py_heart", baseStats: { hpFlat: 756 }, passiveStats: { atkPct: 12, castSpd: 12 }, awakenedStats: {}, desc: "【限火焰術士】攻擊力+12%、施法速+12%。" },
 
- { id: "acc_cr_icicle", slot: "accessory", name: "冰刺的刻印+", tier: "☆8 傳說", jobs: ["冰霜術士"], uniqueId: "u_acc_cr_icicle", baseStats: { hpFlat: 756 }, passiveStats: { chasePct: 14, critRate: 8 }, awakenedStats: {}, desc: "【限冰霜術士】冰刺連發，追擊率+14%、暴率+8%。" },
- { id: "acc_cr_sword", slot: "accessory", name: "冰劍的刻印+", tier: "☆8 傳說", jobs: ["冰霜術士"], uniqueId: "u_acc_cr_sword", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 18, dmgPct: 8 }, awakenedStats: {}, desc: "【限冰霜術士】暴傷+18%、總傷+8%。" },
- { id: "acc_cr_north", slot: "accessory", name: "北風的刻印+", tier: "☆8 傳說", jobs: ["冰霜術士"], uniqueId: "u_acc_cr_north", baseStats: { hpFlat: 756 }, passiveStats: { castSpd: 16, dmgPct: 8 }, awakenedStats: {}, desc: "【限冰霜術士】施法速+16%、總傷+8%。" },
+  { id: "acc_cr_icicle", slot: "accessory", name: "冰刺的刻印+", tier: "☆8 傳說", jobs: ["冰霜術士"], uniqueId: "u_acc_cr_icicle", baseStats: { hpFlat: 756 }, passiveStats: { chasePct: 14, critRate: 8 }, awakenedStats: {}, desc: "【限冰霜術士】冰刺連發，追擊率+14%、暴率+8%。" },
+  { id: "acc_cr_sword", slot: "accessory", name: "冰劍的刻印+", tier: "☆8 傳說", jobs: ["冰霜術士"], uniqueId: "u_acc_cr_sword", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 18, dmgPct: 8 }, awakenedStats: {}, desc: "【限冰霜術士】暴傷+18%、總傷+8%。" },
+  { id: "acc_cr_north", slot: "accessory", name: "北風的刻印+", tier: "☆8 傳說", jobs: ["冰霜術士"], uniqueId: "u_acc_cr_north", baseStats: { hpFlat: 756 }, passiveStats: { castSpd: 16, dmgPct: 8 }, awakenedStats: {}, desc: "【限冰霜術士】施法速+16%、總傷+8%。" },
 
- { id: "acc_lt_thunderbolt", slot: "accessory", name: "霹靂的刻印+（落雷）", tier: "☆8 傳說", jobs: ["電擊術士"], uniqueId: "u_acc_lt_bolt", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 18, dmgPct: 8 }, awakenedStats: {}, desc: "【限電擊術士・台版正名】落雷單體集中爆發，重擊傷+18%、總傷+8%。" },
- { id: "acc_lt_conduit", slot: "accessory", name: "導管的刻印+（分岔閃電）", tier: "☆8 傳說", jobs: ["電擊術士"], uniqueId: "u_acc_lt_conduit", baseStats: { hpFlat: 756 }, passiveStats: { chasePct: 15, dmgPct: 8 }, awakenedStats: {}, desc: "【限電擊術士・台版正名】分岔閃電轉為閃電導管連鎖感電，追擊率+15%、總傷+8%。" },
- { id: "acc_lt_forcefield", slot: "accessory", name: "力場的刻印+（電磁風暴）", tier: "☆8 傳說", jobs: ["電擊術士"], uniqueId: "u_acc_lt_field", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 8, critDmg: 16 }, awakenedStats: {}, desc: "【限電擊術士・台版正名】電磁風暴結束生成牽引與感電爆炸力場，暴率+8%、暴傷+16%。" },
- { id: "acc_lt_thunder", slot: "accessory", name: "雷霆的刻印+（落雷）", tier: "☆8 傳說", jobs: ["電擊術士"], uniqueId: "u_acc_lt_thunder", baseStats: { hpFlat: 756 }, passiveStats: { atkPct: 12, castSpd: 12 }, awakenedStats: {}, desc: "【限電擊術士・台版正名】多段範圍天雷連續轟擊，攻擊力+12%、施法速+12%。" },
- { id: "acc_lt_discharge", slot: "accessory", name: "放電的刻印+（過載）", tier: "☆8 傳說", jobs: ["電擊術士"], uniqueId: "u_acc_lt_discharge", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 14, chasePct: 10 }, awakenedStats: {}, desc: "【限電擊術士・台版正名】過載狀態釋放高壓放電，總傷+14%、追擊率+10%。" },
- { id: "acc_lt_flash", slot: "accessory", name: "閃光的刻印+", tier: "☆8 傳說", jobs: ["電擊術士"], uniqueId: "u_acc_lt_flash", baseStats: { hpFlat: 756 }, passiveStats: { castSpd: 16, critDmg: 14 }, awakenedStats: {}, desc: "【限電擊術士】電磁風暴層數+1並優化施法節奏，施法速+16%、暴傷+14%。" },
+  { id: "acc_lt_thunderbolt", slot: "accessory", name: "霹靂的刻印+（落雷）", tier: "☆8 傳說", jobs: ["電擊術士"], uniqueId: "u_acc_lt_bolt", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 18, dmgPct: 8 }, awakenedStats: {}, desc: "【限電擊術士・台版正名】落雷單體集中爆發，重擊傷+18%、總傷+8%。" },
+  { id: "acc_lt_conduit", slot: "accessory", name: "導管的刻印+（分岔閃電）", tier: "☆8 傳說", jobs: ["電擊術士"], uniqueId: "u_acc_lt_conduit", baseStats: { hpFlat: 756 }, passiveStats: { chasePct: 15, dmgPct: 8 }, awakenedStats: {}, desc: "【限電擊術士・台版正名】分岔閃電轉為閃電導管連鎖感電，追擊率+15%、總傷+8%。" },
+  { id: "acc_lt_forcefield", slot: "accessory", name: "力場的刻印+（電磁風暴）", tier: "☆8 傳說", jobs: ["電擊術士"], uniqueId: "u_acc_lt_field", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 8, critDmg: 16 }, awakenedStats: {}, desc: "【限電擊術士・台版正名】電磁風暴結束生成牽引與感電爆炸力場，暴率+8%、暴傷+16%。" },
+  { id: "acc_lt_thunder", slot: "accessory", name: "雷霆的刻印+（落雷）", tier: "☆8 傳說", jobs: ["電擊術士"], uniqueId: "u_acc_lt_thunder", baseStats: { hpFlat: 756 }, passiveStats: { atkPct: 12, castSpd: 12 }, awakenedStats: {}, desc: "【限電擊術士・台版正名】多段範圍天雷連續轟擊，攻擊力+12%、施法速+12%。" },
+  { id: "acc_lt_discharge", slot: "accessory", name: "放電的刻印+（過載）", tier: "☆8 傳說", jobs: ["電擊術士"], uniqueId: "u_acc_lt_discharge", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 14, chasePct: 10 }, awakenedStats: {}, desc: "【限電擊術士・台版正名】過載狀態釋放高壓放電，總傷+14%、追擊率+10%。" },
+  { id: "acc_lt_flash", slot: "accessory", name: "閃光的刻印+", tier: "☆8 傳說", jobs: ["電擊術士"], uniqueId: "u_acc_lt_flash", baseStats: { hpFlat: 756 }, passiveStats: { castSpd: 16, critDmg: 14 }, awakenedStats: {}, desc: "【限電擊術士】電磁風暴層數+1並優化施法節奏，施法速+16%、暴傷+14%。" },
 
- { id: "acc_dk_ash", slot: "accessory", name: "灰燼的刻印+", tier: "☆8 傳說", jobs: ["暗黑術士"], uniqueId: "u_acc_dk_ash", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 14, atkPct: 8 }, awakenedStats: {}, desc: "【限暗黑術士】暗火侵蝕總傷+14%、攻擊力+8%。" },
- { id: "acc_dk_blueflame", slot: "accessory", name: "青焰的刻印+", tier: "☆8 傳說", jobs: ["暗黑術士"], uniqueId: "u_acc_dk_blue", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 20, critRate: 6 }, awakenedStats: {}, desc: "【限暗黑術士】青焰爆發暴傷+20%、暴率+6%。" },
- { id: "acc_dk_curse", slot: "accessory", name: "詛咒增幅的刻印+", tier: "☆8 傳說", jobs: ["暗黑術士"], uniqueId: "u_acc_dk_curse", baseStats: { hpFlat: 756 }, passiveStats: { castSpd: 15, dmgPct: 8 }, awakenedStats: {}, desc: "【限暗黑術士】施法速+15%、總傷+8%。" },
+  { id: "acc_dk_ash", slot: "accessory", name: "灰燼的刻印+", tier: "☆8 傳說", jobs: ["暗黑術士"], uniqueId: "u_acc_dk_ash", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 14, atkPct: 8 }, awakenedStats: {}, desc: "【限暗黑術士】暗火侵蝕總傷+14%、攻擊力+8%。" },
+  { id: "acc_dk_blueflame", slot: "accessory", name: "青焰的刻印+", tier: "☆8 傳說", jobs: ["暗黑術士"], uniqueId: "u_acc_dk_blue", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 20, critRate: 6 }, awakenedStats: {}, desc: "【限暗黑術士】青焰爆發暴傷+20%、暴率+6%。" },
+  { id: "acc_dk_curse", slot: "accessory", name: "詛咒增幅的刻印+", tier: "☆8 傳說", jobs: ["暗黑術士"], uniqueId: "u_acc_dk_curse", baseStats: { hpFlat: 756 }, passiveStats: { castSpd: 15, dmgPct: 8 }, awakenedStats: {}, desc: "【限暗黑術士】施法速+15%、總傷+8%。" },
 
- // ================= 飾品符文：信仰系（祭司 / 治癒師 / 修道士） =================
- { id: "acc_pr_judge", slot: "accessory", name: "審判之光的刻印+", tier: "☆8 傳說", jobs: ["祭司"], uniqueId: "u_acc_pr_judge", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 14, critRate: 6 }, awakenedStats: {}, desc: "【限祭司】審判光柱傷害+14%、暴率+6%。" },
- { id: "acc_pr_punish", slot: "accessory", name: "神聖懲戒的刻印+", tier: "☆8 傳說", jobs: ["祭司"], uniqueId: "u_acc_pr_punish", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 18, castSpd: 12 }, awakenedStats: {}, desc: "【限祭司】暴傷+18%、施法速+12%。" },
- { id: "acc_pr_baptism", slot: "accessory", name: "聖光洗禮的刻印+", tier: "☆8 傳說", jobs: ["祭司"], uniqueId: "u_acc_pr_bap", baseStats: { hpFlat: 756 }, passiveStats: { atkPct: 12, dmgPct: 8 }, awakenedStats: {}, desc: "【限祭司】攻擊力+12%、總傷+8%。" },
+  // ================= 飾品符文：信仰系（祭司 / 治癒師 / 修道士） =================
+  { id: "acc_pr_judge", slot: "accessory", name: "審判之光的刻印+", tier: "☆8 傳說", jobs: ["祭司"], uniqueId: "u_acc_pr_judge", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 14, critRate: 6 }, awakenedStats: {}, desc: "【限祭司】審判光柱傷害+14%、暴率+6%。" },
+  { id: "acc_pr_punish", slot: "accessory", name: "神聖懲戒的刻印+", tier: "☆8 傳說", jobs: ["祭司"], uniqueId: "u_acc_pr_punish", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 18, castSpd: 12 }, awakenedStats: {}, desc: "【限祭司】暴傷+18%、施法速+12%。" },
+  { id: "acc_pr_baptism", slot: "accessory", name: "聖光洗禮的刻印+", tier: "☆8 傳說", jobs: ["祭司"], uniqueId: "u_acc_pr_bap", baseStats: { hpFlat: 756 }, passiveStats: { atkPct: 12, dmgPct: 8 }, awakenedStats: {}, desc: "【限祭司】攻擊力+12%、總傷+8%。" },
 
- { id: "acc_hl_spring", slot: "accessory", name: "生命之泉的刻印+", tier: "☆8 傳說", jobs: ["治癒師"], uniqueId: "u_acc_hl_spring", baseStats: { hpFlat: 756 }, passiveStats: { castSpd: 18, atkPct: 10 }, awakenedStats: {}, desc: "【限治癒師】治療與攻擊力+10%、施法速+18%。" },
- { id: "acc_hl_shield", slot: "accessory", name: "庇護的刻印+", tier: "☆8 傳說", jobs: ["治癒師"], uniqueId: "u_acc_hl_shield", baseStats: { hpFlat: 756 }, passiveStats: { defPct: 15, dmgPct: 8 }, awakenedStats: {}, desc: "【限治癒師】防禦+15%、總傷+8%。" },
- { id: "acc_hl_purify", slot: "accessory", name: "淨化之光的刻印+", tier: "☆8 傳說", jobs: ["治癒師"], uniqueId: "u_acc_hl_purify", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 8, dmgPct: 8 }, awakenedStats: {}, desc: "【限治癒師】暴率+8%、總傷+8%。" },
+  { id: "acc_hl_spring", slot: "accessory", name: "生命之泉的刻印+", tier: "☆8 傳說", jobs: ["治癒師"], uniqueId: "u_acc_hl_spring", baseStats: { hpFlat: 756 }, passiveStats: { castSpd: 18, atkPct: 10 }, awakenedStats: {}, desc: "【限治癒師】治療與攻擊力+10%、施法速+18%。" },
+  { id: "acc_hl_shield", slot: "accessory", name: "庇護的刻印+", tier: "☆8 傳說", jobs: ["治癒師"], uniqueId: "u_acc_hl_shield", baseStats: { hpFlat: 756 }, passiveStats: { defPct: 15, dmgPct: 8 }, awakenedStats: {}, desc: "【限治癒師】防禦+15%、總傷+8%。" },
+  { id: "acc_hl_purify", slot: "accessory", name: "淨化之光的刻印+", tier: "☆8 傳說", jobs: ["治癒師"], uniqueId: "u_acc_hl_purify", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 8, dmgPct: 8 }, awakenedStats: {}, desc: "【限治癒師】暴率+8%、總傷+8%。" },
 
- { id: "acc_mk_suppression", slot: "accessory", name: "壓抑的刻印+（壓抑+）", tier: "☆8 傳說", jobs: ["修道士"], uniqueId: "u_acc_mk_sup", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 14, critRate: 6 }, awakenedStats: {}, desc: "【限修道士・台版實測】技能2破防強化，總傷+14%、暴率+6%。" },
- { id: "acc_mk_fist", slot: "accessory", name: "破戒拳的刻印+", tier: "☆8 傳說", jobs: ["修道士"], uniqueId: "u_acc_mk_fist", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 16, critDmg: 14 }, awakenedStats: {}, desc: "【限修道士】重擊傷+16%、暴傷+14%。" },
- { id: "acc_mk_palm", slot: "accessory", name: "連環掌的刻印+", tier: "☆8 傳說", jobs: ["修道士"], uniqueId: "u_acc_mk_palm", baseStats: { hpFlat: 756 }, passiveStats: { chasePct: 15, atkSpd: 10 }, awakenedStats: {}, desc: "【限修道士】追擊率+15%、攻速+10%。" },
+  { id: "acc_mk_suppression", slot: "accessory", name: "壓抑的刻印+（壓抑+）", tier: "☆8 傳說", jobs: ["修道士"], uniqueId: "u_acc_mk_sup", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 14, critRate: 6 }, awakenedStats: {}, desc: "【限修道士・台版實測】技能2破防強化，總傷+14%、暴率+6%。" },
+  { id: "acc_mk_fist", slot: "accessory", name: "破戒拳的刻印+", tier: "☆8 傳說", jobs: ["修道士"], uniqueId: "u_acc_mk_fist", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 16, critDmg: 14 }, awakenedStats: {}, desc: "【限修道士】重擊傷+16%、暴傷+14%。" },
+  { id: "acc_mk_palm", slot: "accessory", name: "連環掌的刻印+", tier: "☆8 傳說", jobs: ["修道士"], uniqueId: "u_acc_mk_palm", baseStats: { hpFlat: 756 }, passiveStats: { chasePct: 15, atkSpd: 10 }, awakenedStats: {}, desc: "【限修道士】追擊率+15%、攻速+10%。" },
 
- // ================= 飾品符文：吟遊系（吟遊詩人 / 舞者 / 樂師） =================
- { id: "acc_bd_march", slot: "accessory", name: "激昂樂章的刻印+", tier: "☆8 傳說", jobs: ["吟遊詩人"], uniqueId: "u_acc_bd_march", baseStats: { hpFlat: 756 }, passiveStats: { atkPct: 12, dmgPct: 8 }, awakenedStats: {}, desc: "【限吟遊詩人】全隊增幅，攻擊力+12%、總傷+8%。" },
- { id: "acc_bd_discord", slot: "accessory", name: "不諧和音的刻印+", tier: "☆8 傳說", jobs: ["吟遊詩人"], uniqueId: "u_acc_bd_disc", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 18, chasePct: 10 }, awakenedStats: {}, desc: "【限吟遊詩人】暴傷+18%、追擊率+10%。" },
- { id: "acc_bd_anthem", slot: "accessory", name: "英雄讚歌的刻印+", tier: "☆8 傳說", jobs: ["吟遊詩人"], uniqueId: "u_acc_bd_anth", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 8, castSpd: 12 }, awakenedStats: {}, desc: "【限吟遊詩人】暴率+8%、施法速+12%。" },
+  // ================= 飾品符文：吟遊系（吟遊詩人 / 舞者 / 樂師） =================
+  { id: "acc_bd_march", slot: "accessory", name: "激昂樂章的刻印+", tier: "☆8 傳說", jobs: ["吟遊詩人"], uniqueId: "u_acc_bd_march", baseStats: { hpFlat: 756 }, passiveStats: { atkPct: 12, dmgPct: 8 }, awakenedStats: {}, desc: "【限吟遊詩人】全隊增幅，攻擊力+12%、總傷+8%。" },
+  { id: "acc_bd_discord", slot: "accessory", name: "不諧和音的刻印+", tier: "☆8 傳說", jobs: ["吟遊詩人"], uniqueId: "u_acc_bd_disc", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 18, chasePct: 10 }, awakenedStats: {}, desc: "【限吟遊詩人】暴傷+18%、追擊率+10%。" },
+  { id: "acc_bd_anthem", slot: "accessory", name: "英雄讚歌的刻印+", tier: "☆8 傳說", jobs: ["吟遊詩人"], uniqueId: "u_acc_bd_anth", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 8, castSpd: 12 }, awakenedStats: {}, desc: "【限吟遊詩人】暴率+8%、施法速+12%。" },
 
- { id: "acc_dn_step", slot: "accessory", name: "魅惑舞步的刻印+", tier: "☆8 傳說", jobs: ["舞者"], uniqueId: "u_acc_dn_step", baseStats: { hpFlat: 756 }, passiveStats: { atkSpd: 16, critRate: 7 }, awakenedStats: {}, desc: "【限舞者】攻速+16%、暴率+7%。" },
- { id: "acc_dn_spin", slot: "accessory", name: "華麗旋轉的刻印+", tier: "☆8 傳說", jobs: ["舞者"], uniqueId: "u_acc_dn_spin", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 13, critDmg: 12 }, awakenedStats: {}, desc: "【限舞者】總傷+13%、暴傷+12%。" },
- { id: "acc_dn_fever", slot: "accessory", name: "狂熱節拍的刻印+", tier: "☆8 傳說", jobs: ["舞者"], uniqueId: "u_acc_dn_fever", baseStats: { hpFlat: 756 }, passiveStats: { chasePct: 14, atkPct: 8 }, awakenedStats: {}, desc: "【限舞者】追擊率+14%、攻擊力+8%。" },
+  { id: "acc_dn_step", slot: "accessory", name: "魅惑舞步的刻印+", tier: "☆8 傳說", jobs: ["舞者"], uniqueId: "u_acc_dn_step", baseStats: { hpFlat: 756 }, passiveStats: { atkSpd: 16, critRate: 7 }, awakenedStats: {}, desc: "【限舞者】攻速+16%、暴率+7%。" },
+  { id: "acc_dn_spin", slot: "accessory", name: "華麗旋轉的刻印+", tier: "☆8 傳說", jobs: ["舞者"], uniqueId: "u_acc_dn_spin", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 13, critDmg: 12 }, awakenedStats: {}, desc: "【限舞者】總傷+13%、暴傷+12%。" },
+  { id: "acc_dn_fever", slot: "accessory", name: "狂熱節拍的刻印+", tier: "☆8 傳說", jobs: ["舞者"], uniqueId: "u_acc_dn_fever", baseStats: { hpFlat: 756 }, passiveStats: { chasePct: 14, atkPct: 8 }, awakenedStats: {}, desc: "【限舞者】追擊率+14%、攻擊力+8%。" },
 
- { id: "acc_ms_chord", slot: "accessory", name: "共鳴和弦的刻印+", tier: "☆8 傳說", jobs: ["樂師"], uniqueId: "u_acc_ms_chord", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 12, castSpd: 14 }, awakenedStats: {}, desc: "【限樂師】總傷+12%、施法速+14%。" },
- { id: "acc_ms_sonic", slot: "accessory", name: "破甲音波的刻印+", tier: "☆8 傳說", jobs: ["樂師"], uniqueId: "u_acc_ms_sonic", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 18, heavyDmg: 10 }, awakenedStats: {}, desc: "【限樂師】暴傷+18%、重擊傷+10%。" },
- { id: "acc_ms_encore", slot: "accessory", name: "安可的刻印+", tier: "☆8 傳說", jobs: ["樂師"], uniqueId: "u_acc_ms_encore", baseStats: { hpFlat: 756 }, passiveStats: { chasePct: 15, critRate: 6 }, awakenedStats: {}, desc: "【限樂師】追擊率+15%、暴率+6%。" },
+  { id: "acc_ms_chord", slot: "accessory", name: "共鳴和弦的刻印+", tier: "☆8 傳說", jobs: ["樂師"], uniqueId: "u_acc_ms_chord", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 12, castSpd: 14 }, awakenedStats: {}, desc: "【限樂師】總傷+12%、施法速+14%。" },
+  { id: "acc_ms_sonic", slot: "accessory", name: "破甲音波的刻印+", tier: "☆8 傳說", jobs: ["樂師"], uniqueId: "u_acc_ms_sonic", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 18, heavyDmg: 10 }, awakenedStats: {}, desc: "【限樂師】暴傷+18%、重擊傷+10%。" },
+  { id: "acc_ms_encore", slot: "accessory", name: "安可的刻印+", tier: "☆8 傳說", jobs: ["樂師"], uniqueId: "u_acc_ms_encore", baseStats: { hpFlat: 756 }, passiveStats: { chasePct: 15, critRate: 6 }, awakenedStats: {}, desc: "【限樂師】追擊率+15%、暴率+6%。" },
 
- // ================= 飾品符文：盜賊系（盜賊 / 格鬥家 / 雙刀客） =================
- { id: "acc_rg_poison", slot: "accessory", name: "毒霧的刻印+（毒霧+）", tier: "☆8 傳說", jobs: ["盜賊"], uniqueId: "u_acc_rg_poison", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 15, chasePct: 10 }, awakenedStats: {}, desc: "【限盜賊・台版實測】技能4毒素擴散，總傷+15%、追擊率+10%。" },
- { id: "acc_rg_twilight", slot: "accessory", name: "暮色的刻印+（暮色+）", tier: "☆8 傳說", jobs: ["盜賊"], uniqueId: "u_acc_rg_twilight", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 22, critRate: 6 }, awakenedStats: {}, desc: "【限盜賊・台版實測】技能5暗影爆發，暴傷+22%、暴率+6%。" },
- { id: "acc_rg_explosion", slot: "accessory", name: "爆炸的刻印+（爆炸+）", tier: "☆8 傳說", jobs: ["盜賊"], uniqueId: "u_acc_rg_exp", baseStats: { hpFlat: 756 }, passiveStats: { atkPct: 12, dmgPct: 8 }, awakenedStats: {}, desc: "【限盜賊・台版實測】技能3引爆增傷，攻擊力+12%、總傷+8%。" },
- { id: "acc_rg_infuse", slot: "accessory", name: "注入的刻印+（注入+）", tier: "☆8 傳說", jobs: ["盜賊"], uniqueId: "u_acc_rg_infuse", baseStats: { hpFlat: 756 }, passiveStats: { atkSpd: 16, chasePct: 12 }, awakenedStats: {}, desc: "【限盜賊・台版實測】技能5劇毒注入連擊，攻速+16%、追擊率+12%。" },
+  // ================= 飾品符文：盜賊系（盜賊 / 格鬥家 / 雙刀客） =================
+  { id: "acc_rg_poison", slot: "accessory", name: "毒霧的刻印+（毒霧+）", tier: "☆8 傳說", jobs: ["盜賊"], uniqueId: "u_acc_rg_poison", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 15, chasePct: 10 }, awakenedStats: {}, desc: "【限盜賊・台版實測】技能4毒素擴散，總傷+15%、追擊率+10%。" },
+  { id: "acc_rg_twilight", slot: "accessory", name: "暮色的刻印+（暮色+）", tier: "☆8 傳說", jobs: ["盜賊"], uniqueId: "u_acc_rg_twilight", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 22, critRate: 6 }, awakenedStats: {}, desc: "【限盜賊・台版實測】技能5暗影爆發，暴傷+22%、暴率+6%。" },
+  { id: "acc_rg_explosion", slot: "accessory", name: "爆炸的刻印+（爆炸+）", tier: "☆8 傳說", jobs: ["盜賊"], uniqueId: "u_acc_rg_exp", baseStats: { hpFlat: 756 }, passiveStats: { atkPct: 12, dmgPct: 8 }, awakenedStats: {}, desc: "【限盜賊・台版實測】技能3引爆增傷，攻擊力+12%、總傷+8%。" },
+  { id: "acc_rg_infuse", slot: "accessory", name: "注入的刻印+（注入+）", tier: "☆8 傳說", jobs: ["盜賊"], uniqueId: "u_acc_rg_infuse", baseStats: { hpFlat: 756 }, passiveStats: { atkSpd: 16, chasePct: 12 }, awakenedStats: {}, desc: "【限盜賊・台版實測】技能5劇毒注入連擊，攻速+16%、追擊率+12%。" },
 
- { id: "acc_ft_combo", slot: "accessory", name: "連環拳的刻印+（連擊+）", tier: "☆8 傳說", jobs: ["格鬥家"], uniqueId: "u_acc_ft_combo", baseStats: { hpFlat: 756 }, passiveStats: { atkSpd: 18, chasePct: 14 }, awakenedStats: {}, desc: "【限格鬥家・台版補齊】高速拳腳連段觸發額外追擊，攻速+18%、追擊率+14%。" },
- { id: "acc_ft_dragon", slot: "accessory", name: "昇龍的刻印+（昇龍+）", tier: "☆8 傳說", jobs: ["格鬥家"], uniqueId: "u_acc_ft_dragon", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 18, critDmg: 14 }, awakenedStats: {}, desc: "【限格鬥家・台版補齊】重擊上勾拳爆發，重擊傷+18%、暴傷+14%。" },
- { id: "acc_ft_spirit", slot: "accessory", name: "鬥氣的刻印+（鬥氣+）", tier: "☆8 傳說", jobs: ["格鬥家"], uniqueId: "u_acc_ft_spirit", baseStats: { hpFlat: 756 }, passiveStats: { atkPct: 12, critRate: 8 }, awakenedStats: {}, desc: "【限格鬥家・台版補齊】氣勁纏身強化，攻擊力+12%、暴率+8%。" },
- { id: "acc_ft_break", slot: "accessory", name: "碎甲拳的刻印+（碎甲+）", tier: "☆8 傳說", jobs: ["格鬥家"], uniqueId: "u_acc_ft_break", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 14, heavyDmg: 10 }, awakenedStats: {}, desc: "【限格鬥家・台版補齊】破防重拳增傷，總傷+14%、重擊傷+10%。" },
+  { id: "acc_ft_combo", slot: "accessory", name: "連環拳的刻印+（連擊+）", tier: "☆8 傳說", jobs: ["格鬥家"], uniqueId: "u_acc_ft_combo", baseStats: { hpFlat: 756 }, passiveStats: { atkSpd: 18, chasePct: 14 }, awakenedStats: {}, desc: "【限格鬥家・台版補齊】高速拳腳連段觸發額外追擊，攻速+18%、追擊率+14%。" },
+  { id: "acc_ft_dragon", slot: "accessory", name: "昇龍的刻印+（昇龍+）", tier: "☆8 傳說", jobs: ["格鬥家"], uniqueId: "u_acc_ft_dragon", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 18, critDmg: 14 }, awakenedStats: {}, desc: "【限格鬥家・台版補齊】重擊上勾拳爆發，重擊傷+18%、暴傷+14%。" },
+  { id: "acc_ft_spirit", slot: "accessory", name: "鬥氣的刻印+（鬥氣+）", tier: "☆8 傳說", jobs: ["格鬥家"], uniqueId: "u_acc_ft_spirit", baseStats: { hpFlat: 756 }, passiveStats: { atkPct: 12, critRate: 8 }, awakenedStats: {}, desc: "【限格鬥家・台版補齊】氣勁纏身強化，攻擊力+12%、暴率+8%。" },
+  { id: "acc_ft_break", slot: "accessory", name: "碎甲拳的刻印+（碎甲+）", tier: "☆8 傳說", jobs: ["格鬥家"], uniqueId: "u_acc_ft_break", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 14, heavyDmg: 10 }, awakenedStats: {}, desc: "【限格鬥家・台版補齊】破防重拳增傷，總傷+14%、重擊傷+10%。" },
 
- { id: "acc_db_needles", slot: "accessory", name: "千針的刻印+", tier: "☆8 傳說", jobs: ["雙刀客"], uniqueId: "u_acc_db_needles", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 14, critRate: 6 }, awakenedStats: {}, desc: "【限雙刀客】將分裂斬替換為千針連續攻擊，傷害+14%、暴率+6%。" },
- { id: "acc_db_whirlwind", slot: "accessory", name: "旋風斬的刻印+", tier: "☆8 傳說", jobs: ["雙刀客"], uniqueId: "u_acc_db_whirl", baseStats: { hpFlat: 756 }, passiveStats: { atkSpd: 18, chasePct: 12 }, awakenedStats: {}, desc: "【限雙刀客】攻速+18%、追擊率+12%。" },
- { id: "acc_db_frenzy", slot: "accessory", name: "血腥狂熱的刻印+", tier: "☆8 傳說", jobs: ["雙刀客"], uniqueId: "u_acc_db_frenzy", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 20, atkPct: 6 }, awakenedStats: {}, desc: "【限雙刀客】暴擊傷害+20%、攻擊力+6%。" }
+  { id: "acc_db_needles", slot: "accessory", name: "千針的刻印+", tier: "☆8 傳說", jobs: ["雙刀客"], uniqueId: "u_acc_db_needles", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 14, critRate: 6 }, awakenedStats: {}, desc: "【限雙刀客】將分裂斬替換為千針連續攻擊，傷害+14%、暴率+6%。" },
+  { id: "acc_db_whirlwind", slot: "accessory", name: "旋風斬的刻印+", tier: "☆8 傳說", jobs: ["雙刀客"], uniqueId: "u_acc_db_whirl", baseStats: { hpFlat: 756 }, passiveStats: { atkSpd: 18, chasePct: 12 }, awakenedStats: {}, desc: "【限雙刀客】攻速+18%、追擊率+12%。" },
+  { id: "acc_db_frenzy", slot: "accessory", name: "血腥狂熱的刻印+", tier: "☆8 傳說", jobs: ["雙刀客"], uniqueId: "u_acc_db_frenzy", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 20, atkPct: 6 }, awakenedStats: {}, desc: "【限雙刀客】暴擊傷害+20%、攻擊力+6%。" }
 ];
 
 const SLOTS = [
- { key: "weapon", label: "武器位", container: "slots-main", type: "weapon" },
- { key: "emblem", label: "徽章位", container: "slots-main", type: "emblem" },
- { key: "armor1", label: "防具 1", container: "slots-armor", type: "armor" },
- { key: "armor2", label: "防具 2", container: "slots-armor", type: "armor" },
- { key: "armor3", label: "防具 3", container: "slots-armor", type: "armor" },
- { key: "armor4", label: "防具 4", container: "slots-armor", type: "armor" },
- { key: "armor5", label: "防具 5", container: "slots-armor", type: "armor" },
- { key: "acc1", label: "飾品 1", container: "slots-acc", type: "accessory" },
- { key: "acc2", label: "飾品 2", container: "slots-acc", type: "accessory" },
- { key: "acc3", label: "飾品 3", container: "slots-acc", type: "accessory" }
+  { key: "weapon", label: "武器位", container: "slots-main", type: "weapon" },
+  { key: "emblem", label: "徽章位", container: "slots-main", type: "emblem" },
+  { key: "armor1", label: "防具 1", container: "slots-armor", type: "armor" },
+  { key: "armor2", label: "防具 2", container: "slots-armor", type: "armor" },
+  { key: "armor3", label: "防具 3", container: "slots-armor", type: "armor" },
+  { key: "armor4", label: "防具 4", container: "slots-armor", type: "armor" },
+  { key: "armor5", label: "防具 5", container: "slots-armor", type: "armor" },
+  { key: "acc1", label: "飾品 1", container: "slots-acc", type: "accessory" },
+  { key: "acc2", label: "飾品 2", container: "slots-acc", type: "accessory" },
+  { key: "acc3", label: "飾品 3", container: "slots-acc", type: "accessory" }
 ];
 
 const JOB_ACC_MAP = {
- "大劍戰士": ["acc_gs_blockade", "acc_gs_critical", "acc_gs_elastic"],
- "劍術士": ["acc_sm_flower", "acc_sm_pierce", "acc_sm_dancer"],
- "戰士": ["acc_wa_apex", "acc_wa_onslaught", "acc_wa_charge"],
- "弓手": ["acc_ar_fatal", "acc_ar_wound", "acc_ar_sonic"],
- "長弓兵": ["acc_lb_falcon", "acc_lb_chain", "acc_lb_pierce"],
- "弩手": ["acc_cb_powder", "acc_cb_scatter", "acc_cb_rapid"],
- "法師": ["acc_mg_arcane", "acc_mg_meteor", "acc_mg_surge"],
- "火焰術士": ["acc_py_fireball", "acc_py_landslide", "acc_py_heart"],
- "冰霜術士": ["acc_cr_sword", "acc_cr_icicle", "acc_cr_north"],
- "電擊術士": ["acc_lt_forcefield", "acc_lt_thunderbolt", "acc_lt_conduit"],
- "暗黑術士": ["acc_dk_blueflame", "acc_dk_ash", "acc_dk_curse"],
- "祭司": ["acc_pr_punish", "acc_pr_judge", "acc_pr_baptism"],
- "治癒師": ["acc_hl_purify", "acc_hl_spring", "acc_hl_shield"],
- "修道士": ["acc_mk_fist", "acc_mk_suppression", "acc_mk_palm"],
- "吟遊詩人": ["acc_bd_discord", "acc_bd_march", "acc_bd_anthem"],
- "舞者": ["acc_dn_spin", "acc_dn_fever", "acc_dn_step"],
- "樂師": ["acc_ms_sonic", "acc_ms_encore", "acc_ms_chord"],
- "盜賊": ["acc_rg_twilight", "acc_rg_poison", "acc_rg_explosion"],
- "格鬥家": ["acc_ft_dragon", "acc_ft_combo", "acc_ft_spirit"],
- "雙刀客": ["acc_db_frenzy", "acc_db_needles", "acc_db_whirlwind"]
+  "大劍戰士": ["acc_gs_blockade", "acc_gs_critical", "acc_gs_elastic"],
+  "劍術士": ["acc_sm_flower", "acc_sm_pierce", "acc_sm_dancer"],
+  "戰士": ["acc_wa_apex", "acc_wa_onslaught", "acc_wa_charge"],
+  "弓手": ["acc_ar_fatal", "acc_ar_wound", "acc_ar_sonic"],
+  "長弓兵": ["acc_lb_falcon", "acc_lb_chain", "acc_lb_pierce"],
+  "弩手": ["acc_cb_powder", "acc_cb_scatter", "acc_cb_rapid"],
+  "法師": ["acc_mg_arcane", "acc_mg_meteor", "acc_mg_surge"],
+  "火焰術士": ["acc_py_fireball", "acc_py_landslide", "acc_py_heart"],
+  "冰霜術士": ["acc_cr_sword", "acc_cr_icicle", "acc_cr_north"],
+  "電擊術士": ["acc_lt_forcefield", "acc_lt_thunderbolt", "acc_lt_conduit"],
+  "暗黑術士": ["acc_dk_blueflame", "acc_dk_ash", "acc_dk_curse"],
+  "祭司": ["acc_pr_punish", "acc_pr_judge", "acc_pr_baptism"],
+  "治癒師": ["acc_hl_purify", "acc_hl_spring", "acc_hl_shield"],
+  "修道士": ["acc_mk_fist", "acc_mk_suppression", "acc_mk_palm"],
+  "吟遊詩人": ["acc_bd_discord", "acc_bd_march", "acc_bd_anthem"],
+  "舞者": ["acc_dn_spin", "acc_dn_fever", "acc_dn_step"],
+  "樂師": ["acc_ms_sonic", "acc_ms_encore", "acc_ms_chord"],
+  "盜賊": ["acc_rg_twilight", "acc_rg_poison", "acc_rg_explosion"],
+  "格鬥家": ["acc_ft_dragon", "acc_ft_combo", "acc_ft_spirit"],
+  "雙刀客": ["acc_db_frenzy", "acc_db_needles", "acc_db_whirlwind"]
 };
 
 // 動態暴力搜尋並回傳該職業「真實符文數據下期望輸出指數（dpsIndex）最高」的合法配置（用於套餐 C）
 function findOptimalBuildForJob(job, condition) {
- const accCandidates = RUNES.filter(r => r.slot === "accessory" && r.jobs.includes(job));
- // 依單顆期望貢獻排序取前 3 顆不同 uniqueId 的本職飾品
- const scoredAccs = accCandidates.map(r => {
- const tempBuild = { job, equipped: { acc1: r.id } };
- return { id: r.id, uid: r.uniqueId, score: evaluateBuild(tempBuild, condition).dpsIndex };
- }).sort((a, b) => b.score - a.score);
- const bestAccs = [];
- const usedAccUid = new Set();
- for (const item of scoredAccs) {
- if (!usedAccUid.has(item.uid)) {
- bestAccs.push(item.id);
- usedAccUid.add(item.uid);
- if (bestAccs.length === 3) break;
- }
- }
+  const accCandidates = RUNES.filter(r => r.slot === "accessory" && r.jobs.includes(job));
+  const scoredAccs = accCandidates.map(r => {
+    const tempBuild = { job, equipped: { acc1: r.id } };
+    return { id: r.id, uid: r.uniqueId, score: evaluateBuild(tempBuild, condition).dpsIndex };
+  }).sort((a, b) => b.score - a.score);
+  const bestAccs = [];
+  const usedAccUid = new Set();
+  for (const item of scoredAccs) {
+    if (!usedAccUid.has(item.uid)) {
+      bestAccs.push(item.id);
+      usedAccUid.add(item.uid);
+      if (bestAccs.length === 3) break;
+    }
+  }
 
- const weapons = RUNES.filter(r => r.slot === "weapon" && (r.jobs.includes("ALL") || r.jobs.includes(job)));
- const emblems = RUNES.filter(r => r.slot === "emblem" && (r.jobs.includes("ALL") || r.jobs.includes(job)));
- const armors = RUNES.filter(r => r.slot === "armor" && (r.jobs.includes("ALL") || r.jobs.includes(job)));
+  const weapons = RUNES.filter(r => r.slot === "weapon" && (r.jobs.includes("ALL") || r.jobs.includes(job)));
+  const emblems = RUNES.filter(r => r.slot === "emblem" && (r.jobs.includes("ALL") || r.jobs.includes(job)));
+  const armors = RUNES.filter(r => r.slot === "armor" && (r.jobs.includes("ALL") || r.jobs.includes(job)));
 
- // 產生所有合法 5 件防具組合（不重複 uniqueId、不違反 conflictGroup）
- const armorCombos = [];
- function pickArmors(startIdx, chosen, usedUid, usedConflict) {
- if (chosen.length === 5) {
- armorCombos.push(chosen.slice());
- return;
- }
- for (let i = startIdx; i < armors.length; i++) {
- const a = armors[i];
- if (a.uniqueId && usedUid.has(a.uniqueId)) continue;
- if (a.conflictGroup && usedConflict.has(a.conflictGroup)) continue;
- if (a.uniqueId) usedUid.add(a.uniqueId);
- if (a.conflictGroup) usedConflict.add(a.conflictGroup);
- chosen.push(a.id);
- pickArmors(i + 1, chosen, usedUid, usedConflict);
- chosen.pop();
- if (a.uniqueId) usedUid.delete(a.uniqueId);
- if (a.conflictGroup) usedConflict.delete(a.conflictGroup);
- }
- }
- pickArmors(0, [], new Set(), new Set());
+  const armorCombos = [];
+  function pickArmors(startIdx, chosen, usedUid, usedConflict) {
+    if (chosen.length === 5) {
+      armorCombos.push(chosen.slice());
+      return;
+    }
+    for (let i = startIdx; i < armors.length; i++) {
+      const a = armors[i];
+      if (a.uniqueId && usedUid.has(a.uniqueId)) continue;
+      if (a.conflictGroup && usedConflict.has(a.conflictGroup)) continue;
+      if (a.uniqueId) usedUid.add(a.uniqueId);
+      if (a.conflictGroup) usedConflict.add(a.conflictGroup);
+      chosen.push(a.id);
+      pickArmors(i + 1, chosen, usedUid, usedConflict);
+      chosen.pop();
+      if (a.uniqueId) usedUid.delete(a.uniqueId);
+      if (a.conflictGroup) usedConflict.delete(a.conflictGroup);
+    }
+  }
+  pickArmors(0, [], new Set(), new Set());
 
- let bestScore = -1;
- let bestEquip = null;
+  let bestScore = -1;
+  let bestEquip = null;
 
- for (const w of weapons) {
- for (const e of emblems) {
- for (const ac of armorCombos) {
- const eq = {
- weapon: w.id,
- emblem: e.id,
- armor1: ac[0], armor2: ac[1], armor3: ac[2], armor4: ac[3], armor5: ac[4],
- acc1: bestAccs[0] || "", acc2: bestAccs[1] || "", acc3: bestAccs[2] || ""
- };
- const res = evaluateBuild({ job, equipped: eq }, condition);
- if (res.dpsIndex > bestScore) {
- bestScore = res.dpsIndex;
- bestEquip = eq;
- }
- }
- }
- }
+  for (const w of weapons) {
+    for (const e of emblems) {
+      for (const ac of armorCombos) {
+        const eq = {
+          weapon: w.id,
+          emblem: e.id,
+          armor1: ac[0], armor2: ac[1], armor3: ac[2], armor4: ac[3], armor5: ac[4],
+          acc1: bestAccs[0] || "", acc2: bestAccs[1] || "", acc3: bestAccs[2] || ""
+        };
+        const res = evaluateBuild({ job, equipped: eq }, condition);
+        if (res.dpsIndex > bestScore) {
+          bestScore = res.dpsIndex;
+          bestEquip = eq;
+        }
+      }
+    }
+  }
 
- return { job, equipped: bestEquip };
+  return { job, equipped: bestEquip };
 }
 
 function makeDefaultBuild(job, variant) {
- const accs = JOB_ACC_MAP[job] || ["acc_gs_blockade", "acc_gs_critical", "acc_gs_elastic"];
- const cond = (typeof appState !== "undefined" && appState.condition) ? appState.condition : "normal";
- if (variant === "C") {
- return findOptimalBuildForJob(job, cond);
- }
- if (variant === "B") {
- // 套餐 B：台版實測「缺陷暴君流（暴君 + 永恆 + 無法者）」
- return {
- job,
- equipped: {
- weapon: "w_tyrant", emblem: "e_distant_light",
- armor1: "a_sealed_fate", armor2: "a_eternal", armor3: "a_outlaw",
- armor4: "a_pale_flash", armor5: "a_nameless_chaos",
- acc1: accs[0], acc2: accs[1], acc3: accs[2]
- }
- };
- }
- // 套餐 A：台版實測「萬道水流覺醒流（萬道水流 + 遙遠之光 + 覺醒套組）」
- return {
- job,
- equipped: {
- weapon: "w_thousand_streams", emblem: "e_distant_light",
- armor1: "a_sealed_fate", armor2: "a_overwhelming", armor3: "a_delicate",
- armor4: "a_pale_flash", armor5: "a_blind_prophet",
- acc1: accs[0], acc2: accs[1], acc3: accs[2]
- }
- };
+  const accs = JOB_ACC_MAP[job] || ["acc_gs_blockade", "acc_gs_critical", "acc_gs_elastic"];
+  const cond = (typeof appState !== "undefined" && appState.condition) ? appState.condition : "normal";
+  if (variant === "C") {
+    return findOptimalBuildForJob(job, cond);
+  }
+  if (variant === "B") {
+    return {
+      job,
+      equipped: {
+        weapon: "w_tyrant", emblem: "e_distant_light",
+        armor1: "a_sealed_fate", armor2: "a_eternal", armor3: "a_outlaw",
+        armor4: "a_pale_flash", armor5: "a_nameless_chaos",
+        acc1: accs[0], acc2: accs[1], acc3: accs[2]
+      }
+    };
+  }
+  return {
+    job,
+    equipped: {
+      weapon: "w_thousand_streams", emblem: "e_distant_light",
+      armor1: "a_sealed_fate", armor2: "a_overwhelming", armor3: "a_delicate",
+      armor4: "a_pale_flash", armor5: "a_blind_prophet",
+      acc1: accs[0], acc2: accs[1], acc3: accs[2]
+    }
+  };
 }
 
-let appState = JSON.parse(localStorage.getItem("mabi_s1_abc_v8_1") || localStorage.getItem("mabi_s1_abc_v8_1") || localStorage.getItem("mabi_s1_abc_v4") || "null");
+let appState = null;
+try {
+  appState = JSON.parse(localStorage.getItem("mabi_s1_abc_v8_1") || localStorage.getItem("mabi_s1_abc_v4") || "null");
+} catch (e) {
+  appState = null;
+}
 if (!appState) {
- appState = {
- activePreset: "A",
- condition: "normal",
- chasePoints: 3900,
- jobLevel: 1000,
- stackRatio: 1,
- baseCritRate: 15,
- baseCritDmg: 150,
- presets: {}
- };
+  appState = {
+    activePreset: "A",
+    condition: "normal",
+    chasePoints: 3900,
+    jobLevel: 1000,
+    stackRatio: 1,
+    baseCritRate: 15,
+    baseCritDmg: 150,
+    presets: {}
+  };
 }
 if (typeof appState.jobLevel !== "number") appState.jobLevel = 1000;
 if (typeof appState.stackRatio !== "number") appState.stackRatio = 1;
@@ -665,603 +666,600 @@ if (!appState.presets.B) appState.presets.B = makeDefaultBuild("大劍戰士", "
 if (!appState.presets.C) appState.presets.C = makeDefaultBuild("大劍戰士", "C");
 
 function currentBuild() {
- return appState.presets[appState.activePreset];
+  return appState.presets[appState.activePreset];
 }
 
 function toggleAdvPanel() {
- const panel = document.getElementById("advPanel");
- const arrow = document.getElementById("advArrow");
- const isHidden = panel.classList.toggle("hidden");
- arrow.textContent = isHidden ? "▼" : "▲";
+  const panel = document.getElementById("advPanel");
+  const arrow = document.getElementById("advArrow");
+  const isHidden = panel.classList.toggle("hidden");
+  arrow.textContent = isHidden ? "▼" : "▲";
 }
 
 function setStackRatio(ratio) {
- appState.stackRatio = ratio;
- [0.5, 0.8, 1].forEach(r => {
- const btn = document.getElementById(`stack-${r}`);
- if (btn) btn.classList.toggle("active", Math.abs(appState.stackRatio - r) < 0.01);
- });
- recalculate();
+  appState.stackRatio = ratio;
+  [0.5, 0.8, 1].forEach(r => {
+    const btn = document.getElementById(`stack-${r}`);
+    if (btn) btn.classList.toggle("active", Math.abs(appState.stackRatio - r) < 0.01);
+  });
+  recalculate();
 }
 
 function resetAdvSettings() {
- appState.jobLevel = 1000;
- appState.stackRatio = 1;
- appState.baseCritRate = 15;
- appState.baseCritDmg = 150;
- document.getElementById("jobLevelInput").value = 1000;
- document.getElementById("baseCritRateInput").value = 15;
- document.getElementById("baseCritDmgInput").value = 150;
- setStackRatio(1);
+  appState.jobLevel = 1000;
+  appState.stackRatio = 1;
+  appState.baseCritRate = 15;
+  appState.baseCritDmg = 150;
+  document.getElementById("jobLevelInput").value = 1000;
+  document.getElementById("baseCritRateInput").value = 15;
+  document.getElementById("baseCritDmgInput").value = 150;
+  setStackRatio(1);
+}
+
+function buildSearchBlob(r) {
+  const parts = [r.name, r.desc, r.tier, ...(r.jobs || [])];
+  const p = r.passiveStats || {};
+  const a = r.awakenedStats || {};
+  const b = r.baseStats || {};
+  if ((p.atkPct || 0) > 0 || (a.atkPct || 0) > 0) parts.push("攻擊趴數 攻擊% 攻% 物理攻擊 魔攻 攻擊力");
+  if ((b.atkFlat || 0) > 0) parts.push("基礎攻擊 攻擊力 白值 攻");
+  if ((b.defFlat || 0) > 0 || (p.defPct || 0) > 0) parts.push("防禦 防禦力 減傷 坦度");
+  if ((b.hpFlat || 0) > 0) parts.push("體力 生命 HP 血量");
+  if ((p.critRate || 0) > 0 || (a.critRate || 0) > 0) parts.push("暴率 暴擊率 會心率 爆率");
+  if ((p.critDmg || 0) > 0 || (a.critDmg || 0) > 0) parts.push("暴傷 暴擊傷害 爆傷");
+  if ((p.dmgPct || 0) > 0 || (a.dmgPct || 0) > 0) parts.push("總傷 增傷 傷害 傷害趴數 傷%");
+  if ((p.heavyDmg || 0) > 0 || (a.heavyDmg || 0) > 0) parts.push("重擊 重擊傷 蓄力 強擊");
+  if ((p.atkSpd || 0) > 0 || (a.atkSpd || 0) > 0) parts.push("攻速 攻擊速度 攻速趴數");
+  if ((p.castSpd || 0) > 0 || (a.castSpd || 0) > 0) parts.push("施法 施法速 蓄力 蓄力速 詠唱");
+  if ((p.chasePct || 0) > 0 || (a.chasePct || 0) > 0 || r.hasStarLink || r.needsStarLink) parts.push("追擊 追擊率 追加打擊 追擊趴數");
+  if (r.hasAwakening || r.requiresAwakening) parts.push("覺醒 爆發 雙倍");
+  if (r.requiresCleanse || r.providesCleanse) parts.push("缺陷 消除缺陷 永恆");
+  return parts.join(" ").toLowerCase();
 }
 
 function initUI() {
- document.getElementById("conditionSelect").value = appState.condition;
- document.getElementById("chasePointInput").value = appState.chasePoints || 0;
- document.getElementById("jobLevelInput").value = appState.jobLevel;
- document.getElementById("baseCritRateInput").value = appState.baseCritRate;
- document.getElementById("baseCritDmgInput").value = appState.baseCritDmg;
- [0.5, 0.8, 1].forEach(r => {
- const btn = document.getElementById(`stack-${r}`);
- if (btn) btn.classList.toggle("active", Math.abs(appState.stackRatio - r) < 0.01);
- });
+  document.getElementById("conditionSelect").value = appState.condition;
+  document.getElementById("chasePointInput").value = appState.chasePoints || 0;
+  document.getElementById("jobLevelInput").value = appState.jobLevel;
+  document.getElementById("baseCritRateInput").value = appState.baseCritRate;
+  document.getElementById("baseCritDmgInput").value = appState.baseCritDmg;
+  [0.5, 0.8, 1].forEach(r => {
+    const btn = document.getElementById(`stack-${r}`);
+    if (btn) btn.classList.toggle("active", Math.abs(appState.stackRatio - r) < 0.01);
+  });
 
- SLOTS.forEach(s => {
- const parent = document.getElementById(s.container);
- const div = document.createElement("div");
- div.className = "slot-item";
- div.id = `box-${s.key}`;
- div.innerHTML = `
- <div class="slot-header">
- <span>${s.label}</span>
- <span id="badge-${s.key}"></span>
- </div>
- <select id="sel-${s.key}" onchange="onSelectRune('${s.key}', this.value)"></select>
- <div class="rune-desc" id="desc-${s.key}"></div>
- `;
- parent.appendChild(div);
- });
+  SLOTS.forEach(s => {
+    const parent = document.getElementById(s.container);
+    const div = document.createElement("div");
+    div.className = "slot-item";
+    div.id = `box-${s.key}`;
+    div.innerHTML = `
+      <div class="slot-header">
+        <span>${s.label}</span>
+        <span id="badge-${s.key}"></span>
+      </div>
+      <select id="sel-${s.key}" onchange="onSelectRune('${s.key}', this.value)"></select>
+      <div class="rune-desc" id="desc-${s.key}"></div>
+    `;
+    parent.appendChild(div);
+  });
 
- syncUIFromState();
+  syncUIFromState();
 }
 
 function syncUIFromState() {
- ["A", "B", "C"].forEach(p => {
- document.getElementById(`preset-${p}`).classList.toggle("active", appState.activePreset === p);
- });
- document.getElementById("jobSelect").value = currentBuild().job;
- renderAllDropdowns();
- recalculate();
+  ["A", "B", "C"].forEach(p => {
+    document.getElementById(`preset-${p}`).classList.toggle("active", appState.activePreset === p);
+  });
+  document.getElementById("jobSelect").value = currentBuild().job;
+  renderAllDropdowns();
+  recalculate();
 }
 
 function renderAllDropdowns() {
- const job = currentBuild().job;
- const kw = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+  const job = currentBuild().job;
+  const kw = (document.getElementById("searchInput").value || "").trim().toLowerCase();
 
- SLOTS.forEach(s => {
- const sel = document.getElementById(`sel-${s.key}`);
- const curVal = currentBuild().equipped[s.key] || "";
- let list = RUNES.filter(r => r.slot === s.type);
+  SLOTS.forEach(s => {
+    const sel = document.getElementById(`sel-${s.key}`);
+    const curVal = currentBuild().equipped[s.key] || "";
+    let list = RUNES.filter(r => r.slot === s.type);
 
-function buildSearchBlob(r) {
- const parts = [r.name, r.desc, r.tier, ...(r.jobs || [])];
- const p = r.passiveStats || {};
- const a = r.awakenedStats || {};
- const b = r.baseStats || {};
- if ((p.atkPct || 0) > 0 || (a.atkPct || 0) > 0) parts.push("攻擊趴數 攻擊% 攻% 物理攻擊 魔攻 攻擊力");
- if ((b.atkFlat || 0) > 0) parts.push("基礎攻擊 攻擊力 白值 攻");
- if ((b.defFlat || 0) > 0 || (p.defPct || 0) > 0) parts.push("防禦 防禦力 減傷 坦度");
- if ((b.hpFlat || 0) > 0) parts.push("體力 生命 HP 血量");
- if ((p.critRate || 0) > 0 || (a.critRate || 0) > 0) parts.push("暴率 暴擊率 會心率 爆率");
- if ((p.critDmg || 0) > 0 || (a.critDmg || 0) > 0) parts.push("暴傷 暴擊傷害 爆傷");
- if ((p.dmgPct || 0) > 0 || (a.dmgPct || 0) > 0) parts.push("總傷 增傷 傷害 傷害趴數 傷%");
- if ((p.heavyDmg || 0) > 0 || (a.heavyDmg || 0) > 0) parts.push("重擊 重擊傷 蓄力 強擊");
- if ((p.atkSpd || 0) > 0 || (a.atkSpd || 0) > 0) parts.push("攻速 攻擊速度 攻速趴數");
- if ((p.castSpd || 0) > 0 || (a.castSpd || 0) > 0) parts.push("施法 施法速 蓄力 蓄力速 詠唱");
- if ((p.chasePct || 0) > 0 || (a.chasePct || 0) > 0 || r.hasStarLink || r.needsStarLink) parts.push("追擊 追擊率 追加打擊 追擊趴數");
- if (r.hasAwakening || r.requiresAwakening) parts.push("覺醒 爆發 雙倍");
- if (r.requiresCleanse || r.providesCleanse) parts.push("缺陷 消除缺陷 永恆");
- return parts.join(" ").toLowerCase();
-}
+    if (kw) {
+      const tokens = kw.split(/[\s,，、/]+/).filter(Boolean);
+      list = list.filter(r => {
+        if (r.id === curVal) return true;
+        const searchable = buildSearchBlob(r);
+        return tokens.every(t => searchable.includes(t));
+      });
+    }
 
- if (kw) {
- const tokens = kw.split(/[\s,，、/]+/).filter(Boolean);
- list = list.filter(r => {
- if (r.id === curVal) return true;
- const searchable = buildSearchBlob(r);
- return tokens.every(t => searchable.includes(t));
- });
- }
+    list.sort((a, b) => {
+      const aMatch = !a.jobs.includes("ALL") && a.jobs.includes(job) ? 1 : 0;
+      const bMatch = !b.jobs.includes("ALL") && b.jobs.includes(job) ? 1 : 0;
+      return bMatch - aMatch;
+    });
 
- // 本職專屬置頂
- list.sort((a, b) => {
- const aMatch = !a.jobs.includes("ALL") && a.jobs.includes(job) ? 1 : 0;
- const bMatch = !b.jobs.includes("ALL") && b.jobs.includes(job) ? 1 : 0;
- return bMatch - aMatch;
- });
+    const opts = list.map(r => {
+      const isJobSpecific = !r.jobs.includes("ALL") && r.jobs.includes(job);
+      const prefix = isJobSpecific ? "★本職 " : "";
+      return `<option value="${r.id}">${prefix}[${r.tier}] ${r.name}</option>`;
+    }).join("");
 
- const opts = list.map(r => {
- const isJobSpecific = !r.jobs.includes("ALL") && r.jobs.includes(job);
- const prefix = isJobSpecific ? "★本職 " : "";
- return `<option value="${r.id}">${prefix}[${r.tier}] ${r.name}</option>`;
- }).join("");
-
- sel.innerHTML = `<option value="">-- 未裝備符文 --</option>${opts}`;
- sel.value = curVal;
- });
+    sel.innerHTML = `<option value="">-- 未裝備符文 --</option>${opts}`;
+    sel.value = curVal;
+  });
 }
 
 function switchPreset(p) {
- appState.activePreset = p;
- syncUIFromState();
+  appState.activePreset = p;
+  syncUIFromState();
 }
 
 function onJobChange() {
- const newJob = document.getElementById("jobSelect").value;
- currentBuild().job = newJob;
- // 切換職業時，同步將套餐 C 更新為該職業「真實數據期望值最高」的理論頂配
- appState.presets.C = findOptimalBuildForJob(newJob, appState.condition);
- renderAllDropdowns();
- recalculate();
+  const newJob = document.getElementById("jobSelect").value;
+  currentBuild().job = newJob;
+  appState.presets.C = findOptimalBuildForJob(newJob, appState.condition);
+  renderAllDropdowns();
+  recalculate();
 }
 
 function onSelectRune(slotKey, runeId) {
- currentBuild().equipped[slotKey] = runeId;
- recalculate();
+  currentBuild().equipped[slotKey] = runeId;
+  recalculate();
 }
 
 function applyRecommended() {
- const job = currentBuild().job;
- appState.presets[appState.activePreset] = makeDefaultBuild(job, appState.activePreset);
- syncUIFromState();
+  const job = currentBuild().job;
+  appState.presets[appState.activePreset] = makeDefaultBuild(job, appState.activePreset);
+  syncUIFromState();
 }
 
 function resetCurrent() {
- Object.keys(currentBuild().equipped).forEach(k => currentBuild().equipped[k] = "");
- renderAllDropdowns();
- recalculate();
+  Object.keys(currentBuild().equipped).forEach(k => currentBuild().equipped[k] = "");
+  renderAllDropdowns();
+  recalculate();
 }
 
 function switchTab(tab) {
- document.getElementById("view-builder").classList.toggle("hidden", tab !== "builder");
- document.getElementById("view-summary").classList.toggle("hidden", tab !== "summary");
- document.getElementById("tab-builder").classList.toggle("active", tab === "builder");
- document.getElementById("tab-summary").classList.toggle("active", tab === "summary");
+  document.getElementById("view-builder").classList.toggle("hidden", tab !== "builder");
+  document.getElementById("view-summary").classList.toggle("hidden", tab !== "summary");
+  document.getElementById("tab-builder").classList.toggle("active", tab === "builder");
+  document.getElementById("tab-summary").classList.toggle("active", tab === "summary");
 }
 
 function evaluateBuild(build, condition) {
- const alerts = [];
- const seenUnique = new Set();
- const seenConflict = new Set();
- const totals = {
- atkFlat: 0, defFlat: 0, hpFlat: 0,
- atkPct: 0, defPct: 0,
- critRate: 0, critDmg: 0,
- dmgPct: 0, heavyDmg: 0,
- atkSpd: 0, castSpd: 0, chasePct: 0
- };
- const slotStatus = {};
- const effectLogs = [];
+  const alerts = [];
+  const seenUnique = new Set();
+  const seenConflict = new Set();
+  const totals = {
+    atkFlat: 0, defFlat: 0, hpFlat: 0,
+    atkPct: 0, defPct: 0,
+    critRate: 0, critDmg: 0,
+    dmgPct: 0, heavyDmg: 0,
+    atkSpd: 0, castSpd: 0, chasePct: 0
+  };
+  const slotStatus = {};
+  const effectLogs = [];
 
- let hasEmblemAwakening = false, needsAwakening = false;
- let needsCleanse = false, hasCleanse = false;
- let hasStarLink = false, needsStarLink = false;
+  let hasEmblemAwakening = false, needsAwakening = false;
+  let needsCleanse = false, hasCleanse = false;
+  let hasStarLink = false, needsStarLink = false;
 
- SLOTS.forEach(s => {
- const r = RUNES.find(x => x.id === build.equipped[s.key]);
- if (!r) return;
- if (r.hasAwakening) hasEmblemAwakening = true;
- if (r.requiresAwakening) needsAwakening = true;
- if (r.requiresCleanse) needsCleanse = true;
- if (r.providesCleanse) hasCleanse = true;
- if (r.hasStarLink) hasStarLink = true;
- if (r.needsStarLink) needsStarLink = true;
- });
+  SLOTS.forEach(s => {
+    const r = RUNES.find(x => x.id === build.equipped[s.key]);
+    if (!r) return;
+    if (r.hasAwakening) hasEmblemAwakening = true;
+    if (r.requiresAwakening) needsAwakening = true;
+    if (r.requiresCleanse) needsCleanse = true;
+    if (r.providesCleanse) hasCleanse = true;
+    if (r.hasStarLink) hasStarLink = true;
+    if (r.needsStarLink) needsStarLink = true;
+  });
 
- SLOTS.forEach(s => {
- const r = RUNES.find(x => x.id === build.equipped[s.key]);
- if (!r) return;
+  SLOTS.forEach(s => {
+    const r = RUNES.find(x => x.id === build.equipped[s.key]);
+    if (!r) return;
 
- Object.keys(r.baseStats || {}).forEach(k => { totals[k] = (totals[k] || 0) + r.baseStats[k]; });
+    Object.keys(r.baseStats || {}).forEach(k => { totals[k] = (totals[k] || 0) + r.baseStats[k]; });
 
- const jobMatch = r.jobs.includes("ALL") || r.jobs.includes(build.job);
- if (!jobMatch) {
- slotStatus[s.key] = "error";
- alerts.push({ type: "danger", msg: `【職業不符】${s.label}《${r.name}》僅限「${r.jobs.join("/")}」，當前「${build.job}」無法觸發特效！` });
- effectLogs.push({ text: `[失效-職業不符] ${r.name}：${r.desc}`, ignored: true });
- return;
- }
+    const jobMatch = r.jobs.includes("ALL") || r.jobs.includes(build.job);
+    if (!jobMatch) {
+      slotStatus[s.key] = "error";
+      alerts.push({ type: "danger", msg: `【職業不符】${s.label}《${r.name}》僅限「${r.jobs.join("/")}」，當前「${build.job}」無法觸發特效！` });
+      effectLogs.push({ text: `[失效-職業不符] ${r.name}：${r.desc}`, ignored: true });
+      return;
+    }
 
- if (r.uniqueId && seenUnique.has(r.uniqueId)) {
- slotStatus[s.key] = "error";
- alerts.push({ type: "danger", msg: `【唯一效果重複】${s.label}重複裝備《${r.name}》，已自動排除重複的百分比加成（僅保留白值）。` });
- effectLogs.push({ text: `[未疊加-唯一重複] ${r.name}：獨特效果不重複疊加`, ignored: true });
- return;
- }
+    if (r.uniqueId && seenUnique.has(r.uniqueId)) {
+      slotStatus[s.key] = "error";
+      alerts.push({ type: "danger", msg: `【唯一效果重複】${s.label}重複裝備《${r.name}》，已自動排除重複的百分比加成（僅保留白值）。` });
+      effectLogs.push({ text: `[未疊加-唯一重複] ${r.name}：獨特效果不重複疊加`, ignored: true });
+      return;
+    }
 
- if (r.conflictGroup && seenConflict.has(r.conflictGroup)) {
- slotStatus[s.key] = "warning";
- alerts.push({ type: "warn", msg: `【光環效果互衝】${s.label}《${r.name}》與同組光環符文互斥，獨特效果未疊加！` });
- effectLogs.push({ text: `[未疊加-效果互衝] ${r.name}：與同類團隊光環互斥`, ignored: true });
- return;
- }
+    if (r.conflictGroup && seenConflict.has(r.conflictGroup)) {
+      slotStatus[s.key] = "warning";
+      alerts.push({ type: "warn", msg: `【光環效果互衝】${s.label}《${r.name}》與同組光環符文互斥，獨特效果未疊加！` });
+      effectLogs.push({ text: `[未疊加-效果互衝] ${r.name}：與同類團隊光環互斥`, ignored: true });
+      return;
+    }
 
- if (r.uniqueId) seenUnique.add(r.uniqueId);
- if (r.conflictGroup) seenConflict.add(r.conflictGroup);
+    if (r.uniqueId) seenUnique.add(r.uniqueId);
+    if (r.conflictGroup) seenConflict.add(r.conflictGroup);
 
- const safeState = (typeof appState !== "undefined" && appState) ? appState : { jobLevel: 1000, stackRatio: 1, baseCritRate: 15, baseCritDmg: 150 };
- const curJobLevel = Math.max(0, Number(safeState.jobLevel) || 0);
- const curStackRatio = Math.max(0, Math.min(1, Number(safeState.stackRatio) || 1));
+    const safeState = (typeof appState !== "undefined" && appState) ? appState : { jobLevel: 1000, stackRatio: 1, baseCritRate: 15, baseCritDmg: 150 };
+    const curJobLevel = Math.max(0, Number(safeState.jobLevel) || 0);
+    const curStackRatio = Math.max(0, Math.min(1, Number(safeState.stackRatio) || 1));
 
- if (r.id === "w_thousand_streams") {
- const layers = Math.min(20, Math.floor(curJobLevel / 50));
- const dynamicAtk = 15 + layers;
- totals.atkPct = (totals.atkPct || 0) + dynamicAtk;
- effectLogs.push({ text: `【${s.label}】${r.name}（Lv.${curJobLevel} → ${layers}/20層）：套用攻擊力 +${dynamicAtk}%`, ignored: false });
- } else if (r.stackable) {
- Object.keys(r.passiveStats || {}).forEach(k => {
- const scaled = Math.round(r.passiveStats[k] * curStackRatio * 10) / 10;
- totals[k] = (totals[k] || 0) + scaled;
- });
- if (condition === "awakened" && r.awakenedStats) {
- Object.keys(r.awakenedStats).forEach(k => { totals[k] = (totals[k] || 0) + r.awakenedStats[k]; });
- }
- const pctLabel = Math.round(curStackRatio * 100);
- effectLogs.push({ text: `【${s.label}】${r.name}（疊層達成率 ${pctLabel}%）：${r.desc}`, ignored: false });
- } else {
- Object.keys(r.passiveStats || {}).forEach(k => { totals[k] = (totals[k] || 0) + r.passiveStats[k]; });
- if (condition === "awakened" && r.awakenedStats) {
- Object.keys(r.awakenedStats).forEach(k => { totals[k] = (totals[k] || 0) + r.awakenedStats[k]; });
- }
- effectLogs.push({ text: `【${s.label}】${r.name}：${r.desc}`, ignored: false });
- }
- });
+    if (r.id === "w_thousand_streams") {
+      const layers = Math.min(20, Math.floor(curJobLevel / 50));
+      const dynamicAtk = 15 + layers;
+      totals.atkPct = (totals.atkPct || 0) + dynamicAtk;
+      effectLogs.push({ text: `【${s.label}】${r.name}（Lv.${curJobLevel} → ${layers}/20層）：套用攻擊力 +${dynamicAtk}%`, ignored: false });
+    } else if (r.stackable) {
+      Object.keys(r.passiveStats || {}).forEach(k => {
+        const scaled = Math.round(r.passiveStats[k] * curStackRatio * 10) / 10;
+        totals[k] = (totals[k] || 0) + scaled;
+      });
+      if (condition === "awakened" && r.awakenedStats) {
+        Object.keys(r.awakenedStats).forEach(k => { totals[k] = (totals[k] || 0) + r.awakenedStats[k]; });
+      }
+      const pctLabel = Math.round(curStackRatio * 100);
+      effectLogs.push({ text: `【${s.label}】${r.name}（疊層達成率 ${pctLabel}%）：${r.desc}`, ignored: false });
+    } else {
+      Object.keys(r.passiveStats || {}).forEach(k => { totals[k] = (totals[k] || 0) + r.passiveStats[k]; });
+      if (condition === "awakened" && r.awakenedStats) {
+        Object.keys(r.awakenedStats).forEach(k => { totals[k] = (totals[k] || 0) + r.awakenedStats[k]; });
+      }
+      effectLogs.push({ text: `【${s.label}】${r.name}：${r.desc}`, ignored: false });
+    }
+  });
 
- if (needsAwakening && !hasEmblemAwakening) {
- alerts.push({ type: "warn", msg: `【連動提醒】裝備了《覺醒共鳴》，但徽章未帶 S1「覺醒」效果，無法觸發雙倍！` });
- }
- if (needsCleanse && !hasCleanse) {
- alerts.push({ type: "warn", msg: `【缺陷提醒】裝備了帶有「缺陷」的符文（如暴君），建議搭配《永恆》防具抵銷。` });
- }
- if (needsStarLink && hasStarLink) {
- totals.chasePct += 8;
- totals.dmgPct += 6;
- effectLogs.push({ text: `【星象連動生效】雙子星 + 天體排列：額外追擊率+8%、總傷+6%`, ignored: false });
- }
+  if (needsAwakening && !hasEmblemAwakening) {
+    alerts.push({ type: "warn", msg: `【連動提醒】裝備了《覺醒共鳴》，但徽章未帶 S1「覺醒」效果，無法觸發雙倍！` });
+  }
+  if (needsCleanse && !hasCleanse) {
+    alerts.push({ type: "warn", msg: `【缺陷提醒】裝備了帶有「缺陷」的符文（如暴君），建議搭配《永恆》防具抵銷。` });
+  }
+  if (needsStarLink && hasStarLink) {
+    totals.chasePct += 8;
+    totals.dmgPct += 6;
+    effectLogs.push({ text: `【星象連動生效】雙子星 + 天體排列：額外追擊率+8%、總傷+6%`, ignored: false });
+  }
 
- // 綜合期望輸出指數估算（套用進階條件設定的基礎面板暴率 / 暴傷）
- const userBaseCrit = Math.max(0, Math.min(100, Number(safeState.baseCritRate) || 0)) / 100;
- const userBaseCritDmg = Math.max(0, (Number(safeState.baseCritDmg) || 100) - 100) / 100;
- const finalCritRate = Math.min(1, userBaseCrit + totals.critRate / 100);
- const finalCritDmg = userBaseCritDmg + totals.critDmg / 100;
- const critMult = 1 + finalCritRate * finalCritDmg;
- const atkMult = 1 + totals.atkPct / 100;
- const dmgMult = 1 + (totals.dmgPct + totals.heavyDmg * 0.6) / 100;
- const chaseMult = 1 + (totals.chasePct / 100) * 0.85;
- const spdMult = 1 + (totals.atkSpd + totals.castSpd) * 0.004;
- const dpsIndex = Math.round(atkMult * critMult * dmgMult * chaseMult * spdMult * 100);
+  const userBaseCrit = Math.max(0, Math.min(100, Number(safeState.baseCritRate) || 0)) / 100;
+  const userBaseCritDmg = Math.max(0, (Number(safeState.baseCritDmg) || 100) - 100) / 100;
+  const finalCritRate = Math.min(1, userBaseCrit + totals.critRate / 100);
+  const finalCritDmg = userBaseCritDmg + totals.critDmg / 100;
+  const critMult = 1 + finalCritRate * finalCritDmg;
+  const atkMult = 1 + totals.atkPct / 100;
+  const dmgMult = 1 + (totals.dmgPct + totals.heavyDmg * 0.6) / 100;
+  const chaseMult = 1 + (totals.chasePct / 100) * 0.85;
+  const spdMult = 1 + (totals.atkSpd + totals.castSpd) * 0.004;
+  const dpsIndex = Math.round(atkMult * critMult * dmgMult * chaseMult * spdMult * 100);
 
- return { totals, alerts, slotStatus, effectLogs, dpsIndex };
+  return { totals, alerts, slotStatus, effectLogs, dpsIndex };
 }
 
 function recalculate() {
- appState.condition = document.getElementById("conditionSelect").value;
- appState.chasePoints = Math.max(0, Number(document.getElementById("chasePointInput").value) || 0);
- appState.jobLevel = Math.max(0, Number(document.getElementById("jobLevelInput").value) || 0);
- appState.baseCritRate = Math.max(0, Math.min(100, Number(document.getElementById("baseCritRateInput").value) || 0));
- appState.baseCritDmg = Math.max(100, Number(document.getElementById("baseCritDmgInput").value) || 100);
- localStorage.setItem("mabi_s1_abc_v8_1", JSON.stringify(appState));
+  appState.condition = document.getElementById("conditionSelect").value;
+  appState.chasePoints = Math.max(0, Number(document.getElementById("chasePointInput").value) || 0);
+  appState.jobLevel = Math.max(0, Number(document.getElementById("jobLevelInput").value) || 0);
+  appState.baseCritRate = Math.max(0, Math.min(100, Number(document.getElementById("baseCritRateInput").value) || 0));
+  appState.baseCritDmg = Math.max(100, Number(document.getElementById("baseCritDmgInput").value) || 100);
+  try {
+    localStorage.setItem("mabi_s1_abc_v8_1", JSON.stringify(appState));
+  } catch (e) {}
 
- const layers = Math.min(20, Math.floor(appState.jobLevel / 50));
- const streamsAtk = 15 + layers;
- const stackPct = Math.round(appState.stackRatio * 100);
- const badgeEl = document.getElementById("advSummaryBadge");
- if (badgeEl) badgeEl.textContent = `Lv.${appState.jobLevel}・疊層${stackPct}%・暴${appState.baseCritRate}%/${appState.baseCritDmg}%`;
- const previewEl = document.getElementById("streamsPreviewText");
- if (previewEl) previewEl.textContent = `💧 當前《萬道水流》計算：${layers}/20 層（共 +${streamsAtk}% 攻擊力）`;
+  const layers = Math.min(20, Math.floor(appState.jobLevel / 50));
+  const streamsAtk = 15 + layers;
+  const stackPct = Math.round(appState.stackRatio * 100);
+  const badgeEl = document.getElementById("advSummaryBadge");
+  if (badgeEl) badgeEl.textContent = `Lv.${appState.jobLevel}・疊層${stackPct}%・暴${appState.baseCritRate}%/${appState.baseCritDmg}%`;
+  const previewEl = document.getElementById("streamsPreviewText");
+  if (previewEl) previewEl.textContent = `💧 當前《萬道水流》計算：${layers}/20 層（共 +${streamsAtk}% 攻擊力）`;
 
- const resA = evaluateBuild(appState.presets.A, appState.condition);
- const resB = evaluateBuild(appState.presets.B, appState.condition);
- const resC = evaluateBuild(appState.presets.C, appState.condition);
- const curRes = appState.activePreset === "A" ? resA : (appState.activePreset === "B" ? resB : resC);
+  const resA = evaluateBuild(appState.presets.A, appState.condition);
+  const resB = evaluateBuild(appState.presets.B, appState.condition);
+  const resC = evaluateBuild(appState.presets.C, appState.condition);
+  const curRes = appState.activePreset === "A" ? resA : (appState.activePreset === "B" ? resB : resC);
 
- SLOTS.forEach(s => {
- const box = document.getElementById(`box-${s.key}`);
- const badge = document.getElementById(`badge-${s.key}`);
- const desc = document.getElementById(`desc-${s.key}`);
- box.classList.remove("error", "warning");
- badge.innerHTML = "";
- desc.textContent = "";
+  SLOTS.forEach(s => {
+    const box = document.getElementById(`box-${s.key}`);
+    const badge = document.getElementById(`badge-${s.key}`);
+    const desc = document.getElementById(`desc-${s.key}`);
+    box.classList.remove("error", "warning");
+    badge.innerHTML = "";
+    desc.textContent = "";
 
- const r = RUNES.find(x => x.id === currentBuild().equipped[s.key]);
- if (!r) return;
- desc.textContent = r.desc;
- const tierClass = r.tier.includes("神話") ? "tag-mythic" : "tag-legend";
- badge.innerHTML = `<span class="tag ${tierClass}">${r.tier}</span>`;
- if (curRes.slotStatus[s.key]) box.classList.add(curRes.slotStatus[s.key]);
- });
+    const r = RUNES.find(x => x.id === currentBuild().equipped[s.key]);
+    if (!r) return;
+    desc.textContent = r.desc;
+    const tierClass = r.tier.includes("神話") ? "tag-mythic" : "tag-legend";
+    badge.innerHTML = `<span class="tag ${tierClass}">${r.tier}</span>`;
+    if (curRes.slotStatus[s.key]) box.classList.add(curRes.slotStatus[s.key]);
+  });
 
- const renderAlerts = (id) => {
- const el = document.getElementById(id);
- if (curRes.alerts.length === 0) {
- el.innerHTML = `<div class="alert-box alert-ok">✅ 套裝 ${appState.activePreset}（${currentBuild().job}）無職業衝突，且無重複浪費的唯一效果。</div>`;
- } else {
- el.innerHTML = curRes.alerts.map(a =>
- `<div class="alert-box ${a.type === 'danger' ? 'alert-danger' : 'alert-warn'}">${a.type === 'danger' ? '🚫' : '⚠️'} <div>${a.msg}</div></div>`
- ).join("");
- }
- };
- renderAlerts("alertContainer");
- renderAlerts("alertContainerSummary");
- document.getElementById("issueCount").textContent = curRes.alerts.length;
+  const renderAlerts = (id) => {
+    const el = document.getElementById(id);
+    if (curRes.alerts.length === 0) {
+      el.innerHTML = `<div class="alert-box alert-ok">✅ 套裝 ${appState.activePreset}（${currentBuild().job}）無職業衝突，且無重複浪費的唯一效果。</div>`;
+    } else {
+      el.innerHTML = curRes.alerts.map(a =>
+        `<div class="alert-box ${a.type === 'danger' ? 'alert-danger' : 'alert-warn'}">${a.type === 'danger' ? '🚫' : '⚠️'} <div>${a.msg}</div></div>`
+      ).join("");
+    }
+  };
+  renderAlerts("alertContainer");
+  renderAlerts("alertContainerSummary");
+  document.getElementById("issueCount").textContent = curRes.alerts.length;
 
- // 渲染 A/B/C 三套對比圖表
- document.getElementById("modeBadgeChart").textContent = appState.condition === "awakened" ? "🔥 覺醒爆發中" : "常駐狀態";
- const metrics = [
- { label: "綜合期望傷害指數（基準=100）", key: "dpsIndex", unit: "", isTop: true },
- { label: "攻擊力提升 %", key: "atkPct", unit: "%" },
- { label: "暴擊率提升 %", key: "critRate", unit: "%" },
- { label: "暴擊傷害提升 %", key: "critDmg", unit: "%" },
- { label: "總傷害提升 %", key: "dmgPct", unit: "%" },
- { label: "重擊傷害提升 %", key: "heavyDmg", unit: "%" },
- { label: "攻速 + 蓄力/施法速 %", key: "spdSum", unit: "%" },
- { label: "符文追加打擊率（追擊）%", key: "chasePct", unit: "%" }
- ];
+  document.getElementById("modeBadgeChart").textContent = appState.condition === "awakened" ? "🔥 覺醒爆發中" : "常駐狀態";
+  const metrics = [
+    { label: "綜合期望傷害指數（基準=100）", key: "dpsIndex", unit: "", isTop: true },
+    { label: "攻擊力提升 %", key: "atkPct", unit: "%" },
+    { label: "暴擊率提升 %", key: "critRate", unit: "%" },
+    { label: "暴擊傷害提升 %", key: "critDmg", unit: "%" },
+    { label: "總傷害提升 %", key: "dmgPct", unit: "%" },
+    { label: "重擊傷害提升 %", key: "heavyDmg", unit: "%" },
+    { label: "攻速 + 蓄力/施法速 %", key: "spdSum", unit: "%" },
+    { label: "符文追加打擊率（追擊）%", key: "chasePct", unit: "%" }
+  ];
 
- const getVal = (res, key) => {
- if (key === "dpsIndex") return res.dpsIndex;
- if (key === "spdSum") return res.totals.atkSpd + res.totals.castSpd;
- return res.totals[key] || 0;
- };
+  const getVal = (res, key) => {
+    if (key === "dpsIndex") return res.dpsIndex;
+    if (key === "spdSum") return res.totals.atkSpd + res.totals.castSpd;
+    return res.totals[key] || 0;
+  };
 
- document.getElementById("comparisonCharts").innerHTML = metrics.map(m => {
- const vA = getVal(resA, m.key);
- const vB = getVal(resB, m.key);
- const vC = getVal(resC, m.key);
- const maxV = Math.max(vA, vB, vC, 1);
- return `
- <div class="chart-group">
- <div class="chart-label"><span>${m.label}</span></div>
- <div class="bar-row">
- <span class="bar-tag">套裝 A</span>
- <div class="bar-track"><div class="bar-fill fill-a" style="width:${(vA/maxV)*100}%"></div></div>
- <span class="bar-num">${m.isTop ? '' : '+'}${Number(vA.toFixed(1))}${m.unit}</span>
- </div>
- <div class="bar-row">
- <span class="bar-tag">套裝 B</span>
- <div class="bar-track"><div class="bar-fill fill-b" style="width:${(vB/maxV)*100}%"></div></div>
- <span class="bar-num">${m.isTop ? '' : '+'}${Number(vB.toFixed(1))}${m.unit}</span>
- </div>
- <div class="bar-row">
- <span class="bar-tag">套裝 C</span>
- <div class="bar-track"><div class="bar-fill fill-c" style="width:${(vC/maxV)*100}%"></div></div>
- <span class="bar-num">${m.isTop ? '' : '+'}${Number(vC.toFixed(1))}${m.unit}</span>
- </div>
- </div>
- `;
- }).join("");
+  document.getElementById("comparisonCharts").innerHTML = metrics.map(m => {
+    const vA = getVal(resA, m.key);
+    const vB = getVal(resB, m.key);
+    const vC = getVal(resC, m.key);
+    const maxV = Math.max(vA, vB, vC, 1);
+    return `
+      <div class="chart-group">
+        <div class="chart-label"><span>${m.label}</span></div>
+        <div class="bar-row">
+          <span class="bar-tag">套裝 A</span>
+          <div class="bar-track"><div class="bar-fill fill-a" style="width:${(vA/maxV)*100}%"></div></div>
+          <span class="bar-num">${m.isTop ? '' : '+'}${Number(vA.toFixed(1))}${m.unit}</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-tag">套裝 B</span>
+          <div class="bar-track"><div class="bar-fill fill-b" style="width:${(vB/maxV)*100}%"></div></div>
+          <span class="bar-num">${m.isTop ? '' : '+'}${Number(vB.toFixed(1))}${m.unit}</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-tag">套裝 C</span>
+          <div class="bar-track"><div class="bar-fill fill-c" style="width:${(vC/maxV)*100}%"></div></div>
+          <span class="bar-num">${m.isTop ? '' : '+'}${Number(vC.toFixed(1))}${m.unit}</span>
+        </div>
+      </div>
+    `;
+  }).join("");
 
- // 當前套裝統計
- document.getElementById("currentPresetBadge").textContent = `套裝 ${appState.activePreset}・${currentBuild().job}`;
- const t = curRes.totals;
- const fmt = (n) => Number.isInteger(n) ? n : Number(n.toFixed(1));
- const statItems = [
- ["基礎攻擊 / 防禦 / 體力", `+${t.atkFlat} / +${t.defFlat} / +${t.hpFlat}`],
- ["綜合期望傷害指數", `${curRes.dpsIndex}`],
- ["攻擊力 %", `+${fmt(t.atkPct)}%`],
- ["防禦力 %", `+${fmt(t.defPct)}%`],
- ["暴擊率", `+${fmt(t.critRate)}%`],
- ["暴擊傷害", `+${fmt(t.critDmg)}%`],
- ["造成傷害提升 %", `+${fmt(t.dmgPct)}%`],
- ["重擊傷害提升 %", `+${fmt(t.heavyDmg)}%`],
- ["攻擊速度 / 蓄力施法速", `+${fmt(t.atkSpd)}% / +${fmt(t.castSpd)}%`],
- ["符文追擊機率加成", `+${fmt(t.chasePct)}%`]
- ];
- document.getElementById("statGrid").innerHTML = statItems.map(([label, val]) => `
- <div class="stat-box">
- <div class="stat-label">${label}</div>
- <div class="stat-val">${val}</div>
- </div>
- `).join("");
+  document.getElementById("currentPresetBadge").textContent = `套裝 ${appState.activePreset}・${currentBuild().job}`;
+  const t = curRes.totals;
+  const fmt = (n) => Number.isInteger(n) ? n : Number(n.toFixed(1));
+  const statItems = [
+    ["基礎攻擊 / 防禦 / 體力", `+${t.atkFlat} / +${t.defFlat} / +${t.hpFlat}`],
+    ["綜合期望傷害指數", `${curRes.dpsIndex}`],
+    ["攻擊力 %", `+${fmt(t.atkPct)}%`],
+    ["防禦力 %", `+${fmt(t.defPct)}%`],
+    ["暴擊率", `+${fmt(t.critRate)}%`],
+    ["暴擊傷害", `+${fmt(t.critDmg)}%`],
+    ["造成傷害提升 %", `+${fmt(t.dmgPct)}%`],
+    ["重擊傷害提升 %", `+${fmt(t.heavyDmg)}%`],
+    ["攻擊速度 / 蓄力施法速", `+${fmt(t.atkSpd)}% / +${fmt(t.castSpd)}%`],
+    ["符文追擊機率加成", `+${fmt(t.chasePct)}%`]
+  ];
+  document.getElementById("statGrid").innerHTML = statItems.map(([label, val]) => `
+    <div class="stat-box">
+      <div class="stat-label">${label}</div>
+      <div class="stat-val">${val}</div>
+    </div>
+  `).join("");
 
- // 追擊官方公式計算
- const finalChase = ((1 + appState.chasePoints / 13000) * (1 + t.chasePct / 100) - 1) * 100;
- document.getElementById("finalChaseRate").textContent = `${finalChase.toFixed(1)}%`;
- const noteEl = document.getElementById("multiChaseNote");
- if (finalChase > 100) {
- noteEl.textContent = `🔥 必出 1 次追擊，且有 ${(finalChase - 100).toFixed(1)}% 機率再觸發第 2 次追擊！`;
- } else {
- noteEl.textContent = `每次直接命中約有 ${finalChase.toFixed(1)}% 機率跳出額外追擊段數`;
- }
+  const finalChase = ((1 + appState.chasePoints / 13000) * (1 + t.chasePct / 100) - 1) * 100;
+  document.getElementById("finalChaseRate").textContent = `${finalChase.toFixed(1)}%`;
+  const noteEl = document.getElementById("multiChaseNote");
+  if (finalChase > 100) {
+    noteEl.textContent = `🔥 必出 1 次追擊，且有 ${(finalChase - 100).toFixed(1)}% 機率再觸發第 2 次追擊！`;
+  } else {
+    noteEl.textContent = `每次直接命中約有 ${finalChase.toFixed(1)}% 機率跳出額外追擊段數`;
+  }
 
- document.getElementById("activeEffectsList").innerHTML = curRes.effectLogs.length
- ? curRes.effectLogs.map(e => `<li class="${e.ignored ? 'ignored' : ''}">${e.text}</li>`).join("")
- : `<li>尚未選擇任何符文</li>`;
+  document.getElementById("activeEffectsList").innerHTML = curRes.effectLogs.length
+    ? curRes.effectLogs.map(e => `<li class="${e.ignored ? 'ignored' : ''}">${e.text}</li>`).join("")
+    : `<li>尚未選擇任何符文</li>`;
 }
 
 const JOB_LIST = [
- "大劍戰士", "劍術士", "戰士",
- "弓手", "長弓兵", "弩手",
- "法師", "火焰術士", "冰霜術士", "暗黑術士",
- "祭司", "治癒師", "修道士",
- "吟遊詩人", "舞者", "樂師",
- "雙刀客", "盜賊",
- "電擊術士", "格鬥家"
+  "大劍戰士", "劍術士", "戰士",
+  "弓手", "長弓兵", "弩手",
+  "法師", "火焰術士", "冰霜術士", "暗黑術士",
+  "祭司", "治癒師", "修道士",
+  "吟遊詩人", "舞者", "樂師",
+  "雙刀客", "盜賊",
+  "電擊術士", "格鬥家"
 ];
 
 function encodeCompactCode(build) {
- const jobIdx = Math.max(0, JOB_LIST.indexOf(build.job));
- let code = "MABI:" + jobIdx.toString(36).toUpperCase().padStart(2, "0");
- SLOTS.forEach(s => {
- const rid = build.equipped[s.key] || "";
- const rIdx = rid ? RUNES.findIndex(r => r.id === rid) + 1 : 0;
- code += Math.max(0, rIdx).toString(36).toUpperCase().padStart(2, "0");
- });
- return code;
+  const jobIdx = Math.max(0, JOB_LIST.indexOf(build.job));
+  let code = "MABI:" + jobIdx.toString(36).toUpperCase().padStart(2, "0");
+  SLOTS.forEach(s => {
+    const rid = build.equipped[s.key] || "";
+    const rIdx = rid ? RUNES.findIndex(r => r.id === rid) + 1 : 0;
+    code += Math.max(0, rIdx).toString(36).toUpperCase().padStart(2, "0");
+  });
+  return code;
 }
 
 function decodeSharePayload(raw) {
- const trimmed = (raw || "").trim();
- // 1. 優先解析超短新版配置碼 (MABI:22位英數)
- const shortMatch = trimmed.match(/MABI:[0-9A-Z]{22}/i);
- if (shortMatch) {
- const payload = shortMatch[0].slice(5).toUpperCase();
- const jobIdx = parseInt(payload.slice(0, 2), 36);
- const job = JOB_LIST[jobIdx] || "大劍戰士";
- const equipped = {};
- SLOTS.forEach((s, i) => {
- const rIdx = parseInt(payload.slice(2 + i * 2, 4 + i * 2), 36);
- equipped[s.key] = (rIdx > 0 && RUNES[rIdx - 1]) ? RUNES[rIdx - 1].id : "";
- });
- return { j: job, e: equipped };
- }
- // 2. 向下相容舊版長代碼 (MABI-S1:...)
- const legacyMatch = trimmed.match(/MABI-S1:[A-Za-z0-9+/=]+/);
- if (legacyMatch) {
- const b64 = legacyMatch[0].slice("MABI-S1:".length);
- const bin = atob(b64);
- const bytes = new Uint8Array(bin.length);
- for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
- const json = new TextDecoder().decode(bytes);
- return JSON.parse(json);
- }
- throw new Error("找不到有效的配置碼");
+  const trimmed = (raw || "").trim();
+  const shortMatch = trimmed.match(/MABI:[0-9A-Z]{22}/i);
+  if (shortMatch) {
+    const payload = shortMatch[0].slice(5).toUpperCase();
+    const jobIdx = parseInt(payload.slice(0, 2), 36);
+    const job = JOB_LIST[jobIdx] || "大劍戰士";
+    const equipped = {};
+    SLOTS.forEach((s, i) => {
+      const rIdx = parseInt(payload.slice(2 + i * 2, 4 + i * 2), 36);
+      equipped[s.key] = (rIdx > 0 && RUNES[rIdx - 1]) ? RUNES[rIdx - 1].id : "";
+    });
+    return { j: job, e: equipped };
+  }
+  const legacyMatch = trimmed.match(/MABI-S1:[A-Za-z0-9+/=]+/);
+  if (legacyMatch) {
+    const b64 = legacyMatch[0].slice("MABI-S1:".length);
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const json = new TextDecoder().decode(bytes);
+    return JSON.parse(json);
+  }
+  throw new Error("找不到有效的配置碼");
 }
 
 function fallbackCopyText(text) {
- const ta = document.createElement("textarea");
- ta.value = text;
- ta.setAttribute("readonly", "");
- ta.style.position = "fixed";
- ta.style.top = "0";
- ta.style.left = "0";
- ta.style.opacity = "0";
- document.body.appendChild(ta);
- ta.focus();
- ta.select();
- ta.setSelectionRange(0, text.length);
- let ok = false;
- try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
- document.body.removeChild(ta);
- return ok;
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.top = "0";
+  ta.style.left = "0";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
 }
 
 function copyTextUniversal(text, onDone) {
- if (navigator.clipboard && navigator.clipboard.writeText) {
- navigator.clipboard.writeText(text).then(() => {
- onDone(true);
- }).catch(() => {
- onDone(fallbackCopyText(text));
- });
- } else {
- onDone(fallbackCopyText(text));
- }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      onDone(true);
+    }).catch(() => {
+      onDone(fallbackCopyText(text));
+    });
+  } else {
+    onDone(fallbackCopyText(text));
+  }
 }
 
 function copyShareTextarea() {
- const input = document.getElementById("shareCodeInput");
- const title = document.getElementById("shareBoxTitle");
- input.focus();
- input.select();
- input.setSelectionRange(0, input.value.length);
- copyTextUniversal(input.value, (ok) => {
- if (ok) {
- title.textContent = "✅ 已成功複製全部內容！直接切換到 LINE 貼上即可：";
- } else {
- title.textContent = "⚠️ 瀏覽器限制自動複製，已幫你全選文字，請直接按「複製」：";
- }
- });
+  const input = document.getElementById("shareCodeInput");
+  const title = document.getElementById("shareBoxTitle");
+  input.focus();
+  input.select();
+  input.setSelectionRange(0, input.value.length);
+  copyTextUniversal(input.value, (ok) => {
+    if (ok) {
+      title.textContent = "✅ 已成功複製全部內容！直接切換到 LINE 貼上即可：";
+    } else {
+      title.textContent = "⚠️ 瀏覽器限制自動複製，已幫你全選文字，請直接按「複製」：";
+    }
+  });
 }
 
 function exportBuildCode() {
- const b = currentBuild();
- const code = encodeCompactCode(b);
- const runeNames = SLOTS.map(s => {
- const r = RUNES.find(x => x.id === b.equipped[s.key]);
- return r ? r.name : null;
- }).filter(Boolean).join("/");
- const shareText = `【瑪奇M S1配裝｜${b.job}】\n符文：${runeNames || "無"}\n配置碼：${code}`;
+  const b = currentBuild();
+  const code = encodeCompactCode(b);
+  const runeNames = SLOTS.map(s => {
+    const r = RUNES.find(x => x.id === b.equipped[s.key]);
+    return r ? r.name : null;
+  }).filter(Boolean).join("/");
+  const shareText = `【瑪奇M S1配裝｜${b.job}】
+符文：${runeNames || "無"}
+配置碼：${code}`;
 
- const box = document.getElementById("shareBox");
- const title = document.getElementById("shareBoxTitle");
- const input = document.getElementById("shareCodeInput");
- box.classList.remove("hidden");
- document.getElementById("exportBtnRow").classList.remove("hidden");
- document.getElementById("importBtnRow").classList.add("hidden");
+  const box = document.getElementById("shareBox");
+  const title = document.getElementById("shareBoxTitle");
+  const input = document.getElementById("shareCodeInput");
+  box.classList.remove("hidden");
+  document.getElementById("exportBtnRow").classList.remove("hidden");
+  document.getElementById("importBtnRow").classList.add("hidden");
 
- input.value = shareText;
- input.focus();
- input.select();
- input.setSelectionRange(0, shareText.length);
+  input.value = shareText;
+  input.focus();
+  input.select();
+  input.setSelectionRange(0, shareText.length);
 
- copyTextUniversal(shareText, (ok) => {
- if (ok) {
- title.textContent = `✅ 已自動一鍵複製完成！直接去 LINE 貼上就能傳給朋友：`;
- } else {
- title.textContent = `已產生精簡版配置碼（點擊下方「一鍵全選複製」即可複製）：`;
- }
- });
+  copyTextUniversal(shareText, (ok) => {
+    if (ok) {
+      title.textContent = `✅ 已自動一鍵複製完成！直接去 LINE 貼上就能傳給朋友：`;
+    } else {
+      title.textContent = `已產生精簡版配置碼（點擊下方「一鍵全選複製」即可複製）：`;
+    }
+  });
 }
 
 function openImportBox() {
- const box = document.getElementById("shareBox");
- const title = document.getElementById("shareBoxTitle");
- const input = document.getElementById("shareCodeInput");
- box.classList.remove("hidden");
- document.getElementById("exportBtnRow").classList.add("hidden");
- document.getElementById("importBtnRow").classList.remove("hidden");
- title.textContent = `📥 貼上朋友傳來的訊息或配置碼（將套用到「套裝 ${appState.activePreset}」）：`;
- input.value = "";
- input.focus();
+  const box = document.getElementById("shareBox");
+  const title = document.getElementById("shareBoxTitle");
+  const input = document.getElementById("shareCodeInput");
+  box.classList.remove("hidden");
+  document.getElementById("exportBtnRow").classList.add("hidden");
+  document.getElementById("importBtnRow").classList.remove("hidden");
+  title.textContent = `📥 貼上朋友傳來的訊息或配置碼（將套用到「套裝 ${appState.activePreset}」）：`;
+  input.value = "";
+  input.focus();
 }
 
 function closeShareBox() {
- document.getElementById("shareBox").classList.add("hidden");
+  document.getElementById("shareBox").classList.add("hidden");
 }
 
 function importBuildCode() {
- try {
- const raw = document.getElementById("shareCodeInput").value;
- const data = decodeSharePayload(raw);
- if (!data || !data.j || !data.e) throw new Error("配置格式不完整");
- const validEquip = {};
- SLOTS.forEach(s => {
- const rid = data.e[s.key] || "";
- validEquip[s.key] = RUNES.some(r => r.id === rid) ? rid : "";
- });
- appState.presets[appState.activePreset] = {
- job: data.j,
- equipped: validEquip
- };
- closeShareBox();
- syncUIFromState();
- alert(`已成功匯入「${data.j}」的配置到套裝 ${appState.activePreset}！`);
- } catch (err) {
- alert("匯入失敗：請確認有完整複製到 MABI:... 開頭的配置碼。");
- }
+  try {
+    const raw = document.getElementById("shareCodeInput").value;
+    const data = decodeSharePayload(raw);
+    if (!data || !data.j || !data.e) throw new Error("配置格式不完整");
+    const validEquip = {};
+    SLOTS.forEach(s => {
+      const rid = data.e[s.key] || "";
+      validEquip[s.key] = RUNES.some(r => r.id === rid) ? rid : "";
+    });
+    appState.presets[appState.activePreset] = {
+      job: data.j,
+      equipped: validEquip
+    };
+    closeShareBox();
+    syncUIFromState();
+    alert(`已成功匯入「${data.j}」的配置到套裝 ${appState.activePreset}！`);
+  } catch (err) {
+    alert("匯入失敗：請確認有完整複製到 MABI:... 開頭的配置碼。");
+  }
 }
-
 
 // 自動掛載 PWA Manifest，讓部署到 https:// 後可在三星 Chrome 直接「安裝應用程式」變成無網址列獨立 App
 (function setupPWA() {
- const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%2338bdf8' stroke-width='16'/%3E%3Ctext x='256' y='235' font-size='135' font-weight='bold' text-anchor='middle' fill='%23f59e0b' font-family='sans-serif'%3ES1%3C/text%3E%3Ctext x='256' y='370' font-size='95' font-weight='bold' text-anchor='middle' fill='%23f8fafc' font-family='sans-serif'%3E%E7%AC%A6%E6%96%87%3C/text%3E%3C/svg%3E";
- const manifest = {
- name: "瑪奇M S1 符文配裝模擬器",
- short_name: "瑪奇M符文",
- description: "瑪奇 Mobile S1 賽季全職業符文配裝與戰力對比模擬器（作者：佛格斯殺手）",
- start_url: "./index.html",
- display: "standalone",
- orientation: "portrait",
- background_color: "#0f172a",
- theme_color: "#0f172a",
- icons: [
- { src: iconSvg, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
- { src: iconSvg, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
- ]
- };
- const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
- const manifestEl = document.getElementById("pwa-manifest");
- if (manifestEl) manifestEl.setAttribute("href", URL.createObjectURL(blob));
+  try {
+    const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%2338bdf8' stroke-width='16'/%3E%3Ctext x='256' y='235' font-size='135' font-weight='bold' text-anchor='middle' fill='%23f59e0b' font-family='sans-serif'%3ES1%3C/text%3E%3Ctext x='256' y='370' font-size='95' font-weight='bold' text-anchor='middle' fill='%23f8fafc' font-family='sans-serif'%3E%E7%AC%A6%E6%96%87%3C/text%3E%3C/svg%3E";
+    const manifest = {
+      name: "瑪奇M S1 符文配裝模擬器",
+      short_name: "瑪奇M符文",
+      description: "瑪奇 Mobile S1 賽季全職業符文配裝與戰力對比模擬器（作者：佛格斯殺手）",
+      start_url: "./index.html",
+      display: "standalone",
+      orientation: "portrait",
+      background_color: "#0f172a",
+      theme_color: "#0f172a",
+      icons: [
+        { src: iconSvg, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+        { src: iconSvg, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+      ]
+    };
+    const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+    const manifestEl = document.getElementById("pwa-manifest");
+    if (manifestEl) manifestEl.setAttribute("href", URL.createObjectURL(blob));
+  } catch (e) {}
 })();
 
 initUI();
