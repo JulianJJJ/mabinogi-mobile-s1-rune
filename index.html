@@ -1244,11 +1244,15 @@ function bindEvents() {
 }
 
 function initUI() {
-  // 1. 先建立 10 個部位選單容器，確保不管後續發生什麼都不會空白
+  // 1. 先各自清空一次三個容器，再把 10 個部位選單依序 appendChild 進去（避免同容器被重複清空）
+  ["slots-main", "slots-armor", "slots-acc"].forEach(cid => {
+    const c = document.getElementById(cid);
+    if (c) c.innerHTML = "";
+  });
+
   SLOTS.forEach(s => {
     const parent = document.getElementById(s.container);
     if (!parent) return;
-    parent.innerHTML = "";
     const div = document.createElement("div");
     div.className = "slot-item";
     div.id = `box-${s.key}`;
