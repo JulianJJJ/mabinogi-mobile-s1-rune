@@ -11,7 +11,6 @@
   <meta name="apple-mobile-web-app-title" content="瑪奇M符文模擬器" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%2338bdf8' stroke-width='16'/%3E%3Ctext x='256' y='235' font-size='135' font-weight='bold' text-anchor='middle' fill='%23f59e0b' font-family='sans-serif'%3ES1%3C/text%3E%3Ctext x='256' y='370' font-size='95' font-weight='bold' text-anchor='middle' fill='%23f8fafc' font-family='sans-serif'%3E%E7%AC%A6%E6%96%87%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%2338bdf8' stroke-width='16'/%3E%3Ctext x='256' y='235' font-size='135' font-weight='bold' text-anchor='middle' fill='%23f59e0b' font-family='sans-serif'%3ES1%3C/text%3E%3Ctext x='256' y='370' font-size='95' font-weight='bold' text-anchor='middle' fill='%23f8fafc' font-family='sans-serif'%3E%E7%AC%A6%E6%96%87%3C/text%3E%3C/svg%3E" />
-  <link rel="manifest" id="pwa-manifest" />
 
   <title>瑪奇M S1 符文配裝模擬器</title>
   <style>
@@ -172,7 +171,7 @@
 
 <header>
   <div>
-    <h1>瑪奇M 符文模擬器<span class="badge-s1">S1 台版實測校準版 v8.2</span></h1>
+    <h1>瑪奇M 符文模擬器<span class="badge-s1">S1 台版實測校準版 v8.2.1</span></h1>
     <div style="font-size:11px; color:#94a3b8; margin-top:2px;">作者：<span style="color:#38bdf8; font-weight:600;">佛格斯殺手</span></div>
   </div>
   <div style="display:flex; gap:6px;">
@@ -1525,26 +1524,9 @@ function initUI() {
 
   syncUIFromState();
 
-  try {
-    const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%2338bdf8' stroke-width='16'/%3E%3Ctext x='256' y='235' font-size='135' font-weight='bold' text-anchor='middle' fill='%23f59e0b' font-family='sans-serif'%3ES1%3C/text%3E%3Ctext x='256' y='370' font-size='95' font-weight='bold' text-anchor='middle' fill='%23f8fafc' font-family='sans-serif'%3E%E7%AC%A6%E6%96%87%3C/text%3E%3C/svg%3E";
-    const manifest = {
-      name: "瑪奇M S1 符文配裝模擬器",
-      short_name: "瑪奇M符文",
-      description: "瑪奇 Mobile S1 賽季全職業符文配裝與戰力對比模擬器（作者：佛格斯殺手）",
-      start_url: "./index.html",
-      display: "standalone",
-      orientation: "portrait",
-      background_color: "#0f172a",
-      theme_color: "#0f172a",
-      icons: [
-        { src: iconSvg, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
-        { src: iconSvg, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
-      ]
-    };
-    const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-    const manifestEl = document.getElementById("pwa-manifest");
-    if (manifestEl) manifestEl.setAttribute("href", URL.createObjectURL(blob));
-  } catch (e) {}
+  // No web app manifest: a Blob-URL manifest is not installable, so we
+  // do not pretend this page is a PWA. Add to home screen still works
+  // as a shortcut via the apple-touch-icon above.
 }
 
 if (document.readyState === "loading") {
