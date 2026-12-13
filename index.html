@@ -171,7 +171,7 @@
 
 <header>
   <div>
-    <h1>瑪奇M 符文模擬器<span class="badge-s1">S1 圖鑑資料版 v8.4.0</span></h1>
+    <h1>瑪奇M 符文模擬器<span class="badge-s1">S1 圖鑑資料版 v8.4.1</span></h1>
     <div style="font-size:11px; color:#94a3b8; margin-top:2px;">作者：<span style="color:#38bdf8; font-weight:600;">佛格斯殺手</span></div>
   </div>
   <div style="display:flex; gap:6px;">
@@ -277,12 +277,15 @@
           </div>
           <div class="row-2">
             <div>
-              <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">角色基礎面板暴擊率 %（脫符文基底）</div>
-              <input type="number" id="baseCritRateInput" aria-label="基礎暴擊率" value="15" min="0" max="100" step="1" />
+              <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">基準面板暴擊點數（乘區公式假設）</div>
+              <input type="number" id="critPointsInput" aria-label="暴擊點數" value="3500" min="0" max="20000" step="100" />
             </div>
             <div>
-              <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">角色基礎面板暴擊傷害 %（預設 150%）</div>
-              <input type="number" id="baseCritDmgInput" aria-label="基礎暴擊傷害" value="150" min="100" max="500" step="5" />
+              <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">基準面板追擊點數／速度係數（估算）</div>
+              <div style="display:flex; gap:6px;">
+                <input type="number" id="chasePointsPanelInput" aria-label="追擊點數" value="2600" min="0" max="20000" step="100" />
+                <input type="number" id="speedCoefInput" aria-label="速度係數" value="0.2" min="0" max="1" step="0.05" />
+              </div>
             </div>
           </div>
           <div style="font-size:11px; color:#94a3b8; margin-top:6px; display:flex; justify-content:space-between; align-items:center;">
@@ -321,7 +324,7 @@
       </div>
       <div id="communityNote" class="info-note" style="display:none"></div>
       <div id="comparisonCharts"></div>
-      <div class="info-note">符文資料來源：星月酒館台版符文圖鑑（2026-11-25 版）；飾品為技能變更、無常駐百分比，不納入指數。傷害指數為配裝比較用的估算權重，未完整納入基礎攻擊白值、技能倍率、覺醒覆蓋率與操作差異，不代表實測 DPS。</div>
+      <div class="info-note">符文資料來源：星月酒館台版符文圖鑑（2026-11-25 版）；飾品為技能變更、無常駐百分比，不納入指數。傷害指數採乘區公式（韓服社群逆推，2026-11-24 修訂）：攻擊%／傷害%／連強／暴擊／追擊分桶相乘，基準面板假設可在進階設定調整；速度係數無來源、為估算。未納入技能倍率、覺醒覆蓋率與飾品技能變更，僅供同職業比較，不代表實測 DPS。</div>
     </div>
 
     <div class="card">
@@ -7241,7 +7244,7 @@ var appState = {
   jobLevel: 1000,
   stackRatio: 1,
   baseCritRate: 15,
-  baseCritDmg: 150,
+  baseCritDmg: 150, critPoints: 3500, chasePointsPanel: 2600, speedCoef: 0.2,
   presets: {}
 };
 
@@ -7249,6 +7252,30 @@ function currentBuild() {
   return appState.presets[appState.activePreset];
 }
 
+
+
+// Bucket (multiplier-zone) index, based on Korean-community reverse-engineered
+// formula (DC Inside, rev. 2026-11-24) via nipponhashi damage-formula guide.
+// Index is relative to wearing no runes, under the panel assumptions in
+// advanced settings. Speed has no sourced conversion: speedCoef is an
+// explicit estimate. Heavy/combo damage assumes 70% judgement coverage.
+function computeBucketIndex(t) {
+  const critPoints = Math.max(0, Number(appState.critPoints) || 3500);
+  const chasePoints = Math.max(0, Number(appState.chasePointsPanel) || 2600);
+  const speedCoef = Math.max(0, Number(appState.speedCoef) || 0.2);
+  const atkBucket = 1 + t.atkPct / 100;
+  const dmgBucket = 1 + t.dmgPct / 100;
+  const enhanceBucket = 1 + (t.heavyDmg * 0.7) / 100;
+  const baseCritRate = 0.5 * critPoints / (critPoints + 2000);
+  const baseCritMult = 1.4 + critPoints / 5000;
+  const critExpected = (rate, mult) => 1 + Math.min(1, rate) * (mult - 1);
+  const critBucket = critExpected(baseCritRate + t.critRate / 100, baseCritMult * (1 + t.critDmg / 100))
+    / critExpected(baseCritRate, baseCritMult);
+  const baseChaseProb = chasePoints / 13000;
+  const chaseBucket = (1 + baseChaseProb * (1 + t.chasePct / 100)) / (1 + baseChaseProb);
+  const speedBucket = 1 + (t.atkSpd + t.castSpd) * speedCoef / 100;
+  return Math.round(atkBucket * dmgBucket * enhanceBucket * critBucket * chaseBucket * speedBucket * 100);
+}
 
 // Fast scorer for the optimizer: same totals/DPS math as evaluateBuild,
 // without building alert/log arrays for hundreds of thousands of candidates.
@@ -7294,20 +7321,11 @@ function scoreBuildFast(build, condition) {
     totals.chasePct += 8;
     totals.dmgPct += 6;
   }
-  const userBaseCrit = Math.max(0, Math.min(100, Number(appState.baseCritRate) || 0)) / 100;
-  const userBaseCritDmg = Math.max(0, (Number(appState.baseCritDmg) || 100) - 100) / 100;
-  const finalCritRate = Math.min(1, userBaseCrit + totals.critRate / 100);
-  const finalCritDmg = userBaseCritDmg + totals.critDmg / 100;
-  const critMult = 1 + finalCritRate * finalCritDmg;
-  const atkMult = 1 + totals.atkPct / 100;
-  const dmgMult = 1 + (totals.dmgPct + totals.heavyDmg * 0.6) / 100;
-  const chaseMult = 1 + (totals.chasePct / 100) * 0.85;
-  const spdMult = 1 + (totals.atkSpd + totals.castSpd) * 0.004;
-  return Math.round(atkMult * critMult * dmgMult * chaseMult * spdMult * 100);
+  return computeBucketIndex(totals);
 }
 
 function findOptimalBuildForJob(job, condition) {
-  const cacheKey = [job, condition, appState.jobLevel, appState.stackRatio, appState.baseCritRate, appState.baseCritDmg].join("|");
+  const cacheKey = [job, condition, appState.jobLevel, appState.stackRatio, appState.baseCritRate, appState.baseCritDmg, appState.critPoints, appState.chasePointsPanel, appState.speedCoef].join("|");
   if (OPTIMAL_CACHE.has(cacheKey)) return cloneBuild(OPTIMAL_CACHE.get(cacheKey));
 
   // Stat-vector scoring: totals are additive, so precompute each candidate
@@ -7332,19 +7350,9 @@ function findOptimalBuildForJob(job, condition) {
     return v;
   }
   function scoreVector(v, starLink) {
-    const atkPct = v[0], critRate = v[1], critDmg = v[2];
-    let dmgPct = v[3]; const heavyDmg = v[4], atkSpd = v[5], castSpd = v[6];
-    let chasePct = v[7];
-    if (starLink) { chasePct += 8; dmgPct += 6; }
-    const userBaseCrit = Math.max(0, Math.min(100, Number(appState.baseCritRate) || 0)) / 100;
-    const userBaseCritDmg = Math.max(0, (Number(appState.baseCritDmg) || 100) - 100) / 100;
-    const critMult = 1 + Math.min(1, userBaseCrit + critRate / 100) * (userBaseCritDmg + critDmg / 100);
-    return Math.round(
-      (1 + atkPct / 100) * critMult *
-      (1 + (dmgPct + heavyDmg * 0.6) / 100) *
-      (1 + (chasePct / 100) * 0.85) *
-      (1 + (atkSpd + castSpd) * 0.004) * 100
-    );
+    const t = { atkPct: v[0], critRate: v[1], critDmg: v[2], dmgPct: v[3], heavyDmg: v[4], atkSpd: v[5], castSpd: v[6], chasePct: v[7] };
+    if (starLink) { t.chasePct += 8; t.dmgPct += 6; }
+    return computeBucketIndex(t);
   }
   const sumVectors = vectors => {
     const out = new Array(KEYS.length).fill(0);
@@ -7507,8 +7515,9 @@ function resetAdvSettings() {
   appState.baseCritRate = 15;
   appState.baseCritDmg = 150;
   document.getElementById("jobLevelInput").value = 1000;
-  document.getElementById("baseCritRateInput").value = 15;
-  document.getElementById("baseCritDmgInput").value = 150;
+  document.getElementById("critPointsInput").value = 3500;
+  document.getElementById("chasePointsPanelInput").value = 2600;
+  document.getElementById("speedCoefInput").value = 0.2;
   setStackRatio(1);
 }
 
@@ -7786,16 +7795,7 @@ function evaluateBuild(build, condition) {
     effectLogs.push({ text: "【星象連動生效】雙子星 + 天體排列：額外追擊率+8%、總傷+6%", ignored: false });
   }
 
-  const userBaseCrit = Math.max(0, Math.min(100, Number(safeState.baseCritRate) || 0)) / 100;
-  const userBaseCritDmg = Math.max(0, (Number(safeState.baseCritDmg) || 100) - 100) / 100;
-  const finalCritRate = Math.min(1, userBaseCrit + totals.critRate / 100);
-  const finalCritDmg = userBaseCritDmg + totals.critDmg / 100;
-  const critMult = 1 + finalCritRate * finalCritDmg;
-  const atkMult = 1 + totals.atkPct / 100;
-  const dmgMult = 1 + (totals.dmgPct + totals.heavyDmg * 0.6) / 100;
-  const chaseMult = 1 + (totals.chasePct / 100) * 0.85;
-  const spdMult = 1 + (totals.atkSpd + totals.castSpd) * 0.004;
-  const dpsIndex = Math.round(atkMult * critMult * dmgMult * chaseMult * spdMult * 100);
+  const dpsIndex = computeBucketIndex(totals);
 
   return { totals, alerts, slotStatus, effectLogs, dpsIndex };
 }
@@ -7804,8 +7804,9 @@ function recalculate() {
   appState.condition = document.getElementById("conditionSelect").value;
   appState.chasePoints = Math.max(0, Number(document.getElementById("chasePointInput").value) || 0);
   appState.jobLevel = Math.max(0, Math.min(1500, Number(document.getElementById("jobLevelInput").value) || 0));
-  appState.baseCritRate = Math.max(0, Math.min(100, Number(document.getElementById("baseCritRateInput").value) || 0));
-  appState.baseCritDmg = Math.max(100, Number(document.getElementById("baseCritDmgInput").value) || 100);
+  appState.critPoints = Math.max(0, Number(document.getElementById("critPointsInput").value) || 0);
+  appState.chasePointsPanel = Math.max(0, Number(document.getElementById("chasePointsPanelInput").value) || 0);
+  appState.speedCoef = Math.max(0, Number(document.getElementById("speedCoefInput").value) || 0);
   try {
     localStorage.setItem("mabi_s1_abc_v8_1", JSON.stringify(appState));
   } catch (e) {}
@@ -8056,8 +8057,9 @@ function applyImportedSettings(settings) {
   document.getElementById("conditionSelect").value = appState.condition;
   document.getElementById("chasePointInput").value = appState.chasePoints;
   document.getElementById("jobLevelInput").value = appState.jobLevel;
-  document.getElementById("baseCritRateInput").value = appState.baseCritRate;
-  document.getElementById("baseCritDmgInput").value = appState.baseCritDmg;
+  document.getElementById("critPointsInput").value = appState.critPoints ?? 3500;
+  document.getElementById("chasePointsPanelInput").value = appState.chasePointsPanel ?? 2600;
+    document.getElementById("speedCoefInput").value = appState.speedCoef ?? 0.2;
   [0.5, 0.8, 1].forEach(r => {
     const btn = document.getElementById(`stack-${r}`);
     if (btn) btn.classList.toggle("active", Math.abs(appState.stackRatio - r) < 0.01);
@@ -8197,8 +8199,9 @@ function bindEvents() {
   bind("stack-0.5", "click", () => setStackRatio(0.5));
   bind("stack-0.8", "click", () => setStackRatio(0.8));
   bind("stack-1", "click", () => setStackRatio(1));
-  bind("baseCritRateInput", "input", recalculate);
-  bind("baseCritDmgInput", "input", recalculate);
+  bind("critPointsInput", "input", recalculate);
+  bind("chasePointsPanelInput", "input", recalculate);
+  bind("speedCoefInput", "input", recalculate);
   bind("btnResetAdv", "click", resetAdvSettings);
   bind("chasePointInput", "input", recalculate);
   bind("tab-builder", "click", () => switchTab("builder"));
@@ -8284,8 +8287,9 @@ function initUI() {
     document.getElementById("conditionSelect").value = appState.condition || "normal";
     document.getElementById("chasePointInput").value = appState.chasePoints || 0;
     document.getElementById("jobLevelInput").value = appState.jobLevel;
-    document.getElementById("baseCritRateInput").value = appState.baseCritRate;
-    document.getElementById("baseCritDmgInput").value = appState.baseCritDmg;
+    document.getElementById("critPointsInput").value = appState.critPoints ?? 3500;
+    document.getElementById("chasePointsPanelInput").value = appState.chasePointsPanel ?? 2600;
+    document.getElementById("speedCoefInput").value = appState.speedCoef ?? 0.2;
     [0.5, 0.8, 1].forEach(r => {
       const btn = document.getElementById(`stack-${r}`);
       if (btn) btn.classList.toggle("active", Math.abs(appState.stackRatio - r) < 0.01);
