@@ -2,7 +2,7 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0f172a" />
@@ -127,7 +127,7 @@
     .bar-row {
       display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 11px;
     }
-    .bar-tag { width: 42px; color: var(--muted); font-weight: 600; }
+    .bar-tag { width: 82px; color: var(--muted); font-weight: 600; }
     .bar-track {
       flex: 1; height: 14px; background: #0f172a; border-radius: 7px; overflow: hidden;
       border: 1px solid #1e293b;
@@ -172,7 +172,7 @@
 
 <header>
   <div>
-    <h1>瑪奇M 符文模擬器<span class="badge-s1">S1 台版實測校準版 v8.1</span></h1>
+    <h1>瑪奇M 符文模擬器<span class="badge-s1">S1 台版實測校準版 v8.2</span></h1>
     <div style="font-size:11px; color:#94a3b8; margin-top:2px;">作者：<span style="color:#38bdf8; font-weight:600;">佛格斯殺手</span></div>
   </div>
   <div style="display:flex; gap:6px;">
@@ -192,7 +192,7 @@
       <div class="preset-bar">
         <button type="button" class="preset-btn active" id="preset-A">套裝 A</button>
         <button type="button" class="preset-btn" id="preset-B">套裝 B</button>
-        <button type="button" class="preset-btn" id="preset-C">套裝 C（理論頂配）</button>
+        <button type="button" class="preset-btn" id="preset-C">套裝 C（估算推薦）</button>
       </div>
       <div class="row-2" style="margin-bottom:10px;">
         <button type="button" class="btn-sm btn-accent" id="btnExport" style="width:100%; padding:9px; font-weight:700;">📤 一鍵複製分享碼</button>
@@ -200,7 +200,7 @@
       </div>
       <div id="shareBox" class="hidden" style="background:#0f172a; border:1px solid var(--primary); border-radius:10px; padding:10px; margin-bottom:10px;">
         <div style="font-size:12px; color:#34d399; font-weight:700; margin-bottom:6px;" id="shareBoxTitle"></div>
-        <textarea id="shareCodeInput" rows="4" style="width:100%; border-radius:8px; border:1px solid var(--border); background:#1e293b; color:#f8fafc; font-size:12px; padding:8px; font-family:monospace;" placeholder="請貼上朋友傳來的配置碼（MABI:...）"></textarea>
+        <textarea id="shareCodeInput" aria-label="配置分享碼" rows="4" style="width:100%; border-radius:8px; border:1px solid var(--border); background:#1e293b; color:#f8fafc; font-size:12px; padding:8px; font-family:monospace;" placeholder="請貼上朋友傳來的配置碼（MABI2:...）"></textarea>
         <div id="exportBtnRow" class="row-2" style="margin-top:6px;">
           <button type="button" class="btn-sm btn-accent" id="btnCopyShare" style="width:100%; font-weight:700;">📋 一鍵全選複製</button>
           <button type="button" class="btn-sm" id="btnCloseShare1" style="width:100%;">關閉</button>
@@ -212,7 +212,7 @@
       </div>
       <div class="row-2" style="margin-bottom:8px;">
         <div>
-          <select id="jobSelect">
+          <select id="jobSelect" aria-label="職業">
             <optgroup label="戰士系（3職）">
               <option value="大劍戰士">戰士系 - 大劍戰士</option>
               <option value="劍術士">戰士系 - 劍術士</option>
@@ -248,13 +248,13 @@
           </select>
         </div>
         <div>
-          <select id="conditionSelect">
+          <select id="conditionSelect" aria-label="計算狀態">
             <option value="normal">常駐狀態計算</option>
             <option value="awakened">開啟徽章「覺醒」爆發</option>
           </select>
         </div>
       </div>
-      <input type="text" id="searchInput" placeholder="🔍 搜名稱或重點（例：攻擊趴數、攻速、追擊率、暴傷、蓄力）" />
+      <input type="text" id="searchInput" aria-label="搜尋符文" placeholder="🔍 搜名稱或重點（例：攻擊趴數、攻速、追擊率、暴傷、蓄力）" />
       <div style="margin-top:8px;">
         <button type="button" class="btn-sm" id="advToggleBtn" style="width:100%; display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:#0f172a; border-color:#334155; color:#cbd5e1;">
           <span>⚙️ 進階條件設定（<span id="advSummaryBadge" style="color:var(--primary);">Lv.1000・滿層100%・暴15%/150%</span>）</span>
@@ -264,7 +264,7 @@
           <div class="row-2" style="margin-bottom:8px;">
             <div>
               <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">職業等級（影響《萬道水流》每50級+1%）</div>
-              <input type="number" id="jobLevelInput" value="1000" min="0" max="1500" step="50" />
+              <input type="number" id="jobLevelInput" aria-label="職業等級" value="1000" min="0" max="1500" step="50" />
             </div>
             <div>
               <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">戰鬥疊層符文達成率（劍舞/忘卻/狂怒等）</div>
@@ -278,11 +278,11 @@
           <div class="row-2">
             <div>
               <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">角色基礎面板暴擊率 %（脫符文基底）</div>
-              <input type="number" id="baseCritRateInput" value="15" min="0" max="100" step="1" />
+              <input type="number" id="baseCritRateInput" aria-label="基礎暴擊率" value="15" min="0" max="100" step="1" />
             </div>
             <div>
               <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">角色基礎面板暴擊傷害 %（預設 150%）</div>
-              <input type="number" id="baseCritDmgInput" value="150" min="100" max="500" step="5" />
+              <input type="number" id="baseCritDmgInput" aria-label="基礎暴擊傷害" value="150" min="100" max="500" step="5" />
             </div>
           </div>
           <div style="font-size:11px; color:#94a3b8; margin-top:6px; display:flex; justify-content:space-between; align-items:center;">
@@ -320,6 +320,7 @@
         <span id="modeBadgeChart" class="tag tag-unique">常駐模式</span>
       </div>
       <div id="comparisonCharts"></div>
+      <div class="info-note">傷害指數為配裝比較用的估算權重，未完整納入基礎攻擊白值、技能倍率、覺醒覆蓋率與操作差異，不代表實測 DPS。</div>
     </div>
 
     <div class="card">
@@ -335,7 +336,7 @@
       <div class="row-2" style="align-items:center;">
         <div>
           <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">輸入面板「追擊值（追加打擊點數）」</div>
-          <input type="number" id="chasePointInput" value="3900" min="0" step="100" />
+          <input type="number" id="chasePointInput" aria-label="追擊值" value="3900" min="0" step="100" />
         </div>
         <div class="stat-box" style="margin:0;">
           <div class="stat-label">最終總追擊機率</div>
@@ -515,6 +516,15 @@ const RUNES = [
   { id: "acc_db_frenzy", slot: "accessory", name: "血腥狂熱的刻印+", tier: "☆8 傳說", jobs: ["雙刀客"], uniqueId: "u_acc_db_frenzy", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 20, atkPct: 6 }, awakenedStats: {}, desc: "【限雙刀客】暴擊傷害+20%、攻擊力+6%。" }
 ];
 
+const RUNE_BY_ID = new Map(RUNES.map(r => [r.id, r]));
+const OPTIMAL_CACHE = new Map();
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+function cloneBuild(build) {
+  return { job: build.job, equipped: { ...(build.equipped || {}) } };
+}
+
 const SLOTS = [
   { key: "weapon", label: "武器位", container: "slots-main", type: "weapon" },
   { key: "emblem", label: "徽章位", container: "slots-main", type: "emblem" },
@@ -576,30 +586,133 @@ function currentBuild() {
   return appState.presets[appState.activePreset];
 }
 
-function findOptimalBuildForJob(job, condition) {
-  const accCandidates = RUNES.filter(r => r.slot === "accessory" && r.jobs.includes(job));
-  const scoredAccs = accCandidates.map(r => {
-    const tempBuild = { job, equipped: { acc1: r.id } };
-    return { id: r.id, uid: r.uniqueId, score: evaluateBuild(tempBuild, condition).dpsIndex };
-  }).sort((a, b) => b.score - a.score);
-  const bestAccs = [];
-  const usedAccUid = new Set();
-  for (const item of scoredAccs) {
-    if (!usedAccUid.has(item.uid)) {
-      bestAccs.push(item.id);
-      usedAccUid.add(item.uid);
-      if (bestAccs.length === 3) break;
+
+// Fast scorer for the optimizer: same totals/DPS math as evaluateBuild,
+// without building alert/log arrays for hundreds of thousands of candidates.
+function scoreBuildFast(build, condition) {
+  const seenUnique = new Set();
+  const seenConflict = new Set();
+  const totals = { atkPct: 0, critRate: 0, critDmg: 0, dmgPct: 0, heavyDmg: 0, atkSpd: 0, castSpd: 0, chasePct: 0 };
+  const valid = [];
+  for (const slot of SLOTS) {
+    const r = RUNE_BY_ID.get(build.equipped[slot.key]);
+    if (!r) continue;
+    if (!(r.jobs.includes("ALL") || r.jobs.includes(build.job))) continue;
+    if (r.uniqueId && seenUnique.has(r.uniqueId)) continue;
+    if (r.conflictGroup && seenConflict.has(r.conflictGroup)) continue;
+    if (r.uniqueId) seenUnique.add(r.uniqueId);
+    if (r.conflictGroup) seenConflict.add(r.conflictGroup);
+    valid.push(r);
+  }
+  const hasEmblemAwakening = valid.some(r => r.hasAwakening);
+  const curJobLevel = Math.max(0, Math.min(1500, Number(appState.jobLevel) || 0));
+  const parsedStack = Number(appState.stackRatio);
+  const curStackRatio = Number.isFinite(parsedStack) ? Math.max(0, Math.min(1, parsedStack)) : 1;
+  for (const r of valid) {
+    if (r.id === "w_thousand_streams") {
+      totals.atkPct += 15 + Math.min(20, Math.floor(curJobLevel / 50));
+      continue;
+    }
+    const scale = r.stackable ? curStackRatio : 1;
+    const passive = r.passiveStats || {};
+    for (const k in passive) if (k in totals) totals[k] += Math.round(passive[k] * scale * 10) / 10;
+    const awakeningActive = condition === "awakened" &&
+      ((r.slot === "emblem" && r.hasAwakening) ||
+       (r.slot === "armor" && r.requiresAwakening && hasEmblemAwakening));
+    if (awakeningActive) {
+      const awakened = r.awakenedStats || {};
+      for (const k in awakened) if (k in totals) totals[k] += Math.round(awakened[k] * scale * 10) / 10;
     }
   }
+  if (valid.some(r => r.needsStarLink) && valid.some(r => r.hasStarLink)) {
+    totals.chasePct += 8;
+    totals.dmgPct += 6;
+  }
+  const userBaseCrit = Math.max(0, Math.min(100, Number(appState.baseCritRate) || 0)) / 100;
+  const userBaseCritDmg = Math.max(0, (Number(appState.baseCritDmg) || 100) - 100) / 100;
+  const finalCritRate = Math.min(1, userBaseCrit + totals.critRate / 100);
+  const finalCritDmg = userBaseCritDmg + totals.critDmg / 100;
+  const critMult = 1 + finalCritRate * finalCritDmg;
+  const atkMult = 1 + totals.atkPct / 100;
+  const dmgMult = 1 + (totals.dmgPct + totals.heavyDmg * 0.6) / 100;
+  const chaseMult = 1 + (totals.chasePct / 100) * 0.85;
+  const spdMult = 1 + (totals.atkSpd + totals.castSpd) * 0.004;
+  return Math.round(atkMult * critMult * dmgMult * chaseMult * spdMult * 100);
+}
+
+function findOptimalBuildForJob(job, condition) {
+  const cacheKey = [job, condition, appState.jobLevel, appState.stackRatio, appState.baseCritRate, appState.baseCritDmg].join("|");
+  if (OPTIMAL_CACHE.has(cacheKey)) return cloneBuild(OPTIMAL_CACHE.get(cacheKey));
+
+  // Stat-vector scoring: totals are additive, so precompute each candidate
+  // group's vector once and combine vectors instead of re-evaluating builds.
+  const KEYS = ["atkPct", "critRate", "critDmg", "dmgPct", "heavyDmg", "atkSpd", "castSpd", "chasePct"];
+  const curJobLevel = Math.max(0, Math.min(1500, Number(appState.jobLevel) || 0));
+  const parsedStack = Number(appState.stackRatio);
+  const curStackRatio = Number.isFinite(parsedStack) ? Math.max(0, Math.min(1, parsedStack)) : 1;
+  function runeVector(r, awakeningActive) {
+    const v = new Array(KEYS.length).fill(0);
+    if (r.id === "w_thousand_streams") {
+      v[0] = 15 + Math.min(20, Math.floor(curJobLevel / 50));
+      return v;
+    }
+    const scale = r.stackable ? curStackRatio : 1;
+    const add = stats => {
+      if (!stats) return;
+      KEYS.forEach((k, i) => { if (stats[k]) v[i] += Math.round(stats[k] * scale * 10) / 10; });
+    };
+    add(r.passiveStats);
+    if (awakeningActive) add(r.awakenedStats);
+    return v;
+  }
+  function scoreVector(v, starLink) {
+    const atkPct = v[0], critRate = v[1], critDmg = v[2];
+    let dmgPct = v[3]; const heavyDmg = v[4], atkSpd = v[5], castSpd = v[6];
+    let chasePct = v[7];
+    if (starLink) { chasePct += 8; dmgPct += 6; }
+    const userBaseCrit = Math.max(0, Math.min(100, Number(appState.baseCritRate) || 0)) / 100;
+    const userBaseCritDmg = Math.max(0, (Number(appState.baseCritDmg) || 100) - 100) / 100;
+    const critMult = 1 + Math.min(1, userBaseCrit + critRate / 100) * (userBaseCritDmg + critDmg / 100);
+    return Math.round(
+      (1 + atkPct / 100) * critMult *
+      (1 + (dmgPct + heavyDmg * 0.6) / 100) *
+      (1 + (chasePct / 100) * 0.85) *
+      (1 + (atkSpd + castSpd) * 0.004) * 100
+    );
+  }
+  const sumVectors = vectors => {
+    const out = new Array(KEYS.length).fill(0);
+    vectors.forEach(v => { for (let i = 0; i < KEYS.length; i++) out[i] += v[i]; });
+    return out;
+  };
+
+  const accCandidates = RUNES.filter(r => r.slot === "accessory" && r.jobs.includes(job));
+  const accCombos = [];
+  for (let i = 0; i < accCandidates.length; i++) {
+    for (let j = i + 1; j < accCandidates.length; j++) {
+      for (let k = j + 1; k < accCandidates.length; k++) {
+        const combo = [accCandidates[i], accCandidates[j], accCandidates[k]];
+        if (new Set(combo.map(r => r.uniqueId)).size === 3) {
+          accCombos.push({ ids: combo.map(r => r.id), vector: sumVectors(combo.map(r => runeVector(r, false))) });
+        }
+      }
+    }
+  }
+  let bestAcc = accCombos.slice().sort((a, b) => scoreVector(b.vector, false) - scoreVector(a.vector, false))[0];
+  if (!bestAcc) bestAcc = { ids: ["", "", ""], vector: new Array(KEYS.length).fill(0) };
 
   const weapons = RUNES.filter(r => r.slot === "weapon" && (r.jobs.includes("ALL") || r.jobs.includes(job)));
   const emblems = RUNES.filter(r => r.slot === "emblem" && (r.jobs.includes("ALL") || r.jobs.includes(job)));
   const armors = RUNES.filter(r => r.slot === "armor" && (r.jobs.includes("ALL") || r.jobs.includes(job)));
-
   const armorCombos = [];
-  function pickArmors(startIdx, chosen, usedUid, usedConflict) {
+  (function pickArmors(startIdx, chosen, usedUid, usedConflict) {
     if (chosen.length === 5) {
-      armorCombos.push(chosen.slice());
+      armorCombos.push({
+        ids: chosen.map(r => r.id),
+        plain: sumVectors(chosen.map(r => runeVector(r, false))),
+        awakened: sumVectors(chosen.map(r => runeVector(r, condition === "awakened" && r.requiresAwakening))),
+        needsStar: chosen.some(r => r.needsStarLink)
+      });
       return;
     }
     for (let i = startIdx; i < armors.length; i++) {
@@ -608,37 +721,67 @@ function findOptimalBuildForJob(job, condition) {
       if (a.conflictGroup && usedConflict.has(a.conflictGroup)) continue;
       if (a.uniqueId) usedUid.add(a.uniqueId);
       if (a.conflictGroup) usedConflict.add(a.conflictGroup);
-      chosen.push(a.id);
+      chosen.push(a);
       pickArmors(i + 1, chosen, usedUid, usedConflict);
       chosen.pop();
       if (a.uniqueId) usedUid.delete(a.uniqueId);
       if (a.conflictGroup) usedConflict.delete(a.conflictGroup);
     }
-  }
-  pickArmors(0, [], new Set(), new Set());
+  })(0, [], new Set(), new Set());
 
-  let bestScore = -1;
   let bestEquip = null;
-
-  for (const w of weapons) {
-    for (const e of emblems) {
-      for (const ac of armorCombos) {
-        const eq = {
-          weapon: w.id,
-          emblem: e.id,
-          armor1: ac[0], armor2: ac[1], armor3: ac[2], armor4: ac[3], armor5: ac[4],
-          acc1: bestAccs[0] || "", acc2: bestAccs[1] || "", acc3: bestAccs[2] || ""
-        };
-        const res = evaluateBuild({ job, equipped: eq }, condition);
-        if (res.dpsIndex > bestScore) {
-          bestScore = res.dpsIndex;
-          bestEquip = eq;
+  let bestScore = -1;
+  let bestRestVector = null;
+  let bestStar = false;
+  // Coordinate ascent: optimize weapon/emblem/armor, then every accessory
+  // combination against that build, and repeat once so interactions between
+  // accessories and the rest are considered.
+  for (let round = 0; round < 2; round++) {
+    let roundBest = null, roundScore = -1, roundVector = null, roundStar = false;
+    for (const w of weapons) {
+      const wv = runeVector(w, false);
+      for (const e of emblems) {
+        const ev = runeVector(e, condition === "awakened" && e.hasAwakening);
+        const base = sumVectors([wv, ev, bestAcc.vector]);
+        for (const ac of armorCombos) {
+          const armorVector = (condition === "awakened" && e.hasAwakening) ? ac.awakened : ac.plain;
+          const total = sumVectors([base, armorVector]);
+          const star = !!(w.hasStarLink && ac.needsStar);
+          const score = scoreVector(total, star);
+          if (score > roundScore) {
+            roundScore = score;
+            roundVector = sumVectors([wv, ev, armorVector]);
+            roundStar = star;
+            roundBest = {
+              weapon: w.id, emblem: e.id,
+              armor1: ac.ids[0], armor2: ac.ids[1], armor3: ac.ids[2], armor4: ac.ids[3], armor5: ac.ids[4],
+              acc1: bestAcc.ids[0], acc2: bestAcc.ids[1], acc3: bestAcc.ids[2]
+            };
+          }
         }
       }
     }
+    bestEquip = roundBest;
+    bestScore = roundScore;
+    bestRestVector = roundVector;
+    bestStar = roundStar;
+
+    let nextAcc = bestAcc;
+    for (const combo of accCombos) {
+      const score = scoreVector(sumVectors([bestRestVector, combo.vector]), bestStar);
+      if (score > bestScore) {
+        bestScore = score;
+        nextAcc = combo;
+        bestEquip = { ...bestEquip, acc1: combo.ids[0], acc2: combo.ids[1], acc3: combo.ids[2] };
+      }
+    }
+    if (nextAcc.ids.join("|") === bestAcc.ids.join("|")) break;
+    bestAcc = nextAcc;
   }
 
-  return { job, equipped: bestEquip };
+  const result = { job, equipped: bestEquip };
+  OPTIMAL_CACHE.set(cacheKey, cloneBuild(result));
+  return cloneBuild(result);
 }
 
 function makeDefaultBuild(job, variant) {
@@ -779,7 +922,8 @@ function switchPreset(p) {
 function onJobChange() {
   const newJob = document.getElementById("jobSelect").value;
   currentBuild().job = newJob;
-  appState.presets.C = findOptimalBuildForJob(newJob, appState.condition);
+  // Do not overwrite preset C just because A/B changed job. Users can
+  // regenerate C explicitly with the recommendation button while C is active.
   renderAllDropdowns();
   recalculate();
 }
@@ -790,12 +934,14 @@ function onSelectRune(slotKey, runeId) {
 }
 
 function applyRecommended() {
+  if (!confirm(`要用推薦套裝覆寫目前的套裝 ${appState.activePreset} 嗎？`)) return;
   const job = currentBuild().job;
   appState.presets[appState.activePreset] = makeDefaultBuild(job, appState.activePreset);
   syncUIFromState();
 }
 
 function resetCurrent() {
+  if (!confirm(`要清空目前套裝 ${appState.activePreset} 的全部符文嗎？`)) return;
   Object.keys(currentBuild().equipped).forEach(k => currentBuild().equipped[k] = "");
   renderAllDropdowns();
   recalculate();
@@ -821,94 +967,89 @@ function evaluateBuild(build, condition) {
   };
   const slotStatus = {};
   const effectLogs = [];
+  const validRunes = [];
 
-  let hasEmblemAwakening = false, needsAwakening = false;
-  let needsCleanse = false, hasCleanse = false;
-  let hasStarLink = false, needsStarLink = false;
-
-  SLOTS.forEach(s => {
-    const r = RUNES.find(x => x.id === build.equipped[s.key]);
+  // First decide which runes are actually active. Link flags from inactive
+  // runes (wrong job, duplicate unique, aura conflict) must not trigger.
+  SLOTS.forEach(slot => {
+    const r = RUNE_BY_ID.get(build.equipped[slot.key]);
     if (!r) return;
-    if (r.hasAwakening) hasEmblemAwakening = true;
-    if (r.requiresAwakening) needsAwakening = true;
-    if (r.requiresCleanse) needsCleanse = true;
-    if (r.providesCleanse) hasCleanse = true;
-    if (r.hasStarLink) hasStarLink = true;
-    if (r.needsStarLink) needsStarLink = true;
-  });
-
-  SLOTS.forEach(s => {
-    const r = RUNES.find(x => x.id === build.equipped[s.key]);
-    if (!r) return;
-
-    Object.keys(r.baseStats || {}).forEach(k => { totals[k] = (totals[k] || 0) + r.baseStats[k]; });
-
     const jobMatch = r.jobs.includes("ALL") || r.jobs.includes(build.job);
     if (!jobMatch) {
-      slotStatus[s.key] = "error";
-      alerts.push({ type: "danger", msg: `【職業不符】${s.label}《${r.name}》僅限「${r.jobs.join("/")}」，當前「${build.job}」無法觸發特效！` });
+      slotStatus[slot.key] = "error";
+      alerts.push({ type: "danger", msg: `【職業不符】${slot.label}《${r.name}》僅限「${r.jobs.join("/")}」，當前「${build.job}」無法裝備或觸發特效！` });
       effectLogs.push({ text: `[失效-職業不符] ${r.name}：${r.desc}`, ignored: true });
       return;
     }
-
     if (r.uniqueId && seenUnique.has(r.uniqueId)) {
-      slotStatus[s.key] = "error";
-      alerts.push({ type: "danger", msg: `【唯一效果重複】${s.label}重複裝備《${r.name}》，已自動排除重複的百分比加成（僅保留白值）。` });
+      slotStatus[slot.key] = "error";
+      alerts.push({ type: "danger", msg: `【唯一效果重複】${slot.label}重複裝備《${r.name}》，已自動排除重複的百分比加成（僅保留白值）。` });
       effectLogs.push({ text: `[未疊加-唯一重複] ${r.name}：獨特效果不重複疊加`, ignored: true });
+      Object.keys(r.baseStats || {}).forEach(k => { totals[k] = (totals[k] || 0) + r.baseStats[k]; });
       return;
     }
-
     if (r.conflictGroup && seenConflict.has(r.conflictGroup)) {
-      slotStatus[s.key] = "warning";
-      alerts.push({ type: "warn", msg: `【光環效果互衝】${s.label}《${r.name}》與同組光環符文互斥，獨特效果未疊加！` });
+      slotStatus[slot.key] = "warning";
+      alerts.push({ type: "warn", msg: `【光環效果互衝】${slot.label}《${r.name}》與同組光環符文互斥，獨特效果未疊加！` });
       effectLogs.push({ text: `[未疊加-效果互衝] ${r.name}：與同類團隊光環互斥`, ignored: true });
+      Object.keys(r.baseStats || {}).forEach(k => { totals[k] = (totals[k] || 0) + r.baseStats[k]; });
       return;
     }
-
     if (r.uniqueId) seenUnique.add(r.uniqueId);
     if (r.conflictGroup) seenConflict.add(r.conflictGroup);
+    validRunes.push({ slot, rune: r });
+  });
 
-    const safeState = appState || { jobLevel: 1000, stackRatio: 1, baseCritRate: 15, baseCritDmg: 150 };
-    const curJobLevel = Math.max(0, Number(safeState.jobLevel) || 0);
-    const curStackRatio = Math.max(0, Math.min(1, Number(safeState.stackRatio) || 1));
+  const hasEmblemAwakening = validRunes.some(({ rune }) => rune.hasAwakening);
+  const needsAwakening = validRunes.some(({ rune }) => rune.requiresAwakening);
+  const needsCleanse = validRunes.some(({ rune }) => rune.requiresCleanse);
+  const hasCleanse = validRunes.some(({ rune }) => rune.providesCleanse);
+  const hasStarLink = validRunes.some(({ rune }) => rune.hasStarLink);
+  const needsStarLink = validRunes.some(({ rune }) => rune.needsStarLink);
+  const safeState = appState || { jobLevel: 1000, stackRatio: 1, baseCritRate: 15, baseCritDmg: 150 };
+  const curJobLevel = Math.max(0, Math.min(1500, Number(safeState.jobLevel) || 0));
+  const parsedStack = Number(safeState.stackRatio);
+  const curStackRatio = Number.isFinite(parsedStack) ? Math.max(0, Math.min(1, parsedStack)) : 1;
+
+  validRunes.forEach(({ slot, rune: r }) => {
+    Object.keys(r.baseStats || {}).forEach(k => { totals[k] = (totals[k] || 0) + r.baseStats[k]; });
+    const awakeningActive = condition === "awakened" &&
+      ((r.slot === "emblem" && r.hasAwakening) ||
+       (r.slot === "armor" && r.requiresAwakening && hasEmblemAwakening));
 
     if (r.id === "w_thousand_streams") {
       const layers = Math.min(20, Math.floor(curJobLevel / 50));
       const dynamicAtk = 15 + layers;
-      totals.atkPct = (totals.atkPct || 0) + dynamicAtk;
-      effectLogs.push({ text: `【${s.label}】${r.name}（Lv.${curJobLevel} → ${layers}/20層）：套用攻擊力 +${dynamicAtk}%`, ignored: false });
-    } else if (r.stackable) {
-      Object.keys(r.passiveStats || {}).forEach(k => {
-        const scaled = Math.round(r.passiveStats[k] * curStackRatio * 10) / 10;
-        totals[k] = (totals[k] || 0) + scaled;
-      });
-      if (condition === "awakened" && r.awakenedStats) {
-        Object.keys(r.awakenedStats).forEach(k => { totals[k] = (totals[k] || 0) + r.awakenedStats[k]; });
-      }
-      const pctLabel = Math.round(curStackRatio * 100);
-      effectLogs.push({ text: `【${s.label}】${r.name}（疊層達成率 ${pctLabel}%）：${r.desc}`, ignored: false });
-    } else {
-      Object.keys(r.passiveStats || {}).forEach(k => { totals[k] = (totals[k] || 0) + r.passiveStats[k]; });
-      if (condition === "awakened" && r.awakenedStats) {
-        Object.keys(r.awakenedStats).forEach(k => { totals[k] = (totals[k] || 0) + r.awakenedStats[k]; });
-      }
-      effectLogs.push({ text: `【${s.label}】${r.name}：${r.desc}`, ignored: false });
+      totals.atkPct += dynamicAtk;
+      effectLogs.push({ text: `【${slot.label}】${r.name}（Lv.${curJobLevel} → ${layers}/20層）：套用攻擊力 +${dynamicAtk}%`, ignored: false });
+      return;
     }
+
+    const scale = r.stackable ? curStackRatio : 1;
+    Object.keys(r.passiveStats || {}).forEach(k => {
+      totals[k] = (totals[k] || 0) + Math.round(r.passiveStats[k] * scale * 10) / 10;
+    });
+    if (awakeningActive) {
+      Object.keys(r.awakenedStats || {}).forEach(k => {
+        totals[k] = (totals[k] || 0) + Math.round(r.awakenedStats[k] * scale * 10) / 10;
+      });
+    }
+    const suffix = r.stackable ? `（疊層達成率 ${Math.round(curStackRatio * 100)}%）` : "";
+    effectLogs.push({ text: `【${slot.label}】${r.name}${suffix}：${r.desc}`, ignored: false });
   });
 
   if (needsAwakening && !hasEmblemAwakening) {
-    alerts.push({ type: "warn", msg: `【連動提醒】裝備了《覺醒共鳴》，但徽章未帶 S1「覺醒」效果，無法觸發雙倍！` });
+    alerts.push({ type: "warn", msg: "【連動提醒】裝備了覺醒套組防具，但徽章未帶 S1「覺醒」效果，覺醒加成不會生效。" });
   }
   if (needsCleanse && !hasCleanse) {
-    alerts.push({ type: "warn", msg: `【缺陷提醒】裝備了帶有「缺陷」的符文（如暴君），建議搭配《永恆》防具抵銷。` });
+    alerts.push({ type: "warn", msg: "【缺陷提醒】裝備了帶有「缺陷」的符文（如暴君），建議搭配《永恆》防具抵銷。" });
   }
   if (needsStarLink && hasStarLink) {
     totals.chasePct += 8;
     totals.dmgPct += 6;
-    effectLogs.push({ text: `【星象連動生效】雙子星 + 天體排列：額外追擊率+8%、總傷+6%`, ignored: false });
+    effectLogs.push({ text: "【星象連動生效】雙子星 + 天體排列：額外追擊率+8%、總傷+6%", ignored: false });
   }
 
-  const safeState = appState || { baseCritRate: 15, baseCritDmg: 150 };
   const userBaseCrit = Math.max(0, Math.min(100, Number(safeState.baseCritRate) || 0)) / 100;
   const userBaseCritDmg = Math.max(0, (Number(safeState.baseCritDmg) || 100) - 100) / 100;
   const finalCritRate = Math.min(1, userBaseCrit + totals.critRate / 100);
@@ -926,7 +1067,7 @@ function evaluateBuild(build, condition) {
 function recalculate() {
   appState.condition = document.getElementById("conditionSelect").value;
   appState.chasePoints = Math.max(0, Number(document.getElementById("chasePointInput").value) || 0);
-  appState.jobLevel = Math.max(0, Number(document.getElementById("jobLevelInput").value) || 0);
+  appState.jobLevel = Math.max(0, Math.min(1500, Number(document.getElementById("jobLevelInput").value) || 0));
   appState.baseCritRate = Math.max(0, Math.min(100, Number(document.getElementById("baseCritRateInput").value) || 0));
   appState.baseCritDmg = Math.max(100, Number(document.getElementById("baseCritDmgInput").value) || 100);
   try {
@@ -955,7 +1096,7 @@ function recalculate() {
     badge.innerHTML = "";
     desc.textContent = "";
 
-    const r = RUNES.find(x => x.id === currentBuild().equipped[s.key]);
+    const r = RUNE_BY_ID.get(currentBuild().equipped[s.key]);
     if (!r) return;
     desc.textContent = r.desc;
     const tierClass = r.tier.includes("神話") ? "tag-mythic" : "tag-legend";
@@ -967,10 +1108,10 @@ function recalculate() {
     const el = document.getElementById(id);
     if (!el) return;
     if (curRes.alerts.length === 0) {
-      el.innerHTML = `<div class="alert-box alert-ok">✅ 套裝 ${appState.activePreset}（${currentBuild().job}）無職業衝突，且無重複浪費的唯一效果。</div>`;
+      el.innerHTML = `<div class="alert-box alert-ok">✅ 套裝 ${escapeHtml(appState.activePreset)}（${escapeHtml(currentBuild().job)}）無職業衝突，且無重複浪費的唯一效果。</div>`;
     } else {
       el.innerHTML = curRes.alerts.map(a =>
-        `<div class="alert-box ${a.type === 'danger' ? 'alert-danger' : 'alert-warn'}">${a.type === 'danger' ? '🚫' : '⚠️'} <div>${a.msg}</div></div>`
+        `<div class="alert-box ${a.type === 'danger' ? 'alert-danger' : 'alert-warn'}">${a.type === 'danger' ? '🚫' : '⚠️'} <div>${escapeHtml(a.msg)}</div></div>`
       ).join("");
     }
   };
@@ -1005,17 +1146,17 @@ function recalculate() {
       <div class="chart-group">
         <div class="chart-label"><span>${m.label}</span></div>
         <div class="bar-row">
-          <span class="bar-tag">套裝 A</span>
+          <span class="bar-tag">A・${escapeHtml(appState.presets.A.job)}</span>
           <div class="bar-track"><div class="bar-fill fill-a" style="width:${(vA/maxV)*100}%"></div></div>
           <span class="bar-num">${m.isTop ? '' : '+'}${Number(vA.toFixed(1))}${m.unit}</span>
         </div>
         <div class="bar-row">
-          <span class="bar-tag">套裝 B</span>
+          <span class="bar-tag">B・${escapeHtml(appState.presets.B.job)}</span>
           <div class="bar-track"><div class="bar-fill fill-b" style="width:${(vB/maxV)*100}%"></div></div>
           <span class="bar-num">${m.isTop ? '' : '+'}${Number(vB.toFixed(1))}${m.unit}</span>
         </div>
         <div class="bar-row">
-          <span class="bar-tag">套裝 C</span>
+          <span class="bar-tag">C・${escapeHtml(appState.presets.C.job)}</span>
           <div class="bar-track"><div class="bar-fill fill-c" style="width:${(vC/maxV)*100}%"></div></div>
           <span class="bar-num">${m.isTop ? '' : '+'}${Number(vC.toFixed(1))}${m.unit}</span>
         </div>
@@ -1049,38 +1190,63 @@ function recalculate() {
   document.getElementById("finalChaseRate").textContent = `${finalChase.toFixed(1)}%`;
   const noteEl = document.getElementById("multiChaseNote");
   if (finalChase > 100) {
-    noteEl.textContent = `🔥 必出 1 次追擊，且有 ${(finalChase - 100).toFixed(1)}% 機率再觸發第 2 次追擊！`;
+    const guaranteed = Math.floor(finalChase / 100);
+    const remainder = finalChase - guaranteed * 100;
+    noteEl.textContent = remainder > 0
+      ? `🔥 必出 ${guaranteed} 次追擊，且有 ${remainder.toFixed(1)}% 機率再觸發第 ${guaranteed + 1} 次追擊！`
+      : `🔥 每次命中必出 ${guaranteed} 次追擊`;
   } else {
     noteEl.textContent = `每次直接命中約有 ${finalChase.toFixed(1)}% 機率跳出額外追擊段數`;
   }
 
   document.getElementById("activeEffectsList").innerHTML = curRes.effectLogs.length
-    ? curRes.effectLogs.map(e => `<li class="${e.ignored ? 'ignored' : ''}">${e.text}</li>`).join("")
+    ? curRes.effectLogs.map(e => `<li class="${e.ignored ? 'ignored' : ''}">${escapeHtml(e.text)}</li>`).join("")
     : `<li>尚未選擇任何符文</li>`;
 }
 
 function encodeCompactCode(build) {
-  const jobIdx = Math.max(0, JOB_LIST.indexOf(build.job));
-  let code = "MABI:" + jobIdx.toString(36).toUpperCase().padStart(2, "0");
-  SLOTS.forEach(s => {
-    const rid = build.equipped[s.key] || "";
-    const rIdx = rid ? RUNES.findIndex(r => r.id === rid) + 1 : 0;
-    code += Math.max(0, rIdx).toString(36).toUpperCase().padStart(2, "0");
-  });
-  return code;
+  // V2 uses stable rune IDs (not array positions) and carries the advanced
+  // settings that affect the displayed estimate.
+  const payload = {
+    v: 2,
+    j: build.job,
+    e: build.equipped,
+    s: {
+      condition: appState.condition,
+      chasePoints: appState.chasePoints,
+      jobLevel: appState.jobLevel,
+      stackRatio: appState.stackRatio,
+      baseCritRate: appState.baseCritRate,
+      baseCritDmg: appState.baseCritDmg
+    }
+  };
+  const bytes = new TextEncoder().encode(JSON.stringify(payload));
+  let bin = "";
+  bytes.forEach(b => { bin += String.fromCharCode(b); });
+  const b64url = btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+  return "MABI2:" + b64url;
 }
 
 function decodeSharePayload(raw) {
   const trimmed = (raw || "").trim();
+  const v2Match = trimmed.match(/MABI2:[A-Za-z0-9_-]+/);
+  if (v2Match) {
+    let b64 = v2Match[0].slice("MABI2:".length).replace(/-/g, "+").replace(/_/g, "/");
+    while (b64.length % 4) b64 += "=";
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
   const shortMatch = trimmed.match(/MABI:[0-9A-Z]{22}/i);
   if (shortMatch) {
     const payload = shortMatch[0].slice(5).toUpperCase();
     const jobIdx = parseInt(payload.slice(0, 2), 36);
     const job = JOB_LIST[jobIdx] || "大劍戰士";
     const equipped = {};
-    SLOTS.forEach((s, i) => {
+    SLOTS.forEach((slot, i) => {
       const rIdx = parseInt(payload.slice(2 + i * 2, 4 + i * 2), 36);
-      equipped[s.key] = (rIdx > 0 && RUNES[rIdx - 1]) ? RUNES[rIdx - 1].id : "";
+      equipped[slot.key] = (rIdx > 0 && RUNES[rIdx - 1]) ? RUNES[rIdx - 1].id : "";
     });
     return { j: job, e: equipped };
   }
@@ -1090,10 +1256,45 @@ function decodeSharePayload(raw) {
     const bin = atob(b64);
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    const json = new TextDecoder().decode(bytes);
-    return JSON.parse(json);
+    return JSON.parse(new TextDecoder().decode(bytes));
   }
   throw new Error("找不到有效的配置碼");
+}
+
+function sanitizeImportedBuild(data) {
+  if (!data || !JOB_LIST.includes(data.j) || !data.e || typeof data.e !== "object") {
+    throw new Error("配置格式不完整或職業無效");
+  }
+  const equipped = {};
+  SLOTS.forEach(slot => {
+    const rid = data.e[slot.key] || "";
+    const rune = RUNE_BY_ID.get(rid);
+    equipped[slot.key] = (rune && rune.slot === slot.type) ? rid : "";
+  });
+  return { job: data.j, equipped };
+}
+
+function applyImportedSettings(settings) {
+  if (!settings || typeof settings !== "object") return;
+  if (["normal", "awakened"].includes(settings.condition)) appState.condition = settings.condition;
+  const clampNum = (value, min, max, fallback) => {
+    const n = Number(value);
+    return Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : fallback;
+  };
+  appState.chasePoints = clampNum(settings.chasePoints, 0, 1000000, appState.chasePoints);
+  appState.jobLevel = clampNum(settings.jobLevel, 0, 1500, appState.jobLevel);
+  appState.stackRatio = clampNum(settings.stackRatio, 0, 1, appState.stackRatio);
+  appState.baseCritRate = clampNum(settings.baseCritRate, 0, 100, appState.baseCritRate);
+  appState.baseCritDmg = clampNum(settings.baseCritDmg, 100, 500, appState.baseCritDmg);
+  document.getElementById("conditionSelect").value = appState.condition;
+  document.getElementById("chasePointInput").value = appState.chasePoints;
+  document.getElementById("jobLevelInput").value = appState.jobLevel;
+  document.getElementById("baseCritRateInput").value = appState.baseCritRate;
+  document.getElementById("baseCritDmgInput").value = appState.baseCritDmg;
+  [0.5, 0.8, 1].forEach(r => {
+    const btn = document.getElementById(`stack-${r}`);
+    if (btn) btn.classList.toggle("active", Math.abs(appState.stackRatio - r) < 0.01);
+  });
 }
 
 function fallbackCopyText(text) {
@@ -1145,7 +1346,7 @@ function exportBuildCode() {
   const b = currentBuild();
   const code = encodeCompactCode(b);
   const runeNames = SLOTS.map(s => {
-    const r = RUNES.find(x => x.id === b.equipped[s.key]);
+    const r = RUNE_BY_ID.get(b.equipped[s.key]);
     return r ? r.name : null;
   }).filter(Boolean).join("/");
   const shareText = `【瑪奇M S1配裝｜${b.job}】
@@ -1193,21 +1394,14 @@ function importBuildCode() {
   try {
     const raw = document.getElementById("shareCodeInput").value;
     const data = decodeSharePayload(raw);
-    if (!data || !data.j || !data.e) throw new Error("配置格式不完整");
-    const validEquip = {};
-    SLOTS.forEach(s => {
-      const rid = data.e[s.key] || "";
-      validEquip[s.key] = RUNES.some(r => r.id === rid) ? rid : "";
-    });
-    appState.presets[appState.activePreset] = {
-      job: data.j,
-      equipped: validEquip
-    };
+    const imported = sanitizeImportedBuild(data);
+    appState.presets[appState.activePreset] = imported;
+    applyImportedSettings(data.s);
     closeShareBox();
     syncUIFromState();
-    alert(`已成功匯入「${data.j}」的配置到套裝 ${appState.activePreset}！`);
+    alert(`已成功匯入「${imported.job}」的配置到套裝 ${appState.activePreset}！`);
   } catch (err) {
-    alert("匯入失敗：請確認有完整複製到 MABI:... 開頭的配置碼。");
+    alert("匯入失敗：請確認有完整複製到 MABI2:... 開頭的配置碼。");
   }
 }
 
@@ -1243,6 +1437,35 @@ function bindEvents() {
   bind("tab-summary", "click", () => switchTab("summary"));
 }
 
+
+function sanitizeSavedState(saved) {
+  if (!saved || typeof saved !== "object") return;
+  if (["A", "B", "C"].includes(saved.activePreset)) appState.activePreset = saved.activePreset;
+  if (["normal", "awakened"].includes(saved.condition)) appState.condition = saved.condition;
+  const num = (value, min, max, fallback) => {
+    const n = Number(value);
+    return Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : fallback;
+  };
+  appState.chasePoints = num(saved.chasePoints, 0, 1000000, appState.chasePoints);
+  appState.jobLevel = num(saved.jobLevel, 0, 1500, appState.jobLevel);
+  appState.stackRatio = num(saved.stackRatio, 0, 1, appState.stackRatio);
+  appState.baseCritRate = num(saved.baseCritRate, 0, 100, appState.baseCritRate);
+  appState.baseCritDmg = num(saved.baseCritDmg, 100, 500, appState.baseCritDmg);
+  appState.presets = {};
+  if (saved.presets && typeof saved.presets === "object") {
+    ["A", "B", "C"].forEach(key => {
+      const preset = saved.presets[key];
+      if (!preset || !JOB_LIST.includes(preset.job) || !preset.equipped) return;
+      const equipped = {};
+      SLOTS.forEach(slot => {
+        const rune = RUNE_BY_ID.get(preset.equipped[slot.key]);
+        equipped[slot.key] = (rune && rune.slot === slot.type) ? rune.id : "";
+      });
+      appState.presets[key] = { job: preset.job, equipped };
+    });
+  }
+}
+
 function initUI() {
   // 1. 先各自清空一次三個容器，再把 10 個部位選單依序 appendChild 進去（避免同容器被重複清空）
   ["slots-main", "slots-armor", "slots-acc"].forEach(cid => {
@@ -1261,7 +1484,7 @@ function initUI() {
         <span>${s.label}</span>
         <span id="badge-${s.key}"></span>
       </div>
-      <select id="sel-${s.key}"></select>
+      <select id="sel-${s.key}" aria-label="${s.label}"></select>
       <div class="rune-desc" id="desc-${s.key}"></div>
     `;
     parent.appendChild(div);
@@ -1279,9 +1502,7 @@ function initUI() {
   // 3. 安全讀取本機存檔並初始化預設套裝
   try {
     const saved = JSON.parse(localStorage.getItem("mabi_s1_abc_v8_1") || localStorage.getItem("mabi_s1_abc_v4") || "null");
-    if (saved && typeof saved === "object") {
-      appState = Object.assign(appState, saved);
-    }
+    sanitizeSavedState(saved);
   } catch (e) {}
 
   if (typeof appState.jobLevel !== "number") appState.jobLevel = 1000;
