@@ -171,7 +171,7 @@
 
 <header>
   <div>
-    <h1>瑪奇M 符文模擬器<span class="badge-s1">S1 圖鑑資料版 v8.4.4</span></h1>
+    <h1>瑪奇M 符文模擬器<span class="badge-s1">S1 圖鑑資料版 v8.4.5</span></h1>
     <div style="font-size:11px; color:#94a3b8; margin-top:2px;">作者：<span style="color:#38bdf8; font-weight:600;">佛格斯殺手</span></div>
   </div>
   <div style="display:flex; gap:6px;">
@@ -7394,7 +7394,7 @@ function findOptimalBuildForJob(job, condition) {
     .sort((a, b) => b.score - a.score)
     .slice(0, keep)
     .map(x => x.r);
-  const mythicOk = r => !appState.excludeMythic || !r.tier.includes("神話");
+  const mythicOk = r => (!appState.excludeMythic || !r.tier.includes("神話")) && !/電力|充電/.test(r.desc);
   const weapons = prune(RUNES.filter(r => r.slot === "weapon" && mythicOk(r) && (r.jobs.includes("ALL") || r.jobs.includes(job))), 14);
   const emblems = prune(RUNES.filter(r => r.slot === "emblem" && mythicOk(r) && (r.jobs.includes("ALL") || r.jobs.includes(job))), 10);
   const armors = prune(RUNES.filter(r => r.slot === "armor" && mythicOk(r) && (r.jobs.includes("ALL") || r.jobs.includes(job))), 16);
@@ -7727,9 +7727,29 @@ function switchTab(tab) {
 // cooldown reduction, e.g. 盲眼預言者 -38s). Normal-state index is the
 // time-weighted average of normal and awakened peaks.
 const TAUNT_JOBS = ["戰士", "騎士", "冰霜術士"];
+const HEAL_JOBS = ["祭司", "治癒師", "修道士"];
+const JOB_FAMILIES = {
+  "戰士系": ["戰士", "大劍戰士", "劍術士", "騎士"],
+  "弓手系": ["弓手", "長弓兵", "弩手"],
+  "魔法師系": ["魔法師", "火焰術士", "冰霜術士", "電擊術士", "暗黑術士"],
+  "治癒師系": ["祭司", "治癒師", "修道士"],
+  "吟遊詩人系": ["吟遊詩人", "舞者", "樂師"],
+  "盜賊系": ["盜賊", "雙刀客", "格鬥家"]
+};
+// Returns a warning string when the selected job cannot trigger the rune,
+// or null when it can. Hard triggers are excluded from the index.
+function runeTriggerWarning(r, job) {
+  if (/挑釁敵人時/.test(r.desc) && !TAUNT_JOBS.includes(job))
+    return `需要挑釁技能，「${job}」沒有挑釁，效果不會觸發`;
+  if (/恢復隊友(體力)?時/.test(r.desc) && !/常駐|對敵人造成的傷害增加15%/.test(r.desc) && !HEAL_JOBS.includes(job))
+    return `需要恢復隊友觸發，「${job}」沒有治療技能，效果不會觸發`;
+  const fam = r.desc.match(/\((\S+系)職業專用\)/);
+  if (fam && JOB_FAMILIES[fam[1]] && !JOB_FAMILIES[fam[1]].includes(job))
+    return `限${fam[1]}職業，「${job}」無法觸發`;
+  return null;
+}
 function runeTriggersForJob(r, job) {
-  if (/挑釁敵人時/.test(r.desc)) return TAUNT_JOBS.includes(job);
-  return true;
+  return !runeTriggerWarning(r, job);
 }
 function awakeningCoverage(runes) {
   const emblem = runes.find(r => r.slot === "emblem" && r.hasAwakening);
@@ -7816,9 +7836,12 @@ function evaluateBuild(build, condition) {
     }
 
     if (!runeTriggersForJob(r, build.job)) {
-      alerts.push({ type: "warn", msg: `【觸發條件不符】《${r.name}》需要挑釁技能，「${build.job}」沒有挑釁，效果不會觸發，已不計入指數。` });
+      alerts.push({ type: "warn", msg: `【觸發條件不符】《${r.name}》${runeTriggerWarning(r, build.job)}，已不計入指數。` });
       effectLogs.push({ text: `[未觸發] ${r.name}：${r.desc}`, ignored: true });
       return;
+    }
+    if (/電力|充電/.test(r.desc)) {
+      alerts.push({ type: "warn", msg: `【機制提醒】《${r.name}》需要充電/電力機制（團本防具），台服未開放或需搭配充電來源，效果可能無法觸發。` });
     }
     Object.keys(r.passiveStats || {}).forEach(k => {
       totals[k] = (totals[k] || 0) + r.passiveStats[k];
