@@ -171,7 +171,7 @@
 
 <header>
   <div>
-    <h1>瑪奇M 符文模擬器<span class="badge-s1">S1 圖鑑資料版 v8.4.2</span></h1>
+    <h1>瑪奇M 符文模擬器<span class="badge-s1">S1 圖鑑資料版 v8.4.3</span></h1>
     <div style="font-size:11px; color:#94a3b8; margin-top:2px;">作者：<span style="color:#38bdf8; font-weight:600;">佛格斯殺手</span></div>
   </div>
   <div style="display:flex; gap:6px;">
@@ -328,7 +328,7 @@
       </div>
       <div id="communityNote" class="info-note" style="display:none"></div>
       <div id="comparisonCharts"></div>
-      <div class="info-note">符文資料來源：星月酒館台版符文圖鑑（2026-11-25 版）；飾品為技能變更、無常駐百分比，不納入指數。傷害指數採乘區公式（韓服社群逆推，2026-11-24 修訂）：攻擊%／傷害%／連強／暴擊／追擊分桶相乘，基準面板假設可在進階設定調整；速度係數無來源、為估算。未納入技能倍率、覺醒覆蓋率與飾品技能變更，僅供同職業比較，不代表實測 DPS。</div>
+      <div class="info-note">符文資料來源：星月酒館台版符文圖鑑（2026-11-25 版）；飾品為技能變更、無常駐百分比，不納入指數。傷害指數採乘區公式（韓服社群逆推，2026-11-24 修訂）：攻擊%／傷害%／連強／暴擊／追擊分桶相乘，基準面板假設可在進階設定調整；速度係數無來源、為估算。常駐指數已按覺醒覆蓋率（持續/冷卻，盲眼預言者縮冷卻計入）時間加權；未納入技能倍率與飾品技能變更，僅供同職業比較，不代表實測 DPS。</div>
     </div>
 
     <div class="card">
@@ -596,7 +596,7 @@ const RUNES = [
   "desc": "戰鬥中，每秒暴擊傷害增加3.5%。此效果最多可疊加10次。 缺陷:暴擊命中時，失去1層效果疊加。 戰鬥開始時，立即獲得10層疊加。",
   "uniqueId": "u_暴君的刻印",
   "passiveStats": {
-   "critDmg": 3.5
+   "critDmg": 17.5
   },
   "awakenedStats": {},
   "requiresCleanse": true
@@ -7325,7 +7325,15 @@ function scoreBuildFast(build, condition) {
     totals.chasePct += 8;
     totals.dmgPct += 6;
   }
-  return computeBucketIndex(totals);
+  const normalIndex = computeBucketIndex(totals);
+  if (condition !== "awakened") {
+    const coverage = awakeningCoverage(valid);
+    if (coverage > 0) {
+      const awakenedIndex = scoreBuildFast(build, "awakened");
+      return Math.round(normalIndex * (1 - coverage) + awakenedIndex * coverage);
+    }
+  }
+  return normalIndex;
 }
 
 function findOptimalBuildForJob(job, condition) {
@@ -7394,7 +7402,8 @@ function findOptimalBuildForJob(job, condition) {
       armorCombos.push({
         ids: chosen.map(r => r.id),
         plain: sumVectors(chosen.map(r => runeVector(r, false))),
-        awakened: sumVectors(chosen.map(r => runeVector(r, condition === "awakened" && r.requiresAwakening))),
+        awakened: sumVectors(chosen.map(r => runeVector(r, r.requiresAwakening))),
+        blind: chosen.some(r => /覺醒的冷卻時間減少/.test(r.desc)),
         needsStar: chosen.some(r => r.needsStarLink)
       });
       return;
@@ -7425,13 +7434,25 @@ function findOptimalBuildForJob(job, condition) {
     for (const w of weapons) {
       const wv = runeVector(w, false);
       for (const e of emblems) {
-        const ev = runeVector(e, condition === "awakened" && e.hasAwakening);
-        const base = sumVectors([wv, ev, bestAcc.vector]);
+        const evNormal = runeVector(e, false);
+        const evAwakened = runeVector(e, e.hasAwakening);
         for (const ac of armorCombos) {
-          const armorVector = (condition === "awakened" && e.hasAwakening) ? ac.awakened : ac.plain;
-          const total = sumVectors([base, armorVector]);
           const star = !!(w.hasStarLink && ac.needsStar);
-          const score = scoreVector(total, star);
+          let score, armorVector, ev;
+          if (condition === "awakened") {
+            ev = evAwakened;
+            armorVector = e.hasAwakening ? ac.awakened : ac.plain;
+            score = scoreVector(sumVectors([wv, ev, bestAcc.vector, armorVector]), star);
+          } else {
+            ev = evNormal;
+            armorVector = ac.plain;
+            const normalScore = scoreVector(sumVectors([wv, evNormal, bestAcc.vector, ac.plain]), star);
+            const coverage = awakeningCoverage([e, ...(ac.blind ? [{ slot: "armor", desc: "覺醒的冷卻時間減少38秒" }] : [])]);
+            if (coverage > 0) {
+              const awakenedScore = scoreVector(sumVectors([wv, evAwakened, bestAcc.vector, ac.awakened]), star);
+              score = Math.round(normalScore * (1 - coverage) + awakenedScore * coverage);
+            } else score = normalScore;
+          }
           if (score > roundScore) {
             roundScore = score;
             roundVector = sumVectors([wv, ev, armorVector]);
@@ -7699,6 +7720,23 @@ function switchTab(tab) {
   document.getElementById("tab-summary").classList.toggle("active", tab === "summary");
 }
 
+
+// Awakening coverage: emblem awakening duration / (90s cooldown minus
+// cooldown reduction, e.g. 盲眼預言者 -38s). Normal-state index is the
+// time-weighted average of normal and awakened peaks.
+function awakeningCoverage(runes) {
+  const emblem = runes.find(r => r.slot === "emblem" && r.hasAwakening);
+  if (!emblem) return 0;
+  const durMatch = emblem.desc.match(/(\d+)秒/);
+  const duration = durMatch ? Number(durMatch[1]) : 20;
+  let reduction = 0;
+  runes.forEach(r => {
+    const m = r.desc.match(/覺醒的冷卻時間減少(\d+)秒/);
+    if (m) reduction += Number(m[1]);
+  });
+  return Math.min(0.85, duration / Math.max(duration, 90 - reduction));
+}
+
 function evaluateBuild(build, condition) {
   const alerts = [];
   const seenUnique = new Set();
@@ -7800,7 +7838,14 @@ function evaluateBuild(build, condition) {
     effectLogs.push({ text: "【星象連動生效】雙子星 + 天體排列：額外追擊率+8%、總傷+6%", ignored: false });
   }
 
-  const dpsIndex = computeBucketIndex(totals);
+  let dpsIndex = computeBucketIndex(totals);
+  if (condition !== "awakened") {
+    const coverage = awakeningCoverage(validRunes.map(x => x.rune));
+    if (coverage > 0) {
+      const awakenedIndex = evaluateBuild(build, "awakened").dpsIndex;
+      dpsIndex = Math.round(dpsIndex * (1 - coverage) + awakenedIndex * coverage);
+    }
+  }
 
   return { totals, alerts, slotStatus, effectLogs, dpsIndex };
 }
