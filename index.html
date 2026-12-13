@@ -171,7 +171,7 @@
 
 <header>
   <div>
-    <h1>瑪奇M 符文模擬器<span class="badge-s1">S1 台版實測校準版 v8.2.1</span></h1>
+    <h1>瑪奇M 符文模擬器<span class="badge-s1">S1 圖鑑資料版 v8.3</span></h1>
     <div style="font-size:11px; color:#94a3b8; margin-top:2px;">作者：<span style="color:#38bdf8; font-weight:600;">佛格斯殺手</span></div>
   </div>
   <div style="display:flex; gap:6px;">
@@ -223,7 +223,7 @@
               <option value="弩手">弓手系 - 弩手</option>
             </optgroup>
             <optgroup label="魔法系（5職）">
-              <option value="法師">魔法系 - 法師</option>
+              <option value="魔法師">魔法系 - 法師</option>
               <option value="火焰術士">魔法系 - 火焰術士</option>
               <option value="冰霜術士">魔法系 - 冰霜術士</option>
               <option value="電擊術士">魔法系 - 電擊術士</option>
@@ -319,7 +319,7 @@
         <span id="modeBadgeChart" class="tag tag-unique">常駐模式</span>
       </div>
       <div id="comparisonCharts"></div>
-      <div class="info-note">傷害指數為配裝比較用的估算權重，未完整納入基礎攻擊白值、技能倍率、覺醒覆蓋率與操作差異，不代表實測 DPS。</div>
+      <div class="info-note">符文資料來源：星月酒館台版符文圖鑑（2026-11-25 版）；飾品為技能變更、無常駐百分比，不納入指數。傷害指數為配裝比較用的估算權重，未完整納入基礎攻擊白值、技能倍率、覺醒覆蓋率與操作差異，不代表實測 DPS。</div>
     </div>
 
     <div class="card">
@@ -380,139 +380,6802 @@ window.addEventListener("error", function (ev) {
 });
 
 const RUNES = [
-  { id: "w_infinite", slot: "weapon", name: "無限（神話武器）", tier: "☆8 神話", jobs: ["ALL"], uniqueId: "u_w_infinite", baseStats: { atkFlat: 780 }, passiveStats: { atkPct: 24, dmgPct: 16, critDmg: 15 }, awakenedStats: {}, desc: "【台版實測頂級神話】攻擊力+24%、造成傷害+16%、暴擊傷害+15%。" },
-  { id: "w_thousand_streams", slot: "weapon", name: "萬道水流", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_streams", baseStats: { atkFlat: 720 }, passiveStats: { atkPct: 35 }, awakenedStats: {}, desc: "攻擊力+15%，職業每50級額外+1%（最高疊滿20層共+35%，平均常駐+30%~35%）。" },
-  { id: "w_tyrant", slot: "weapon", name: "暴君", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_tyrant", requiresCleanse: true, baseStats: { atkFlat: 720 }, passiveStats: { critDmg: 35 }, awakenedStats: {}, desc: "【台版實測高上限】常駐暴擊傷害+35%（帶有「缺陷」負面狀態，必須搭配防具《永恆》消除缺陷）。" },
-  { id: "w_crystal", slot: "weapon", name: "結晶", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_crystal", baseStats: { atkFlat: 720 }, passiveStats: { chasePct: 18, dmgPct: 8 }, awakenedStats: {}, desc: "【台版實測】以冰凍觸發連擊；常駐追加打擊（追擊）機率+18%、傷害+8%。" },
-  { id: "w_flame", slot: "weapon", name: "烈焰", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_flame", baseStats: { atkFlat: 720 }, passiveStats: { critRate: 18, dmgPct: 8 }, awakenedStats: {}, desc: "【台版實測】以灼燒觸發連擊；常駐暴擊率+18%、傷害+8%。" },
-  { id: "w_frost_wind", slot: "weapon", name: "霜風+", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_frostwind", baseStats: { atkFlat: 720 }, passiveStats: { atkPct: 20, castSpd: 25 }, awakenedStats: {}, desc: "【台版實測】無條件常駐攻擊力+20%、施法與蓄力速度+25%（蓄力/詠唱職業手感核心）。" },
-  { id: "w_oblivion", stackable: true, slot: "weapon", name: "忘卻的刻印+（遺忘+）", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_oblivion", baseStats: { atkFlat: 720 }, passiveStats: { atkPct: 22, castSpd: 12 }, awakenedStats: {}, desc: "【台版實測】常駐攻擊力+22%且普攻縮短技能冷卻，施法/蓄力速+12%。" },
-  { id: "w_night_plus", slot: "weapon", name: "夜晚+", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_night", baseStats: { atkFlat: 720 }, passiveStats: { atkPct: 20, dmgPct: 6 }, awakenedStats: {}, desc: "攻擊力+20%，攻擊命中附加額外「恐懼」持續傷害（約+6%持續輸出）。" },
-  { id: "w_sword_dance", stackable: true, slot: "weapon", name: "劍舞+", tier: "☆8 傳說", jobs: ["劍術士", "大劍戰士", "戰士", "雙刀客"], uniqueId: "u_w_dance", baseStats: { atkFlat: 720 }, passiveStats: { atkPct: 20, critRate: 10 }, awakenedStats: {}, desc: "【台版實測】連續命中疊滿攻擊力+20%、暴擊率+10%。" },
-  { id: "w_gemini_star", slot: "weapon", name: "雙子星", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_gemini", hasStarLink: true, baseStats: { atkFlat: 720 }, passiveStats: { atkPct: 18, chasePct: 12 }, awakenedStats: {}, desc: "攻擊力+18%、追擊率+12%（與防具《天體排列》同時裝備可觸發星象雙重增幅）。" },
-  { id: "w_giant_cleaver", slot: "weapon", name: "巨神兵之刃（重壓）", tier: "☆8 傳說", jobs: ["大劍戰士", "戰士", "修道士", "格鬥家"], uniqueId: "u_w_cleaver", baseStats: { atkFlat: 720 }, passiveStats: { heavyDmg: 24, atkPct: 10 }, awakenedStats: {}, desc: "【限重擊/蓄力職業】蓄力與重擊技能傷害+24%、攻擊力+10%。" },
-  { id: "w_blood_moon", slot: "weapon", name: "血月", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_bloodmoon", requiresCleanse: true, baseStats: { atkFlat: 720 }, passiveStats: { atkPct: 26, critRate: 8 }, awakenedStats: {}, desc: "攻擊力+26%、暴擊率+8%（帶有「缺陷」負面狀態，建議搭配《永恆》）。" },
-  { id: "w_dawn_breaker", slot: "weapon", name: "破曉之光", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_w_dawn", baseStats: { atkFlat: 720 }, passiveStats: { dmgPct: 16, critDmg: 14 }, awakenedStats: {}, desc: "對首領與菁英造成傷害+16%、暴擊傷害+14%。" },
-  { id: "w_thousand_swords", stackable: true, slot: "weapon", name: "千把劍的刻印 (S0)", tier: "☆6 傳說", jobs: ["劍術士", "大劍戰士", "戰士", "冰霜術士", "盜賊", "雙刀客"], uniqueId: "u_w_1000swords", baseStats: { atkFlat: 550 }, passiveStats: { atkPct: 24 }, awakenedStats: {}, desc: "【S0過渡】每有1個40級劍類職業攻+4%（最高6層+24%）。" },
-  { id: "w_duel_s0", slot: "weapon", name: "決鬥的刻印 (S0)", tier: "☆6 傳說", jobs: ["ALL"], uniqueId: "u_w_duel", baseStats: { atkFlat: 550 }, passiveStats: { dmgPct: 15, critRate: 5 }, awakenedStats: {}, desc: "【S0過渡】對單體目標造成傷害+15%、暴擊率+5%。" },
-  { id: "w_ruin_s0", slot: "weapon", name: "破滅的刻印 (S0)", tier: "☆6 傳說", jobs: ["ALL"], uniqueId: "u_w_ruin", baseStats: { atkFlat: 550 }, passiveStats: { critDmg: 28 }, awakenedStats: {}, desc: "【S0過渡】暴擊傷害+28%。" },
-
-  { id: "e_distant_light", slot: "emblem", name: "遙遠之光", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_e_light", hasAwakening: true, baseStats: {}, passiveStats: { critRate: 5, critDmg: 10, dmgPct: 5 }, awakenedStats: { critRate: 20, critDmg: 50 }, desc: "【台版實測】常駐暴率+5%/暴傷+10%/傷+5%；【覺醒】20秒內暴率+20%、暴傷+50%（冷卻90秒）。" },
-  { id: "e_scattering_swords", slot: "emblem", name: "飛散之劍", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_e_scatter", hasAwakening: true, baseStats: {}, passiveStats: { atkPct: 5 }, awakenedStats: { atkPct: 35, atkSpd: 20, chasePct: 20 }, desc: "【台版實測】常駐攻+5%；【覺醒】35秒內攻擊力+35%、基本攻速+20%、追擊率+20%。" },
-  { id: "e_rapid_chant", slot: "emblem", name: "疾速詠唱", tier: "☆8 傳說", jobs: ["大劍戰士", "法師", "火焰術士", "冰霜術士", "電擊術士", "暗黑術士", "祭司", "長弓兵"], uniqueId: "u_e_chant", hasAwakening: true, baseStats: {}, passiveStats: { heavyDmg: 8, castSpd: 10 }, awakenedStats: { castSpd: 35, heavyDmg: 15 }, desc: "【蓄力/施法推薦】常駐重擊傷+8%、蓄力/施法速+10%；【覺醒】大幅加速蓄力與重擊。" },
-  { id: "e_overwhelming_aura", slot: "emblem", name: "壓倒性威壓", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_e_aura", hasAwakening: true, baseStats: {}, passiveStats: { dmgPct: 6, atkPct: 4 }, awakenedStats: { dmgPct: 25, atkPct: 20 }, desc: "常駐總傷+6%/攻+4%；【覺醒】25秒內造成傷害+25%、攻擊力+20%。" },
-  { id: "e_zealous_will", slot: "emblem", name: "狂熱戰意", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_e_zeal", hasAwakening: true, baseStats: {}, passiveStats: { chasePct: 6, critRate: 4 }, awakenedStats: { chasePct: 30, critRate: 15 }, desc: "常駐追擊率+6%/暴率+4%；【覺醒】25秒內追擊率+30%、暴率+15%。" },
-  { id: "e_brilliant", slot: "emblem", name: "絢爛的刻印 (S0)", tier: "☆6 傳說", jobs: ["ALL"], uniqueId: "u_e_brilliant", hasAwakening: false, baseStats: {}, passiveStats: { atkPct: 12, critRate: 4 }, awakenedStats: {}, desc: "【S0過渡】常駐攻擊力+12%、暴擊率+4%（無S1覺醒機制）。" },
-  { id: "e_sharp_s0", slot: "emblem", name: "銳利的刻印 (S0)", tier: "☆6 傳說", jobs: ["ALL"], uniqueId: "u_e_sharp", hasAwakening: false, baseStats: {}, passiveStats: { critRate: 8, critDmg: 15 }, awakenedStats: {}, desc: "【S0過渡】常駐暴擊率+8%、暴擊傷害+15%（無S1覺醒機制）。" },
-
-  { id: "a_sealed_fate", slot: "armor", name: "封閉命運的刻印", tier: "☆8 神話", jobs: ["ALL"], uniqueId: "u_a_fate", baseStats: { defFlat: 310 }, passiveStats: { dmgPct: 10 }, awakenedStats: {}, desc: "【唯一・神話】命中生成結界造成6.8倍傷害，並賦予「防具破壞」使敵受傷害+10%。" },
-  { id: "a_overwhelming", slot: "armor", name: "壓倒性力量（覺醒套組）", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_overwhelm", requiresAwakening: true, baseStats: { defFlat: 310 }, passiveStats: { heavyDmg: 6, atkPct: 6, critRate: 4 }, awakenedStats: { heavyDmg: 6, atkPct: 6, critRate: 4 }, desc: "【台版實測・覺醒套組】重擊傷+6%、攻擊力+6%、暴擊率+4%；徽章「覺醒」期間數值翻倍。" },
-  { id: "a_delicate", slot: "armor", name: "細膩手法（細膩的手藝・覺醒套組）", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_delicate", requiresAwakening: true, baseStats: { defFlat: 310 }, passiveStats: { dmgPct: 6, atkPct: 6, chasePct: 4 }, awakenedStats: { dmgPct: 6, atkPct: 6, chasePct: 4 }, desc: "【台版實測・覺醒套組】連擊傷+6%、攻擊力+6%、追擊率+4%；徽章「覺醒」期間數值翻倍。" },
-  { id: "a_blind_prophet", slot: "armor", name: "盲眼預言者（覺醒套組）", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_prophet", requiresAwakening: true, baseStats: { defFlat: 310 }, passiveStats: { dmgPct: 8, critDmg: 10 }, awakenedStats: { dmgPct: 6, critDmg: 12 }, desc: "【台版實測・覺醒套組】覺醒冷卻時間大幅縮短38秒（覆蓋率大幅提升），並提供傷害與暴傷加成。" },
-  { id: "a_pale_flash", slot: "armor", name: "蒼白閃光（團本光環）", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_pale", conflictGroup: "raid_aura", baseStats: { defFlat: 310 }, passiveStats: { critRate: 21, critDmg: 32 }, awakenedStats: {}, desc: "【台版實測・團本擇一】暴擊率+20~22%、暴擊傷害+32%（需充能附魔，與《搖曳火焰》互斥）。" },
-  { id: "a_flickering_flame", slot: "armor", name: "搖曳火焰（團本光環）", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_flame", conflictGroup: "raid_aura", baseStats: { defFlat: 310 }, passiveStats: { chasePct: 21, dmgPct: 12 }, awakenedStats: {}, desc: "【台版實測・團本擇一】追加打擊（追擊）+20~22%、前一擊30%追加攻擊（與《蒼白閃光》互斥）。" },
-  { id: "a_nameless_chaos", stackable: true, slot: "armor", name: "無名混沌", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_chaos", baseStats: { defFlat: 310 }, passiveStats: { atkPct: 30 }, awakenedStats: {}, desc: "【台版實測】戰鬥中每5秒使攻擊力提升10%~30%（強化+15上限變更為40%）。" },
-  { id: "a_eternal", slot: "armor", name: "永恆（缺陷套組核心）", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_eternal", providesCleanse: true, baseStats: { defFlat: 310 }, passiveStats: { defPct: 10, dmgPct: 6 }, awakenedStats: {}, desc: "【台版實測・缺陷套組】抵銷《暴君》《無法者》《血月》的「缺陷」負面狀態，並提供傷害+6%、防禦+10%。" },
-  { id: "a_outlaw", slot: "armor", name: "無法者（缺陷套組）", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_outlaw", requiresCleanse: true, baseStats: { defFlat: 310 }, passiveStats: { dmgPct: 16, critDmg: 14 }, awakenedStats: {}, desc: "【台版實測・缺陷套組】造成傷害+16%、暴擊傷害+14%（帶有「缺陷」狀態，必須搭配《永恆》）。" },
-  { id: "a_celestial", stackable: true, slot: "armor", name: "天體排列", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_celestial", needsStarLink: true, baseStats: { defFlat: 310 }, passiveStats: { atkPct: 18, dmgPct: 18 }, awakenedStats: {}, desc: "【台版實測】滿層攻擊力及傷害各+18%（搭配武器《雙子星》觸發星象連動）。" },
-  { id: "a_resolver_plus", slot: "armor", name: "解決者+", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_resolver", baseStats: { defFlat: 310 }, passiveStats: { atkSpd: 30, chasePct: 15 }, awakenedStats: {}, desc: "【台版實測】攻擊速度+30%、普攻追加打擊機率+30%（折算綜合追擊+15%）。" },
-  { id: "a_obsession", slot: "armor", name: "執念的刻印+", tier: "☆8 傳說", jobs: ["ALL"], uniqueId: "u_a_obsession", baseStats: { defFlat: 310 }, passiveStats: { castSpd: 25, dmgPct: 8 }, awakenedStats: {}, desc: "【唯一】蓄力與施法速度+25%、總傷害+8%（大劍/法師極推）。" },
-  { id: "a_resonance_crystal", stackable: true, slot: "armor", name: "共鳴水晶的刻印 (S0)", tier: "☆6 傳說", jobs: ["ALL"], uniqueId: "u_a_crystal", baseStats: { defFlat: 236 }, passiveStats: { atkPct: 10 }, awakenedStats: {}, desc: "【S0過渡】疊滿攻擊力+10%（同名不可疊加）。" },
-
-  { id: "acc_gs_whirl", slot: "accessory", name: "迴旋的刻印+（迴旋+）", tier: "☆8 傳說", jobs: ["大劍戰士"], uniqueId: "u_acc_gs_whirl", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 12, atkSpd: 12 }, awakenedStats: {}, desc: "【限大劍戰士・台版實測】大幅縮短迴旋斬旋轉次數與冷卻，總傷+12%、攻速+12%。" },
-  { id: "acc_gs_elastic", slot: "accessory", name: "彈力的刻印+（彈力+）", tier: "☆8 傳說", jobs: ["大劍戰士"], uniqueId: "u_acc_gs_elastic", baseStats: { hpFlat: 756 }, passiveStats: { castSpd: 20, heavyDmg: 14 }, awakenedStats: {}, desc: "【限大劍戰士・台版實測】變更劈斬為蓄力並賦予「彈力」加速後續蓄力，重擊傷+14%。" },
-  { id: "acc_gs_critical", slot: "accessory", name: "會心的刻印+（會心+）", tier: "☆8 傳說", jobs: ["大劍戰士"], uniqueId: "u_acc_gs_crit", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 8, critDmg: 18 }, awakenedStats: {}, desc: "【限大劍戰士・台版實測】蓄力滿層必出會心強化，暴率+8%、暴傷+18%。" },
-  { id: "acc_gs_blockade", slot: "accessory", name: "封鎖的刻印+（封鎖+）", tier: "☆8 傳說", jobs: ["大劍戰士"], uniqueId: "u_acc_gs_blockade", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 14, critDmg: 14 }, awakenedStats: {}, desc: "【限大劍戰士・台版實測】S1八星實測核心，壓制敵人並提供總傷+14%、暴傷+14%。" },
-  { id: "acc_gs_sever", slot: "accessory", name: "截斷的刻印+（截斷+）", tier: "☆8 傳說", jobs: ["大劍戰士"], uniqueId: "u_acc_gs_sever", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 18, dmgPct: 6 }, awakenedStats: {}, desc: "【限大劍戰士】終結斬擊倍率大幅強化，重擊傷+18%、總傷+6%。" },
-  { id: "acc_gs_berserk", slot: "accessory", name: "狂戰士的刻印+", tier: "☆8 傳說", jobs: ["大劍戰士"], uniqueId: "u_acc_gs_berserk", baseStats: { hpFlat: 756 }, passiveStats: { atkPct: 12, atkSpd: 15 }, awakenedStats: {}, desc: "【限大劍戰士】狂暴狀態攻擊力+12%、攻速+15%。" },
-  { id: "acc_gs_counter", slot: "accessory", name: "反擊的刻印+", tier: "☆8 傳說", jobs: ["大劍戰士"], uniqueId: "u_acc_gs_counter", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 12, critDmg: 12 }, awakenedStats: {}, desc: "【限大劍戰士】格擋反擊後傷害+12%、暴傷+12%。" },
-  { id: "acc_gs_cleave", slot: "accessory", name: "重劈的刻印+", tier: "☆8 傳說", jobs: ["大劍戰士"], uniqueId: "u_acc_gs_cleave", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 16, atkPct: 8 }, awakenedStats: {}, desc: "【限大劍戰士】強化縱向重劈範圍與破甲，重擊傷+16%、攻擊力+8%。" },
-
-  { id: "acc_sm_pierce", slot: "accessory", name: "貫通的刻印+", tier: "☆8 傳說", jobs: ["劍術士"], uniqueId: "u_acc_sm_pierce", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 16, dmgPct: 8 }, awakenedStats: {}, desc: "【限劍術士】突刺看破連段強化，重擊傷+16%、總傷+8%。" },
-  { id: "acc_sm_dancer", slot: "accessory", name: "舞者的刻印+", tier: "☆8 傳說", jobs: ["劍術士"], uniqueId: "u_acc_sm_dancer", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 8, atkSpd: 12 }, awakenedStats: {}, desc: "【限劍術士】劍氣循環優化，暴率+8%、攻速+12%。" },
-  { id: "acc_sm_flower", slot: "accessory", name: "落花的刻印+", tier: "☆8 傳說", jobs: ["劍術士"], uniqueId: "u_acc_sm_flower", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 22, dmgPct: 6 }, awakenedStats: {}, desc: "【限劍術士】滿層劍氣爆發，暴傷+22%、總傷+6%。" },
-  { id: "acc_sm_moonlight", slot: "accessory", name: "月光的刻印+", tier: "☆8 傳說", jobs: ["劍術士"], uniqueId: "u_acc_sm_moon", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 12, chasePct: 10 }, awakenedStats: {}, desc: "【限劍術士】月光斬擊延伸劍氣，總傷+12%、追擊率+10%。" },
-
-  { id: "acc_wa_onslaught", slot: "accessory", name: "猛攻的刻印+", tier: "☆8 傳說", jobs: ["戰士"], uniqueId: "u_acc_wa_onslaught", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 16, atkPct: 8 }, awakenedStats: {}, desc: "【限戰士】重擊傷+16%、攻擊力+8%。" },
-  { id: "acc_wa_charge", slot: "accessory", name: "突擊的刻印+（突擊+）", tier: "☆8 傳說", jobs: ["戰士"], uniqueId: "u_acc_wa_charge", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 12, atkSpd: 12 }, awakenedStats: {}, desc: "【限戰士・台版實測】盾擊衝鋒技能4增傷+12%、攻速+12%。" },
-  { id: "acc_wa_apex", slot: "accessory", name: "極點的刻印+（極點+）", tier: "☆8 傳說", jobs: ["戰士"], uniqueId: "u_acc_wa_apex", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 18, dmgPct: 8 }, awakenedStats: {}, desc: "【限戰士・台版實測】技能4連擊觸發爆發，暴傷+18%、總傷+8%。" },
-  { id: "acc_wa_collapse", slot: "accessory", name: "崩壞的刻印+", tier: "☆8 傳說", jobs: ["戰士"], uniqueId: "u_acc_wa_collapse", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 16, dmgPct: 6 }, awakenedStats: {}, desc: "【限戰士】破防暴傷+16%、總傷+6%。" },
-
-  { id: "acc_ar_sonic", slot: "accessory", name: "超音波的刻印+", tier: "☆8 傳說", jobs: ["弓手"], uniqueId: "u_acc_ar_sonic", baseStats: { hpFlat: 756 }, passiveStats: { atkSpd: 15, chasePct: 12 }, awakenedStats: {}, desc: "【限弓手】高速連射強化，攻速+15%、追擊率+12%。" },
-  { id: "acc_ar_wound", slot: "accessory", name: "內傷的刻印+", tier: "☆8 傳說", jobs: ["弓手"], uniqueId: "u_acc_ar_wound", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 12, critDmg: 14 }, awakenedStats: {}, desc: "【限弓手】附加流血內傷，總傷+12%、暴傷+14%。" },
-  { id: "acc_ar_fatal", slot: "accessory", name: "致命性的刻印+", tier: "☆8 傳說", jobs: ["弓手"], uniqueId: "u_acc_ar_fatal", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 9, critDmg: 16 }, awakenedStats: {}, desc: "【限弓手】暴擊率+9%、暴擊傷害+16%。" },
-  { id: "acc_ar_hawkeye", slot: "accessory", name: "鷹眼的刻印+", tier: "☆8 傳說", jobs: ["弓手"], uniqueId: "u_acc_ar_hawk", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 10, dmgPct: 6 }, awakenedStats: {}, desc: "【限弓手】遠距精準鎖定，暴率+10%、總傷+6%。" },
-
-  { id: "acc_lb_chain", slot: "accessory", name: "連鎖的刻印+", tier: "☆8 傳說", jobs: ["長弓兵"], uniqueId: "u_acc_lb_chain", baseStats: { hpFlat: 756 }, passiveStats: { chasePct: 14, dmgPct: 8 }, awakenedStats: {}, desc: "【限長弓兵】箭矢連鎖彈射，追擊率+14%、總傷+8%。" },
-  { id: "acc_lb_falcon", slot: "accessory", name: "隼的刻印+", tier: "☆8 傳說", jobs: ["長弓兵"], uniqueId: "u_acc_lb_falcon", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 20, castSpd: 14 }, awakenedStats: {}, desc: "【限長弓兵】瞄準蓄力加速+14%、暴傷+20%。" },
-  { id: "acc_lb_pierce", slot: "accessory", name: "貫穿箭的刻印+", tier: "☆8 傳說", jobs: ["長弓兵"], uniqueId: "u_acc_lb_pierce", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 18, dmgPct: 6 }, awakenedStats: {}, desc: "【限長弓兵】重擊傷害+18%、總傷+6%。" },
-  { id: "acc_lb_snipe", slot: "accessory", name: "狙擊的刻印+", tier: "☆8 傳說", jobs: ["長弓兵"], uniqueId: "u_acc_lb_snipe", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 8, heavyDmg: 12 }, awakenedStats: {}, desc: "【限長弓兵】滿蓄力狙擊暴率+8%、重擊傷+12%。" },
-
-  { id: "acc_cb_scatter", slot: "accessory", name: "散彈的刻印+", tier: "☆8 傳說", jobs: ["弩手"], uniqueId: "u_acc_cb_scatter", baseStats: { hpFlat: 756 }, passiveStats: { chasePct: 16, dmgPct: 8 }, awakenedStats: {}, desc: "【限弩手】多重弩箭散射，追擊率+16%、總傷+8%。" },
-  { id: "acc_cb_powder", slot: "accessory", name: "火藥的刻印+", tier: "☆8 傳說", jobs: ["弩手"], uniqueId: "u_acc_cb_powder", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 18, heavyDmg: 10 }, awakenedStats: {}, desc: "【限弩手】爆裂弩箭暴傷+18%、重擊傷+10%。" },
-  { id: "acc_cb_rapid", slot: "accessory", name: "速射的刻印+", tier: "☆8 傳說", jobs: ["弩手"], uniqueId: "u_acc_cb_rapid", baseStats: { hpFlat: 756 }, passiveStats: { atkSpd: 18, critRate: 7 }, awakenedStats: {}, desc: "【限弩手】攻速+18%、暴率+7%。" },
-  { id: "acc_cb_reload", slot: "accessory", name: "裝填的刻印+", tier: "☆8 傳說", jobs: ["弩手"], uniqueId: "u_acc_cb_reload", baseStats: { hpFlat: 756 }, passiveStats: { atkPct: 12, atkSpd: 10 }, awakenedStats: {}, desc: "【限弩手】快速裝填強化，攻擊力+12%、攻速+10%。" },
-
-  { id: "acc_mg_meteor", slot: "accessory", name: "隕石的刻印+", tier: "☆8 傳說", jobs: ["法師"], uniqueId: "u_acc_mg_meteor", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 18, dmgPct: 8 }, awakenedStats: {}, desc: "【限法師】隕石術強化，重擊傷+18%、總傷+8%。" },
-  { id: "acc_mg_arcane", slot: "accessory", name: "奧術爆發的刻印+", tier: "☆8 傳說", jobs: ["法師"], uniqueId: "u_acc_mg_arcane", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 8, critDmg: 16 }, awakenedStats: {}, desc: "【限法師】暴率+8%、暴傷+16%。" },
-  { id: "acc_mg_surge", slot: "accessory", name: "魔力湧動的刻印+", tier: "☆8 傳說", jobs: ["法師"], uniqueId: "u_acc_mg_surge", baseStats: { hpFlat: 756 }, passiveStats: { castSpd: 16, atkPct: 10 }, awakenedStats: {}, desc: "【限法師】施法速+16%、攻擊力+10%。" },
-
-  { id: "acc_py_landslide", slot: "accessory", name: "山崩的刻印+", tier: "☆8 傳說", jobs: ["火焰術士"], uniqueId: "u_acc_py_land", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 16, dmgPct: 8 }, awakenedStats: {}, desc: "【限火焰術士】地火熔岩重擊傷+16%、總傷+8%。" },
-  { id: "acc_py_fireball", slot: "accessory", name: "爆裂火球的刻印+", tier: "☆8 傳說", jobs: ["火焰術士"], uniqueId: "u_acc_py_fb", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 20, critRate: 5 }, awakenedStats: {}, desc: "【限火焰術士】暴擊傷害+20%、暴率+5%。" },
-  { id: "acc_py_heart", slot: "accessory", name: "熾熱之心的刻印+", tier: "☆8 傳說", jobs: ["火焰術士"], uniqueId: "u_acc_py_heart", baseStats: { hpFlat: 756 }, passiveStats: { atkPct: 12, castSpd: 12 }, awakenedStats: {}, desc: "【限火焰術士】攻擊力+12%、施法速+12%。" },
-
-  { id: "acc_cr_icicle", slot: "accessory", name: "冰刺的刻印+", tier: "☆8 傳說", jobs: ["冰霜術士"], uniqueId: "u_acc_cr_icicle", baseStats: { hpFlat: 756 }, passiveStats: { chasePct: 14, critRate: 8 }, awakenedStats: {}, desc: "【限冰霜術士】冰刺連發，追擊率+14%、暴率+8%。" },
-  { id: "acc_cr_sword", slot: "accessory", name: "冰劍的刻印+", tier: "☆8 傳說", jobs: ["冰霜術士"], uniqueId: "u_acc_cr_sword", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 18, dmgPct: 8 }, awakenedStats: {}, desc: "【限冰霜術士】暴傷+18%、總傷+8%。" },
-  { id: "acc_cr_north", slot: "accessory", name: "北風的刻印+", tier: "☆8 傳說", jobs: ["冰霜術士"], uniqueId: "u_acc_cr_north", baseStats: { hpFlat: 756 }, passiveStats: { castSpd: 16, dmgPct: 8 }, awakenedStats: {}, desc: "【限冰霜術士】施法速+16%、總傷+8%。" },
-
-  { id: "acc_lt_thunderbolt", slot: "accessory", name: "霹靂的刻印+（落雷）", tier: "☆8 傳說", jobs: ["電擊術士"], uniqueId: "u_acc_lt_bolt", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 18, dmgPct: 8 }, awakenedStats: {}, desc: "【限電擊術士・台版正名】落雷單體集中爆發，重擊傷+18%、總傷+8%。" },
-  { id: "acc_lt_conduit", slot: "accessory", name: "導管的刻印+（分岔閃電）", tier: "☆8 傳說", jobs: ["電擊術士"], uniqueId: "u_acc_lt_conduit", baseStats: { hpFlat: 756 }, passiveStats: { chasePct: 15, dmgPct: 8 }, awakenedStats: {}, desc: "【限電擊術士・台版正名】分岔閃電轉為閃電導管連鎖感電，追擊率+15%、總傷+8%。" },
-  { id: "acc_lt_forcefield", slot: "accessory", name: "力場的刻印+（電磁風暴）", tier: "☆8 傳說", jobs: ["電擊術士"], uniqueId: "u_acc_lt_field", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 8, critDmg: 16 }, awakenedStats: {}, desc: "【限電擊術士・台版正名】電磁風暴結束生成牽引與感電爆炸力場，暴率+8%、暴傷+16%。" },
-  { id: "acc_lt_thunder", slot: "accessory", name: "雷霆的刻印+（落雷）", tier: "☆8 傳說", jobs: ["電擊術士"], uniqueId: "u_acc_lt_thunder", baseStats: { hpFlat: 756 }, passiveStats: { atkPct: 12, castSpd: 12 }, awakenedStats: {}, desc: "【限電擊術士・台版正名】多段範圍天雷連續轟擊，攻擊力+12%、施法速+12%。" },
-  { id: "acc_lt_discharge", slot: "accessory", name: "放電的刻印+（過載）", tier: "☆8 傳說", jobs: ["電擊術士"], uniqueId: "u_acc_lt_discharge", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 14, chasePct: 10 }, awakenedStats: {}, desc: "【限電擊術士・台版正名】過載狀態釋放高壓放電，總傷+14%、追擊率+10%。" },
-  { id: "acc_lt_flash", slot: "accessory", name: "閃光的刻印+", tier: "☆8 傳說", jobs: ["電擊術士"], uniqueId: "u_acc_lt_flash", baseStats: { hpFlat: 756 }, passiveStats: { castSpd: 16, critDmg: 14 }, awakenedStats: {}, desc: "【限電擊術士】電磁風暴層數+1並優化施法節奏，施法速+16%、暴傷+14%。" },
-
-  { id: "acc_dk_ash", slot: "accessory", name: "灰燼的刻印+", tier: "☆8 傳說", jobs: ["暗黑術士"], uniqueId: "u_acc_dk_ash", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 14, atkPct: 8 }, awakenedStats: {}, desc: "【限暗黑術士】暗火侵蝕總傷+14%、攻擊力+8%。" },
-  { id: "acc_dk_blueflame", slot: "accessory", name: "青焰的刻印+", tier: "☆8 傳說", jobs: ["暗黑術士"], uniqueId: "u_acc_dk_blue", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 20, critRate: 6 }, awakenedStats: {}, desc: "【限暗黑術士】青焰爆發暴傷+20%、暴率+6%。" },
-  { id: "acc_dk_curse", slot: "accessory", name: "詛咒增幅的刻印+", tier: "☆8 傳說", jobs: ["暗黑術士"], uniqueId: "u_acc_dk_curse", baseStats: { hpFlat: 756 }, passiveStats: { castSpd: 15, dmgPct: 8 }, awakenedStats: {}, desc: "【限暗黑術士】施法速+15%、總傷+8%。" },
-
-  { id: "acc_pr_judge", slot: "accessory", name: "審判之光的刻印+", tier: "☆8 傳說", jobs: ["祭司"], uniqueId: "u_acc_pr_judge", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 14, critRate: 6 }, awakenedStats: {}, desc: "【限祭司】審判光柱傷害+14%、暴率+6%。" },
-  { id: "acc_pr_punish", slot: "accessory", name: "神聖懲戒的刻印+", tier: "☆8 傳說", jobs: ["祭司"], uniqueId: "u_acc_pr_punish", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 18, castSpd: 12 }, awakenedStats: {}, desc: "【限祭司】暴傷+18%、施法速+12%。" },
-  { id: "acc_pr_baptism", slot: "accessory", name: "聖光洗禮的刻印+", tier: "☆8 傳說", jobs: ["祭司"], uniqueId: "u_acc_pr_bap", baseStats: { hpFlat: 756 }, passiveStats: { atkPct: 12, dmgPct: 8 }, awakenedStats: {}, desc: "【限祭司】攻擊力+12%、總傷+8%。" },
-
-  { id: "acc_hl_spring", slot: "accessory", name: "生命之泉的刻印+", tier: "☆8 傳說", jobs: ["治癒師"], uniqueId: "u_acc_hl_spring", baseStats: { hpFlat: 756 }, passiveStats: { castSpd: 18, atkPct: 10 }, awakenedStats: {}, desc: "【限治癒師】治療與攻擊力+10%、施法速+18%。" },
-  { id: "acc_hl_shield", slot: "accessory", name: "庇護的刻印+", tier: "☆8 傳說", jobs: ["治癒師"], uniqueId: "u_acc_hl_shield", baseStats: { hpFlat: 756 }, passiveStats: { defPct: 15, dmgPct: 8 }, awakenedStats: {}, desc: "【限治癒師】防禦+15%、總傷+8%。" },
-  { id: "acc_hl_purify", slot: "accessory", name: "淨化之光的刻印+", tier: "☆8 傳說", jobs: ["治癒師"], uniqueId: "u_acc_hl_purify", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 8, dmgPct: 8 }, awakenedStats: {}, desc: "【限治癒師】暴率+8%、總傷+8%。" },
-
-  { id: "acc_mk_suppression", slot: "accessory", name: "壓抑的刻印+（壓抑+）", tier: "☆8 傳說", jobs: ["修道士"], uniqueId: "u_acc_mk_sup", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 14, critRate: 6 }, awakenedStats: {}, desc: "【限修道士・台版實測】技能2破防強化，總傷+14%、暴率+6%。" },
-  { id: "acc_mk_fist", slot: "accessory", name: "破戒拳的刻印+", tier: "☆8 傳說", jobs: ["修道士"], uniqueId: "u_acc_mk_fist", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 16, critDmg: 14 }, awakenedStats: {}, desc: "【限修道士】重擊傷+16%、暴傷+14%。" },
-  { id: "acc_mk_palm", slot: "accessory", name: "連環掌的刻印+", tier: "☆8 傳說", jobs: ["修道士"], uniqueId: "u_acc_mk_palm", baseStats: { hpFlat: 756 }, passiveStats: { chasePct: 15, atkSpd: 10 }, awakenedStats: {}, desc: "【限修道士】追擊率+15%、攻速+10%。" },
-
-  { id: "acc_bd_march", slot: "accessory", name: "激昂樂章的刻印+", tier: "☆8 傳說", jobs: ["吟遊詩人"], uniqueId: "u_acc_bd_march", baseStats: { hpFlat: 756 }, passiveStats: { atkPct: 12, dmgPct: 8 }, awakenedStats: {}, desc: "【限吟遊詩人】全隊增幅，攻擊力+12%、總傷+8%。" },
-  { id: "acc_bd_discord", slot: "accessory", name: "不諧和音的刻印+", tier: "☆8 傳說", jobs: ["吟遊詩人"], uniqueId: "u_acc_bd_disc", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 18, chasePct: 10 }, awakenedStats: {}, desc: "【限吟遊詩人】暴傷+18%、追擊率+10%。" },
-  { id: "acc_bd_anthem", slot: "accessory", name: "英雄讚歌的刻印+", tier: "☆8 傳說", jobs: ["吟遊詩人"], uniqueId: "u_acc_bd_anth", baseStats: { hpFlat: 756 }, passiveStats: { critRate: 8, castSpd: 12 }, awakenedStats: {}, desc: "【限吟遊詩人】暴率+8%、施法速+12%。" },
-
-  { id: "acc_dn_step", slot: "accessory", name: "魅惑舞步的刻印+", tier: "☆8 傳說", jobs: ["舞者"], uniqueId: "u_acc_dn_step", baseStats: { hpFlat: 756 }, passiveStats: { atkSpd: 16, critRate: 7 }, awakenedStats: {}, desc: "【限舞者】攻速+16%、暴率+7%。" },
-  { id: "acc_dn_spin", slot: "accessory", name: "華麗旋轉的刻印+", tier: "☆8 傳說", jobs: ["舞者"], uniqueId: "u_acc_dn_spin", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 13, critDmg: 12 }, awakenedStats: {}, desc: "【限舞者】總傷+13%、暴傷+12%。" },
-  { id: "acc_dn_fever", slot: "accessory", name: "狂熱節拍的刻印+", tier: "☆8 傳說", jobs: ["舞者"], uniqueId: "u_acc_dn_fever", baseStats: { hpFlat: 756 }, passiveStats: { chasePct: 14, atkPct: 8 }, awakenedStats: {}, desc: "【限舞者】追擊率+14%、攻擊力+8%。" },
-
-  { id: "acc_ms_chord", slot: "accessory", name: "共鳴和弦的刻印+", tier: "☆8 傳說", jobs: ["樂師"], uniqueId: "u_acc_ms_chord", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 12, castSpd: 14 }, awakenedStats: {}, desc: "【限樂師】總傷+12%、施法速+14%。" },
-  { id: "acc_ms_sonic", slot: "accessory", name: "破甲音波的刻印+", tier: "☆8 傳說", jobs: ["樂師"], uniqueId: "u_acc_ms_sonic", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 18, heavyDmg: 10 }, awakenedStats: {}, desc: "【限樂師】暴傷+18%、重擊傷+10%。" },
-  { id: "acc_ms_encore", slot: "accessory", name: "安可的刻印+", tier: "☆8 傳說", jobs: ["樂師"], uniqueId: "u_acc_ms_encore", baseStats: { hpFlat: 756 }, passiveStats: { chasePct: 15, critRate: 6 }, awakenedStats: {}, desc: "【限樂師】追擊率+15%、暴率+6%。" },
-
-  { id: "acc_rg_poison", slot: "accessory", name: "毒霧的刻印+（毒霧+）", tier: "☆8 傳說", jobs: ["盜賊"], uniqueId: "u_acc_rg_poison", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 15, chasePct: 10 }, awakenedStats: {}, desc: "【限盜賊・台版實測】技能4毒素擴散，總傷+15%、追擊率+10%。" },
-  { id: "acc_rg_twilight", slot: "accessory", name: "暮色的刻印+（暮色+）", tier: "☆8 傳說", jobs: ["盜賊"], uniqueId: "u_acc_rg_twilight", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 22, critRate: 6 }, awakenedStats: {}, desc: "【限盜賊・台版實測】技能5暗影爆發，暴傷+22%、暴率+6%。" },
-  { id: "acc_rg_explosion", slot: "accessory", name: "爆炸的刻印+（爆炸+）", tier: "☆8 傳說", jobs: ["盜賊"], uniqueId: "u_acc_rg_exp", baseStats: { hpFlat: 756 }, passiveStats: { atkPct: 12, dmgPct: 8 }, awakenedStats: {}, desc: "【限盜賊・台版實測】技能3引爆增傷，攻擊力+12%、總傷+8%。" },
-  { id: "acc_rg_infuse", slot: "accessory", name: "注入的刻印+（注入+）", tier: "☆8 傳說", jobs: ["盜賊"], uniqueId: "u_acc_rg_infuse", baseStats: { hpFlat: 756 }, passiveStats: { atkSpd: 16, chasePct: 12 }, awakenedStats: {}, desc: "【限盜賊・台版實測】技能5劇毒注入連擊，攻速+16%、追擊率+12%。" },
-
-  { id: "acc_ft_combo", slot: "accessory", name: "連環拳的刻印+（連擊+）", tier: "☆8 傳說", jobs: ["格鬥家"], uniqueId: "u_acc_ft_combo", baseStats: { hpFlat: 756 }, passiveStats: { atkSpd: 18, chasePct: 14 }, awakenedStats: {}, desc: "【限格鬥家・台版補齊】高速拳腳連段觸發額外追擊，攻速+18%、追擊率+14%。" },
-  { id: "acc_ft_dragon", slot: "accessory", name: "昇龍的刻印+（昇龍+）", tier: "☆8 傳說", jobs: ["格鬥家"], uniqueId: "u_acc_ft_dragon", baseStats: { hpFlat: 756 }, passiveStats: { heavyDmg: 18, critDmg: 14 }, awakenedStats: {}, desc: "【限格鬥家・台版補齊】重擊上勾拳爆發，重擊傷+18%、暴傷+14%。" },
-  { id: "acc_ft_spirit", slot: "accessory", name: "鬥氣的刻印+（鬥氣+）", tier: "☆8 傳說", jobs: ["格鬥家"], uniqueId: "u_acc_ft_spirit", baseStats: { hpFlat: 756 }, passiveStats: { atkPct: 12, critRate: 8 }, awakenedStats: {}, desc: "【限格鬥家・台版補齊】氣勁纏身強化，攻擊力+12%、暴率+8%。" },
-  { id: "acc_ft_break", slot: "accessory", name: "碎甲拳的刻印+（碎甲+）", tier: "☆8 傳說", jobs: ["格鬥家"], uniqueId: "u_acc_ft_break", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 14, heavyDmg: 10 }, awakenedStats: {}, desc: "【限格鬥家・台版補齊】破防重拳增傷，總傷+14%、重擊傷+10%。" },
-
-  { id: "acc_db_needles", slot: "accessory", name: "千針的刻印+", tier: "☆8 傳說", jobs: ["雙刀客"], uniqueId: "u_acc_db_needles", baseStats: { hpFlat: 756 }, passiveStats: { dmgPct: 14, critRate: 6 }, awakenedStats: {}, desc: "【限雙刀客】將分裂斬替換為千針連續攻擊，傷害+14%、暴率+6%。" },
-  { id: "acc_db_whirlwind", slot: "accessory", name: "旋風斬的刻印+", tier: "☆8 傳說", jobs: ["雙刀客"], uniqueId: "u_acc_db_whirl", baseStats: { hpFlat: 756 }, passiveStats: { atkSpd: 18, chasePct: 12 }, awakenedStats: {}, desc: "【限雙刀客】攻速+18%、追擊率+12%。" },
-  { id: "acc_db_frenzy", slot: "accessory", name: "血腥狂熱的刻印+", tier: "☆8 傳說", jobs: ["雙刀客"], uniqueId: "u_acc_db_frenzy", baseStats: { hpFlat: 756 }, passiveStats: { critDmg: 20, atkPct: 6 }, awakenedStats: {}, desc: "【限雙刀客】暴擊傷害+20%、攻擊力+6%。" }
+ {
+  "id": "c114540823",
+  "slot": "weapon",
+  "name": "無限的刻印",
+  "tier": "S1 ★8 神話",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "使用基本攻擊時，所有技能的冷卻時間減少9%。 攻擊力增加20%，使用技能時5秒期間攻擊速度增加12%。",
+  "uniqueId": "u_無限的刻印",
+  "passiveStats": {
+   "atkPct": 20,
+   "atkSpd": 12
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c508153442",
+  "slot": "weapon",
+  "name": "白烏鴉的刻印",
+  "tier": "S1 ★8 神話",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "攻擊、移動、技能使用速度、施法與蓄力速度、技能冷卻時間恢復速度增加10%。 裝備強化至 +10 時，對敵人造成的傷害增加7%。 裝備強化至 +15 時，攻擊力增加7%。",
+  "uniqueId": "u_白烏鴉的刻印",
+  "passiveStats": {
+   "dmgPct": 7,
+   "atkPct": 7
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1205161083",
+  "slot": "weapon",
+  "name": "萬道水流的刻印",
+  "tier": "S1 ★8 神話",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "攻擊力增加15%。每達成職業等級 50時，攻擊力額外增加1%，該效果最多可疊加20次。 (所有職業皆可使用，依角色達成的職業等級資訊套用效果)",
+  "uniqueId": "u_萬道水流的刻印",
+  "passiveStats": {},
+  "awakenedStats": {},
+  "jobLevelScaling": {
+   "base": 15,
+   "per": 1,
+   "step": 50,
+   "max": 20
+  }
+ },
+ {
+  "id": "c2119785548",
+  "slot": "weapon",
+  "name": "迴盪震怒的刻印",
+  "tier": "S1 ★8 神話",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "連擊命中時，對前方廣範圍的敵人造成11倍基準傷害的傷害和3.5倍基準傷害的持續傷害：冰凍。 重擊命中時，對前方廣範圍的敵人造成11倍基準傷害的傷害和3.5倍基準傷害的持續傷害：灼燒。 此外，攻擊力增加5%。 裝備強化至+10、+15時，攻擊力各自額外增加3%。 （冷卻時間:各8秒）",
+  "uniqueId": "u_迴盪震怒的刻印",
+  "passiveStats": {
+   "atkPct": 5
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1557875266",
+  "slot": "weapon",
+  "name": "劍舞的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "累積:每次攻擊命中時，在10秒內攻擊力增加2%，暴擊率增加1%。該效果最多可疊加10次，持續時間各層獨立計算。",
+  "uniqueId": "u_劍舞的刻印",
+  "passiveStats": {
+   "atkPct": 2,
+   "critRate": 1
+  },
+  "awakenedStats": {},
+  "stackable": true,
+  "maxLayers": 10
+ },
+ {
+  "id": "c441770792",
+  "slot": "weapon",
+  "name": "古代魔法師的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "冷卻時間恢復速度增加29%。 缺陷:對敵人造成的傷害減少10%。",
+  "uniqueId": "u_古代魔法師的刻印",
+  "passiveStats": {},
+  "awakenedStats": {},
+  "requiresCleanse": true
+ },
+ {
+  "id": "c1953599751",
+  "slot": "weapon",
+  "name": "執行者的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "治癒量增加20%，對敵人造成的傷害增加10%。 攻擊命中時，造成53.3倍基準傷害的持續傷害：審判。（冷卻時間:10秒）",
+  "uniqueId": "u_執行者的刻印",
+  "passiveStats": {
+   "dmgPct": 10
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c812901540",
+  "slot": "weapon",
+  "name": "夜晚的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "攻擊力增加20%。 攻擊命中時，造成35.6倍基準傷害的持續傷害：恐懼。（冷卻時間:10秒）",
+  "uniqueId": "u_夜晚的刻印",
+  "passiveStats": {
+   "atkPct": 20
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1334545260",
+  "slot": "weapon",
+  "name": "天體排列的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "累積:戰鬥時，獲得天體排列效果，每10秒攻擊力和對敵人造成的傷害增加3%。此效果最多可疊加6次。 達到最大疊加時，每次攻擊時額外產生造成先行攻擊20%傷害的追加攻擊，並在20秒後失去所有疊加。 戰鬥開始時，立即獲得2疊加。",
+  "uniqueId": "u_天體排列的刻印",
+  "passiveStats": {
+   "atkPct": 3,
+   "dmgPct": 3
+  },
+  "awakenedStats": {},
+  "stackable": true,
+  "maxLayers": 6
+ },
+ {
+  "id": "c1545912317",
+  "slot": "weapon",
+  "name": "恐怖的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "暴擊傷害增加18%。 攻擊命中時，造成35.6倍基準傷害的持續傷害：絕望。（冷卻時間:10秒）",
+  "uniqueId": "u_恐怖的刻印",
+  "passiveStats": {
+   "critDmg": 18
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1161162693",
+  "slot": "weapon",
+  "name": "暴君的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "戰鬥中，每秒暴擊傷害增加3.5%。此效果最多可疊加10次。 缺陷:暴擊命中時，失去1層效果疊加。 戰鬥開始時，立即獲得10層疊加。",
+  "uniqueId": "u_暴君的刻印",
+  "passiveStats": {
+   "critDmg": 3.5
+  },
+  "awakenedStats": {},
+  "requiresCleanse": true,
+  "stackable": true,
+  "maxLayers": 10
+ },
+ {
+  "id": "c2001155066",
+  "slot": "weapon",
+  "name": "最後慈悲的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "攻擊力增加20%。 攻擊剩餘體力在50%以下的敵人時，10秒期間攻擊力額外增加20%。",
+  "uniqueId": "u_最後慈悲的刻印",
+  "passiveStats": {
+   "atkPct": 20
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1380603967",
+  "slot": "weapon",
+  "name": "毒蛇的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "連擊傷害增加20%。 攻擊命中時，造成35.6倍基準傷害的持續傷害：中毒。（冷卻時間:10秒）",
+  "uniqueId": "u_毒蛇的刻印",
+  "passiveStats": {
+   "dmgPct": 20
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c860243971",
+  "slot": "weapon",
+  "name": "波動之刃的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "使用技能時，下次基本攻擊命中時對目標額外造成15.2倍基準傷害的傷害，並使下1次攻擊的攻擊速度增加10%。",
+  "uniqueId": "u_波動之刃的刻印",
+  "passiveStats": {
+   "atkSpd": 10
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c774603970",
+  "slot": "weapon",
+  "name": "烈焰的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "暴擊率增加18%。 攻擊命中時，造成35.6倍基準傷害的持續傷害：灼燒。（冷卻時間:10秒）",
+  "uniqueId": "u_烈焰的刻印",
+  "passiveStats": {
+   "critRate": 18
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1410731988",
+  "slot": "weapon",
+  "name": "無數軌跡的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "攻擊力增加17%，攻擊速度增加30%，基本攻擊的追擊機率增加30%。",
+  "uniqueId": "u_無數軌跡的刻印",
+  "passiveStats": {
+   "atkPct": 17,
+   "atkSpd": 30,
+   "chasePct": 30
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1481967043",
+  "slot": "weapon",
+  "name": "無盡循環的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "積累:在恢復我方20次後，下次攻擊命中時在目標位置展開魔法陣，每0.5秒對9m範圍內的敵人造成2.1倍基準傷害的黑暗傷害，持續4.5秒。 積累:在攻擊敵人20次後，下次恢復我方時在目標位置展開魔法陣，每0.5秒恢復9m範圍內我方0.005體力，持續4.5秒。 積累效果每0.5秒只能獲得一次。",
+  "uniqueId": "u_無盡循環的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c2088477094",
+  "slot": "weapon",
+  "name": "破壞者的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "攻擊力增加18%，無防備傷害增加48%。",
+  "uniqueId": "u_破壞者的刻印",
+  "passiveStats": {
+   "atkPct": 18,
+   "dmgPct": 48
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c951575161",
+  "slot": "weapon",
+  "name": "終焉的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "累積:當與自己戰鬥中的敵人被擊殺時，攻擊力在20秒期間內增加2%。該效果最多可疊加10次，持續時間各層獨立計算。 攻擊力增加24%。",
+  "uniqueId": "u_終焉的刻印",
+  "passiveStats": {
+   "atkPct": 24
+  },
+  "awakenedStats": {},
+  "stackable": true,
+  "maxLayers": 10
+ },
+ {
+  "id": "c249593503",
+  "slot": "weapon",
+  "name": "結晶的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "追加打擊機率增加18%。 攻擊命中時，造成35.6倍基準傷害的持續傷害：冰凍。（冷卻時間:10秒）",
+  "uniqueId": "u_結晶的刻印",
+  "passiveStats": {
+   "chasePct": 18
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1792267732",
+  "slot": "weapon",
+  "name": "英雄的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "攻擊力提升4.3%，連擊傷害、重擊傷害、連段傷害、技能傷害、暴擊傷害、多重攻擊傷害各自增加4.3%。",
+  "uniqueId": "u_英雄的刻印",
+  "passiveStats": {
+   "atkPct": 4.3
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c907307938",
+  "slot": "weapon",
+  "name": "角鬥士的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "對敵人造成的傷害增加33%。 缺陷:多段攻擊傷害減少10%。",
+  "uniqueId": "u_角鬥士的刻印",
+  "passiveStats": {
+   "dmgPct": 33
+  },
+  "awakenedStats": {},
+  "requiresCleanse": true
+ },
+ {
+  "id": "c655759044",
+  "slot": "weapon",
+  "name": "遺忘的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "攻擊力增加19%。 基本攻擊命中時，所有技能的冷卻時間減少9%。",
+  "uniqueId": "u_遺忘的刻印",
+  "passiveStats": {
+   "atkPct": 19
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1922281217",
+  "slot": "weapon",
+  "name": "野獸的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "對敵人造成的傷害增加20%。 攻擊命中時，造成35.6倍基準傷害的持續傷害：創傷。（冷卻時間:10秒）",
+  "uniqueId": "u_野獸的刻印",
+  "passiveStats": {
+   "dmgPct": 20
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c620623255",
+  "slot": "weapon",
+  "name": "金色紋章的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "對敵人造成的傷害增加20%。 裝備金色聖騎士神器時，攻擊力額外增加10%。",
+  "uniqueId": "u_金色紋章的刻印",
+  "passiveStats": {
+   "dmgPct": 20
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1686784354",
+  "slot": "weapon",
+  "name": "隱士的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "技能傷害增加30%。 缺陷:冷卻時間恢復速度減少9%。",
+  "uniqueId": "u_隱士的刻印",
+  "passiveStats": {
+   "dmgPct": 30
+  },
+  "awakenedStats": {},
+  "requiresCleanse": true
+ },
+ {
+  "id": "c1884878880",
+  "slot": "weapon",
+  "name": "雷響的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "重擊傷害增加20%。 攻擊命中時，造成35.6倍基準傷害的持續傷害：觸電。（冷卻時間:10秒）",
+  "uniqueId": "u_雷響的刻印",
+  "passiveStats": {
+   "heavyDmg": 20
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1821435378",
+  "slot": "weapon",
+  "name": "霜風的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 723
+  },
+  "desc": "攻擊力增加20%，施法與蓄力速度增加25%。",
+  "uniqueId": "u_霜風的刻印",
+  "passiveStats": {
+   "atkPct": 20,
+   "castSpd": 25
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1296429462",
+  "slot": "weapon",
+  "name": "凜冽寒冬的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 550
+  },
+  "desc": "強擊命中時造成4.2倍基準傷害的持續傷害：冰凍，10秒期間移動速度減少50%，攻擊力減少10%。(冷卻時間:3秒)",
+  "uniqueId": "u_凜冽寒冬的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1777799226",
+  "slot": "weapon",
+  "name": "千把劍的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 550
+  },
+  "desc": "使用劍類職業達成職業等級40 時，攻擊力每次增加4%，該效果最多可疊加6 次。(所有職業皆可使用，根據角色達成的職業等級資訊適用效果)",
+  "uniqueId": "u_千把劍的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1716675715",
+  "slot": "weapon",
+  "name": "千錘百鍊的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 550
+  },
+  "desc": "裝備強化至 +10 時，攻擊力增加12%。強化至 +15 時額外增加8%。",
+  "uniqueId": "u_千錘百鍊的刻印",
+  "passiveStats": {
+   "atkPct": 12
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c2107672248",
+  "slot": "weapon",
+  "name": "原型：千錘百鍊的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 597
+  },
+  "desc": "裝備強化至 +10 時，攻擊力增加12%。強化至 +15 時額外增加8%。",
+  "uniqueId": "u_原型：千錘百鍊的刻印",
+  "passiveStats": {
+   "atkPct": 12
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c323857193",
+  "slot": "weapon",
+  "name": "原型：席捲狂風的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 597
+  },
+  "desc": "基本攻擊時，6秒期間攻擊力每次增加4%，該效果最多可疊加6 次。",
+  "uniqueId": "u_原型：席捲狂風的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1684864824",
+  "slot": "weapon",
+  "name": "原型：扭曲之刃的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 597
+  },
+  "desc": "使用技能時，下次基本攻擊對敵人周圍 3m 範圍內的所有敵人造成7.6倍基準傷害的持續傷害：絕望。",
+  "uniqueId": "u_原型：扭曲之刃的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1231931310",
+  "slot": "weapon",
+  "name": "原型：爆裂的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 597
+  },
+  "desc": "暴擊命中時，對目標造成5.6倍基準傷害的持續傷害：創傷，並賦予弱化效果：防具破壞，10秒期間受到傷害增加10%。防具破壞效果不重複適用。(冷卻時間:3秒)",
+  "uniqueId": "u_原型：爆裂的刻印",
+  "passiveStats": {
+   "dmgPct": 10
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c887521959",
+  "slot": "weapon",
+  "name": "原型：盲目憤怒的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 597
+  },
+  "desc": "連擊命中時，造成的傷害增加2%，該效果最多可疊加12次。非連擊攻擊命中時，效果立即解除。",
+  "uniqueId": "u_原型：盲目憤怒的刻印",
+  "passiveStats": {
+   "dmgPct": 2
+  },
+  "awakenedStats": {},
+  "stackable": true,
+  "maxLayers": 12
+ },
+ {
+  "id": "c1219339347",
+  "slot": "weapon",
+  "name": "原型：荊棘藤蔓的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 597
+  },
+  "desc": "受到傷害和造成的傷害都增加25%。",
+  "uniqueId": "u_原型：荊棘藤蔓的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1977570561",
+  "slot": "weapon",
+  "name": "原型：遺忘時代的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 597
+  },
+  "desc": "對敵人造成的傷害增加25%，所有技能的冷卻時間增加 6%。",
+  "uniqueId": "u_原型：遺忘時代的刻印",
+  "passiveStats": {
+   "dmgPct": 25
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1919200792",
+  "slot": "weapon",
+  "name": "原型：驚異的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 597
+  },
+  "desc": "基本攻擊命中時，所有技能的冷卻時間減少8%。",
+  "uniqueId": "u_原型：驚異的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1272505972",
+  "slot": "weapon",
+  "name": "原型：魔法探究者的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 597
+  },
+  "desc": "使用輔助、生存技能時，7秒期間對敵人造成的傷害增加7%。該效果最多可疊加3次。此外，輔助、生存技能的傷害量增加 5%。",
+  "uniqueId": "u_原型：魔法探究者的刻印",
+  "passiveStats": {
+   "dmgPct": 12
+  },
+  "awakenedStats": {},
+  "stackable": true,
+  "maxLayers": 3
+ },
+ {
+  "id": "c57883734",
+  "slot": "weapon",
+  "name": "古劍鬥士的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 550
+  },
+  "desc": "受到敵人傷害時，6秒期間攻擊力每次增加4%，該效果最多可疊加6 次。",
+  "uniqueId": "u_古劍鬥士的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1821000935",
+  "slot": "weapon",
+  "name": "席捲狂風的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 550
+  },
+  "desc": "基本攻擊時，6秒期間攻擊力每次增加4%，該效果最多可疊加6 次。",
+  "uniqueId": "u_席捲狂風的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1643671368",
+  "slot": "weapon",
+  "name": "扭曲之刃的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 550
+  },
+  "desc": "使用技能時，下次基本攻擊對敵人周圍 3m 範圍內的所有敵人造成7.6倍基準傷害的持續傷害：絕望。",
+  "uniqueId": "u_扭曲之刃的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1741823110",
+  "slot": "weapon",
+  "name": "明暗的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 550
+  },
+  "desc": "攻擊命中時，35% 機率造成9.4倍基準傷害的持續傷害：審判或絕望。(冷卻時間:各10秒)",
+  "uniqueId": "u_明暗的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c264335648",
+  "slot": "weapon",
+  "name": "決鬥的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 550
+  },
+  "desc": "攻擊力增加18%，多重打擊傷害減少6%。",
+  "uniqueId": "u_決鬥的刻印",
+  "passiveStats": {
+   "atkPct": 18
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1257311878",
+  "slot": "weapon",
+  "name": "活體雷霆的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 550
+  },
+  "desc": "使用強擊技能時，6秒期間基本攻擊額外造成1.7倍基準傷害的持續傷害：觸電。(冷卻時間:10秒)",
+  "uniqueId": "u_活體雷霆的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c2067432256",
+  "slot": "weapon",
+  "name": "激怒的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 550
+  },
+  "desc": "每10秒，3秒期間內攻擊力增加36%。",
+  "uniqueId": "u_激怒的刻印",
+  "passiveStats": {
+   "atkPct": 36
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1364024839",
+  "slot": "weapon",
+  "name": "激戰的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 550
+  },
+  "desc": "自身周圍 5m 範圍內敵人數量越多，對敵人造成的傷害最多增加18%。",
+  "uniqueId": "u_激戰的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c67096852",
+  "slot": "weapon",
+  "name": "燃燒餘燼的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 550
+  },
+  "desc": "使用連擊技能時，6秒期間基本攻擊額外對目標周圍最多 4 名敵人造成1.3倍基準傷害的持續傷害：灼傷。(冷卻時間:10秒)",
+  "uniqueId": "u_燃燒餘燼的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c914977283",
+  "slot": "weapon",
+  "name": "爆裂的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 550
+  },
+  "desc": "暴擊命中時，對目標造成5.6倍基準傷害的持續傷害：創傷，並賦予弱化效果：防具破壞，10秒期間受到傷害增加10%。防具破壞效果不重複適用。(冷卻時間:3秒)",
+  "uniqueId": "u_爆裂的刻印",
+  "passiveStats": {
+   "dmgPct": 10
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c598880458",
+  "slot": "weapon",
+  "name": "疫病的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 550
+  },
+  "desc": "攻擊命中時，對目標賦予5秒的弱化效果：腐敗。持有該效果的敵人死亡時，對周圍所有敵人造成11.6倍基準傷害的持續傷害：中毒。",
+  "uniqueId": "u_疫病的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1448771766",
+  "slot": "weapon",
+  "name": "疾風的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 550
+  },
+  "desc": "每對同一目標攻擊3次時，產生衝擊波，對目標周圍的敵人造成5.8倍基準傷害的傷害。(冷卻時間：1秒)",
+  "uniqueId": "u_疾風的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1613981627",
+  "slot": "weapon",
+  "name": "盲目憤怒的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 550
+  },
+  "desc": "連擊命中時，造成的傷害增加2%，該效果最多可疊加12次。非連擊攻擊命中時，效果立即解除。",
+  "uniqueId": "u_盲目憤怒的刻印",
+  "passiveStats": {
+   "dmgPct": 2
+  },
+  "awakenedStats": {},
+  "stackable": true,
+  "maxLayers": 12
+ },
+ {
+  "id": "c1932917684",
+  "slot": "weapon",
+  "name": "翻湧迷霧的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 550
+  },
+  "desc": "戰鬥中，每2秒攻擊力每次增加6%，該效果最多可疊加4次。受到傷害時效果重置。",
+  "uniqueId": "u_翻湧迷霧的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c103785642",
+  "slot": "weapon",
+  "name": "苦惱的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 550
+  },
+  "desc": "攻擊命中時，35% 機率造成6.3倍基準傷害的持續傷害：中毒、創傷或恐懼。(冷卻時間:各10秒)",
+  "uniqueId": "u_苦惱的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c302682206",
+  "slot": "weapon",
+  "name": "荊棘藤蔓的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 550
+  },
+  "desc": "受到傷害和造成的傷害都增加25%。",
+  "uniqueId": "u_荊棘藤蔓的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1524345596",
+  "slot": "weapon",
+  "name": "調和的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 550
+  },
+  "desc": "攻擊命中時，35% 機率造成6.3倍基準傷害的持續傷害：灼傷、冰凍或觸電。(冷卻時間:各10秒)",
+  "uniqueId": "u_調和的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1039550518",
+  "slot": "weapon",
+  "name": "遺忘時代的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 550
+  },
+  "desc": "對敵人造成的傷害增加25%，所有技能的冷卻時間增加 6%。",
+  "uniqueId": "u_遺忘時代的刻印",
+  "passiveStats": {
+   "dmgPct": 25
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1580573664",
+  "slot": "weapon",
+  "name": "靈魂收割者的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 550
+  },
+  "desc": "攻擊持有持續傷害：恐懼的敵人時，對目標賦予弱化效果：防具破壞，10秒期間受到傷害增加10%。此外，10秒期間內攻擊力增加10%，該效果最多可疊加2次。防具破壞效果不重複適用。",
+  "uniqueId": "u_靈魂收割者的刻印",
+  "passiveStats": {
+   "dmgPct": 10,
+   "atkPct": 10
+  },
+  "awakenedStats": {},
+  "stackable": true,
+  "maxLayers": 2
+ },
+ {
+  "id": "c631206574",
+  "slot": "weapon",
+  "name": "驚異的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 550
+  },
+  "desc": "基本攻擊命中時，所有技能的冷卻時間減少8%。",
+  "uniqueId": "u_驚異的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c633239948",
+  "slot": "weapon",
+  "name": "魔法探究者的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "atkFlat": 550
+  },
+  "desc": "使用輔助、生存技能時，7秒期間對敵人造成的傷害增加7%。該效果最多可疊加3次。此外，輔助、生存技能的傷害量增加 5%。",
+  "uniqueId": "u_魔法探究者的刻印",
+  "passiveStats": {
+   "dmgPct": 12
+  },
+  "awakenedStats": {},
+  "stackable": true,
+  "maxLayers": 3
+ },
+ {
+  "id": "c716380323",
+  "slot": "emblem",
+  "name": "大魔法師的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "攻擊時有50%機率覺醒，在20秒內攻擊力提升45%，技能使用速度、施法及蓄力速度提升25%。（冷卻時間:90秒） 常駐效果:技能使用速度、施法及蓄力速度提升14%，施法及蓄力技能的傷害量提升14%。",
+  "uniqueId": "u_大魔法師的刻印",
+  "hasAwakening": true,
+  "awakenedStats": {
+   "atkPct": 45,
+   "castSpd": 25
+  },
+  "passiveStats": {
+   "castSpd": 14,
+   "dmgPct": 14
+  }
+ },
+ {
+  "id": "c1112134485",
+  "slot": "emblem",
+  "name": "山脈君主的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "攻擊時以50%機率覺醒，在20秒期間內重擊傷害增加60%。此外在持續時間內攻擊命中時對目標及3m範圍內的敵人造成15.5倍基準傷害的額外傷害，此效果每3秒只能觸發一次。（冷卻時間:90秒） 常駐效果:重擊傷害增加8%，技能使用速度增加8%。",
+  "uniqueId": "u_山脈君主的刻印",
+  "hasAwakening": true,
+  "awakenedStats": {
+   "heavyDmg": 60
+  },
+  "passiveStats": {
+   "heavyDmg": 8,
+   "castSpd": 8
+  }
+ },
+ {
+  "id": "c2007038673",
+  "slot": "emblem",
+  "name": "引導之光的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "使用絕招時，對自身與周圍15m內的隊友賦予15秒期間攻擊力增加8%的效果。 恢復隊友時，15秒期間自身攻擊力增加20%。",
+  "uniqueId": "u_引導之光的刻印",
+  "passiveStats": {
+   "atkPct": 28
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c551765582",
+  "slot": "emblem",
+  "name": "無情掠食者的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "無防備攻擊時覺醒，在20秒期間內對敵人造成的技能傷害增加55%，並且所有技能的冷卻時間都會重置。（冷卻時間:90秒） 常駐效果:對敵人造成的傷害增加21%。",
+  "uniqueId": "u_無情掠食者的刻印",
+  "hasAwakening": true,
+  "awakenedStats": {
+   "dmgPct": 55
+  },
+  "passiveStats": {
+   "dmgPct": 21
+  }
+ },
+ {
+  "id": "c1073925781",
+  "slot": "emblem",
+  "name": "熔化大地的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "攻擊時50%機率覺醒，在20秒期間內常時效果的發動週期變為1秒，對範圍內的所有敵人造成傷害。（冷卻時間:90秒） 常時效果:戰鬥中，每5秒對5m範圍內最近的目標造成11.8倍基準傷害的傷害。",
+  "uniqueId": "u_熔化大地的刻印",
+  "hasAwakening": true,
+  "awakenedStats": {},
+  "passiveStats": {}
+ },
+ {
+  "id": "c1036729274",
+  "slot": "emblem",
+  "name": "破碎天空的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "攻擊時以50%機率覺醒，在20秒期間內連擊傷害增加60%。此外，持續時間內攻擊命中時造成2.9倍基準傷害的額外傷害，此效果每0.5秒只能觸發一次。（冷卻時間:90秒） 常時效果:連擊傷害增加8%，冷卻時間恢復速度增加8%。",
+  "uniqueId": "u_破碎天空的刻印",
+  "hasAwakening": true,
+  "awakenedStats": {
+   "dmgPct": 60
+  },
+  "passiveStats": {
+   "dmgPct": 8
+  }
+ },
+ {
+  "id": "c336885397",
+  "slot": "emblem",
+  "name": "純粹之力的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "使用絕招時，30秒期間對敵人造成的傷害增加30%。 絕招量條獲得量增加20%。",
+  "uniqueId": "u_純粹之力的刻印",
+  "passiveStats": {
+   "dmgPct": 30
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c531827847",
+  "slot": "emblem",
+  "name": "遙遠之光的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "攻擊時有50%機率覺醒，持續20秒期間暴擊率增加20%，暴擊傷害增加50%。（冷卻時間:90秒） 常駐效果:暴擊率增加5%，暴擊傷害增加10%，對敵人造成的傷害增加5%。",
+  "uniqueId": "u_遙遠之光的刻印",
+  "hasAwakening": true,
+  "awakenedStats": {
+   "critRate": 20,
+   "critDmg": 50
+  },
+  "passiveStats": {
+   "critRate": 5,
+   "critDmg": 10,
+   "dmgPct": 5
+  }
+ },
+ {
+  "id": "c1510442139",
+  "slot": "emblem",
+  "name": "飛舞之劍的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "攻擊時以50%機率覺醒，在35秒期間內攻擊力增加55%，攻擊速度增加20%，基本攻擊的追加打擊機率增加20%。（冷卻時間:90秒） 常時效果:攻擊速度增加24%，基本攻擊追加打擊機率增加24%。",
+  "uniqueId": "u_飛舞之劍的刻印",
+  "hasAwakening": true,
+  "awakenedStats": {
+   "atkPct": 55,
+   "atkSpd": 20,
+   "chasePct": 20
+  },
+  "passiveStats": {
+   "atkSpd": 24,
+   "chasePct": 24
+  }
+ },
+ {
+  "id": "c2091498817",
+  "slot": "emblem",
+  "name": "龜裂之地的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "攻擊時以50%機率覺醒，在35秒期間內追加打擊機率增加30%，追加打擊命中時下次攻擊會發生造成先行打擊18%傷害的追加攻擊。（冷卻時間:90秒） 常時效果:追加打擊機率增加12%。",
+  "uniqueId": "u_龜裂之地的刻印",
+  "hasAwakening": true,
+  "awakenedStats": {
+   "chasePct": 30
+  },
+  "passiveStats": {
+   "chasePct": 12
+  }
+ },
+ {
+  "id": "c1489056569",
+  "slot": "emblem",
+  "name": "俐落的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "hpFlat": 508
+  },
+  "desc": "強擊命中時，5秒期間對敵人造成的連擊傷害增加18%。(冷卻時間:10秒)",
+  "uniqueId": "u_俐落的刻印",
+  "passiveStats": {
+   "dmgPct": 18
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1749666107",
+  "slot": "emblem",
+  "name": "冷酷的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "hpFlat": 508
+  },
+  "desc": "攻擊未造成暴擊時，暴擊機率增加12%。增加的暴擊機率會在暴擊命中時重置。",
+  "uniqueId": "u_冷酷的刻印",
+  "passiveStats": {
+   "critRate": 12
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c328314337",
+  "slot": "emblem",
+  "name": "加護的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "hpFlat": 508
+  },
+  "desc": "戰鬥開始時及使用絕招時，30秒期間對敵人造成的傷害增加25%。",
+  "uniqueId": "u_加護的刻印",
+  "passiveStats": {
+   "dmgPct": 25
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c414590308",
+  "slot": "emblem",
+  "name": "堅實的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "hpFlat": 508
+  },
+  "desc": "攻擊命中時，直到戰鬥結束為止，每15秒攻擊力和防禦力各增加1%，該效果最多可疊加10次。",
+  "uniqueId": "u_堅實的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c458814144",
+  "slot": "emblem",
+  "name": "強烈的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "hpFlat": 508
+  },
+  "desc": "連擊命中時，5秒期間對敵人造成的強擊傷害增加18%。(冷卻時間:10秒)",
+  "uniqueId": "u_強烈的刻印",
+  "passiveStats": {
+   "heavyDmg": 18
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c2119450438",
+  "slot": "emblem",
+  "name": "權能的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "hpFlat": 508
+  },
+  "desc": "恢復隊友體力時，目標和自身的攻擊力12秒期間增加13%。 同時恢復兩名以上時，該效果僅對其中一名恢復對象生效。(冷卻時間:9秒)",
+  "uniqueId": "u_權能的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c12619505",
+  "slot": "emblem",
+  "name": "狂暴的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "hpFlat": 508
+  },
+  "desc": "對敵人造成的破防傷害增加30%，無防備傷害增加18%。",
+  "uniqueId": "u_狂暴的刻印",
+  "passiveStats": {
+   "dmgPct": 48
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c783286457",
+  "slot": "emblem",
+  "name": "睿智的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "hpFlat": 508
+  },
+  "desc": "所有技能的冷卻時間減少18%。",
+  "uniqueId": "u_睿智的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1287008813",
+  "slot": "emblem",
+  "name": "絢爛的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "hpFlat": 508
+  },
+  "desc": "暴擊機率增加10%，對敵人造成的暴擊傷害增加30%。",
+  "uniqueId": "u_絢爛的刻印",
+  "passiveStats": {
+   "critRate": 10,
+   "critDmg": 30
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1426292836",
+  "slot": "armor",
+  "name": "傾瀉之星的刻印",
+  "tier": "S1 ★8 神話",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "戰鬥中每15秒以閃光打擊自身周圍15m範圍內的隨機敵人，對目標造成31.5倍基準傷害的傷害，並對目標周圍2m範圍內的對象造成4.5倍基準傷害的傷害。使用絕招時，以閃光打擊自身周圍15m範圍內的所有敵人。",
+  "uniqueId": "u_傾瀉之星的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c761771164",
+  "slot": "armor",
+  "name": "吞噬世界惡意的刻印",
+  "tier": "S1 ★8 神話",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "對持有元素持續傷害的敵人造成的傷害增加16%，對敵人造成的無防備傷害增加16%。 裝備強化至 +10、+15 時，對敵人造成的傷害分別額外增加3%。",
+  "uniqueId": "u_吞噬世界惡意的刻印",
+  "passiveStats": {
+   "dmgPct": 32
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1769357",
+  "slot": "armor",
+  "name": "封閉命運的刻印",
+  "tier": "S1 ★8 神話",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "攻擊命中時，生成結界對目標及其周圍造成6.8倍基準傷害的傷害，並賦予弱化效果：防具破壞，在10秒期間內使受到的傷害增加10%。結界會以1、2、4層疊加，達到最大值後會重新回到1層。（冷卻時間:5秒） 防具破壞不會重複適用。",
+  "uniqueId": "u_封閉命運的刻印",
+  "passiveStats": {
+   "dmgPct": 10
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c155624819",
+  "slot": "armor",
+  "name": "暗影交織迴廊的刻印",
+  "tier": "S1 ★8 神話",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "戰鬥中分別每2秒、3秒、4秒發射魔力鎖鏈，對前方的敵人造成2.5倍基準傷害的傷害。 裝備強化至 +15 時，追加每5秒發射一次的魔力鎖鏈。",
+  "uniqueId": "u_暗影交織迴廊的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1120976470",
+  "slot": "armor",
+  "name": "染黑光環的刻印",
+  "tier": "S1 ★8 神話",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "受到的傷害增加15%，對敵人造成的傷害增加15%。 恢復隊友或使用恢復藥水時，15秒期間受到傷害增加的效果無效。 裝備強化至 +10、+15 時，對敵人造成的傷害分別額外增加6%。",
+  "uniqueId": "u_染黑光環的刻印",
+  "passiveStats": {
+   "dmgPct": 30
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c86911687",
+  "slot": "armor",
+  "name": "永恆的刻印",
+  "tier": "S1 ★8 神話",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "移除所有缺陷效果。 技能傷害量與基本攻擊傷害量增加15%。",
+  "uniqueId": "u_永恆的刻印",
+  "passiveStats": {
+   "dmgPct": 15
+  },
+  "awakenedStats": {},
+  "providesCleanse": true
+ },
+ {
+  "id": "c1333441560",
+  "slot": "armor",
+  "name": "無名混沌的刻印",
+  "tier": "S1 ★8 神話",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "戰鬥中，每5秒使攻擊力在5秒內增加10% ~ 30%。 裝備強化至 +15 時，攻擊力增加的最大值變更為40%。",
+  "uniqueId": "u_無名混沌的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c189448194",
+  "slot": "armor",
+  "name": "碎裂之光的刻印",
+  "tier": "S1 ★8 神話",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "每次使用技能時，8秒期間攻擊力增加5.5%。該效果最多可疊加5次。 裝備強化至 +15 時，有50%機率額外疊加一層。",
+  "uniqueId": "u_碎裂之光的刻印",
+  "passiveStats": {
+   "atkPct": 5.5
+  },
+  "awakenedStats": {},
+  "stackable": true,
+  "maxLayers": 5
+ },
+ {
+  "id": "c59115336",
+  "slot": "armor",
+  "name": "不死的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "對敵人造成的傷害增加18%。 阻擋1次使角色陷入無法行動的攻擊並大量恢復體力。此後3秒期間內受到的傷害減少80%。與同類的抵抗無法行動效果共享冷卻時間。（冷卻時間：180秒） 無法防止超過最大體力 2 倍的傷害。",
+  "uniqueId": "u_不死的刻印",
+  "passiveStats": {
+   "dmgPct": 18
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c955049167",
+  "slot": "armor",
+  "name": "不穩之力的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "戰鬥開始時，對敵人造成的傷害增加22%。被破防時效果消失，並在30秒後重新啟用。",
+  "uniqueId": "u_不穩之力的刻印",
+  "passiveStats": {
+   "dmgPct": 22
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1150011849",
+  "slot": "armor",
+  "name": "傾瀉烈焰的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "強擊傷害增加5%。 攻擊命中時，在目標位置召喚火焰。召喚出的火焰會在8秒內每1秒對周圍3m範圍內的敵人造成1.9倍基準傷害的傷害。(冷卻時間：8秒)",
+  "uniqueId": "u_傾瀉烈焰的刻印",
+  "passiveStats": {
+   "heavyDmg": 5
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1056132233",
+  "slot": "armor",
+  "name": "元素調和的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "攻擊命中時，向前方10m範圍內的敵人發射3種屬性的投射物，分別造成4.2倍基準傷害的火焰、冰冷、電擊屬性傷害。（冷卻時間:5秒）",
+  "uniqueId": "u_元素調和的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c93271275",
+  "slot": "armor",
+  "name": "切割的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "攻擊擁有持續傷害：創傷的敵人時，攻擊力在5秒內增加20%。（冷卻時間:3秒）",
+  "uniqueId": "u_切割的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1610198079",
+  "slot": "armor",
+  "name": "古代守護者的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "攻擊力增加23%。 缺陷:移動速度減少8%。",
+  "uniqueId": "u_古代守護者的刻印",
+  "passiveStats": {
+   "atkPct": 23
+  },
+  "awakenedStats": {},
+  "requiresCleanse": true
+ },
+ {
+  "id": "c1421682473",
+  "slot": "armor",
+  "name": "咒文繩結的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "攻擊力增加24%。 絕招量條獲得量減少15%。",
+  "uniqueId": "u_咒文繩結的刻印",
+  "passiveStats": {
+   "atkPct": 24
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c2079458070",
+  "slot": "armor",
+  "name": "地鳴的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "攻擊力增加8%。戰鬥開始時，攻擊力增加<< 2% * 16 - 2% >>。增加的攻擊力每3秒減少2%。",
+  "uniqueId": "u_地鳴的刻印",
+  "passiveStats": {
+   "atkPct": 8
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1915974520",
+  "slot": "armor",
+  "name": "坍縮之星的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "每當自身攻擊命中敵人時累積層數。累積3層時，消耗所有層數造成5.1倍基準傷害的傷害，並使自身攻擊力在10秒期間增加10%。此效果對每個目標每3秒只會發動一次。",
+  "uniqueId": "u_坍縮之星的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1020953517",
+  "slot": "armor",
+  "name": "執念的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "施法與蓄力速度增加25%，對敵人造成的傷害增加10%。",
+  "uniqueId": "u_執念的刻印",
+  "passiveStats": {
+   "castSpd": 25,
+   "dmgPct": 10
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c508024124",
+  "slot": "armor",
+  "name": "執政官的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "對敵人造成的傷害增加23%。 缺陷:技能使用速度與施法及蓄力速度減少8%。",
+  "uniqueId": "u_執政官的刻印",
+  "passiveStats": {
+   "dmgPct": 23
+  },
+  "awakenedStats": {},
+  "requiresCleanse": true
+ },
+ {
+  "id": "c2006665992",
+  "slot": "armor",
+  "name": "基本技的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c950575589",
+  "slot": "armor",
+  "name": "壓倒性力量的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "強擊傷害增加6%，攻擊力增加6%，暴擊機率增加4%。徽章的覺醒效果啟用時，20秒內此符文增加的能力值變為兩倍。",
+  "uniqueId": "u_壓倒性力量的刻印",
+  "passiveStats": {
+   "heavyDmg": 6,
+   "atkPct": 6,
+   "critRate": 4
+  },
+  "awakenedStats": {
+   "heavyDmg": 6,
+   "atkPct": 6,
+   "critRate": 4
+  },
+  "requiresAwakening": true
+ },
+ {
+  "id": "c815717528",
+  "slot": "armor",
+  "name": "天穹熔爐的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "攻擊力增加10%。 累積:戰鬥時，每5秒獲得天空烈焰效果。此效果最多可疊加8次。 使用終極技時，消耗所有天空烈焰，在15秒內對敵人造成的傷害每消耗一層疊加增加3.5%。 戰鬥開始時，立即獲得2層疊加。",
+  "uniqueId": "u_天穹熔爐的刻印",
+  "passiveStats": {
+   "atkPct": 10
+  },
+  "awakenedStats": {},
+  "stackable": true,
+  "maxLayers": 8
+ },
+ {
+  "id": "c955969609",
+  "slot": "armor",
+  "name": "太陽的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "每3.5秒對自身周圍3m範圍內的敵人造成8.9倍基準傷害的傷害。",
+  "uniqueId": "u_太陽的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c342671352",
+  "slot": "armor",
+  "name": "奔流的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "使用技能時，25%機率5秒期間施法與蓄力速度及技能使用速度增加20%。",
+  "uniqueId": "u_奔流的刻印",
+  "passiveStats": {
+   "castSpd": 20
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c372485308",
+  "slot": "armor",
+  "name": "妖精群的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "積累:技能使用7次時，所有技能的冷卻時間減少2.1秒。（冷卻時間:3秒）",
+  "uniqueId": "u_妖精群的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1744086783",
+  "slot": "armor",
+  "name": "岩石監視者的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "積累: 重擊 7次命中時，6秒 期間內攻擊力增加 22%。",
+  "uniqueId": "u_岩石監視者的刻印",
+  "passiveStats": {
+   "atkPct": 22
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c144036528",
+  "slot": "armor",
+  "name": "幻影的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "攻擊力增加18%。 攻擊擁有持續傷害：恐懼的敵人時，賦予弱化效果：防具破壞，在10秒期間內使其受到的傷害增加10%。（冷卻時間:3秒） 防具破壞不會重複適用。",
+  "uniqueId": "u_幻影的刻印",
+  "passiveStats": {
+   "atkPct": 18,
+   "dmgPct": 10
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c243143145",
+  "slot": "armor",
+  "name": "微風的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "戰鬥開始時或使用移動技能時，獲得4層持續16秒的加速效果。每層加速效果使連擊傷害增加 5.5%。 每4秒失去1層加速效果疊加。",
+  "uniqueId": "u_微風的刻印",
+  "passiveStats": {
+   "dmgPct": 5.5
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1824912909",
+  "slot": "armor",
+  "name": "懲戒的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "攻擊力增加12%。與自己戰鬥中的敵人被擊殺時，恢復自身0.141的體力。",
+  "uniqueId": "u_懲戒的刻印",
+  "passiveStats": {
+   "atkPct": 12
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1390288741",
+  "slot": "armor",
+  "name": "拚死的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "攻擊力增加10%。當體力減少至50%以下時，在20秒期間內攻擊力額外增加20%。（冷卻時間:15秒）",
+  "uniqueId": "u_拚死的刻印",
+  "passiveStats": {
+   "atkPct": 10
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c64800539",
+  "slot": "armor",
+  "name": "指揮官的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "強擊、連擊、無防備、暴擊、追擊攻擊時，8秒期間攻擊力增加4.5%，該效果最多可疊加5次。每層攻擊力增加效果的持續時間各自獨立計算。",
+  "uniqueId": "u_指揮官的刻印",
+  "passiveStats": {
+   "atkPct": 4.5
+  },
+  "awakenedStats": {},
+  "stackable": true,
+  "maxLayers": 5
+ },
+ {
+  "id": "c492981333",
+  "slot": "armor",
+  "name": "掠奪者的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "追加打擊命中時，體力恢復0.014。（冷卻時間:1秒） 追加打擊機率增加10%。",
+  "uniqueId": "u_掠奪者的刻印",
+  "passiveStats": {
+   "chasePct": 10
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c804144243",
+  "slot": "armor",
+  "name": "搖曳火焰的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "攻擊時，追加打擊機率在15秒期間內增加8%。將持有的所有充電轉換為電力，並根據轉換的電力數值 × 0.09%額外增加追加打擊機率。（冷卻時間:15秒） 在持有50以上電力的狀態下使用覺醒或終極技時，進入過載狀態。攻擊命中時會發生造成先行打擊30%傷害的追加攻擊，每秒消耗50電力。當電力低於50時，立即結束過載。",
+  "uniqueId": "u_搖曳火焰的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c24258925",
+  "slot": "armor",
+  "name": "晨星的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "累積:每次使用技能時，在8秒內技能冷卻時間恢復速度提升3%。該效果最多可疊加6次，每層持續時間獨立計算。",
+  "uniqueId": "u_晨星的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c579533354",
+  "slot": "armor",
+  "name": "木鹿的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "積累:追加打擊攻擊命中6次時，下次攻擊命中時造成5.6倍基準傷害的傷害，並且自身攻擊力在10秒內增加12%。（冷卻時間:4秒）",
+  "uniqueId": "u_木鹿的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c757203530",
+  "slot": "armor",
+  "name": "楔子的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "攻擊時，對目標造成25.4倍基準傷害的傷害。此外，當目標處於無防備狀態時，對目標施加弱化效果：防具破壞，在10秒期間內使其受到的傷害增加10%。（冷卻時間:10秒） 防具破壞不會重複適用。",
+  "uniqueId": "u_楔子的刻印",
+  "passiveStats": {
+   "dmgPct": 10
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c418342354",
+  "slot": "armor",
+  "name": "樹皮的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "對敵人造成的傷害增加20%，使用快捷欄道具時，10秒內受到的傷害減少10%。 戰鬥中受到持續傷害時，會自動使用繃帶。(冷卻時間：20秒)",
+  "uniqueId": "u_樹皮的刻印",
+  "passiveStats": {
+   "dmgPct": 20
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1926370848",
+  "slot": "armor",
+  "name": "橫掃之風的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "攻擊命中時，在目標位置召喚龍捲風。召喚的龍捲風會將周圍5m範圍內的敵人向中央拉拽3秒，每0.5秒造成3.8倍基準傷害的傷害。（冷卻時間:10秒）",
+  "uniqueId": "u_橫掃之風的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c810880494",
+  "slot": "armor",
+  "name": "武術家的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "攻擊力增加15%，絕招量條獲得量增加20%。",
+  "uniqueId": "u_武術家的刻印",
+  "passiveStats": {
+   "atkPct": 15
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1547917749",
+  "slot": "armor",
+  "name": "毀滅的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "使用絕招時，20秒期間攻擊力增加25%。",
+  "uniqueId": "u_毀滅的刻印",
+  "passiveStats": {
+   "atkPct": 25
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c127845612",
+  "slot": "armor",
+  "name": "水晶花瓣的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "積累:暴擊攻擊命中6次時，下次攻擊命中時造成4.5倍基準傷害的傷害，自身攻擊力在10秒期間內增加12%。（冷卻時間:3秒）",
+  "uniqueId": "u_水晶花瓣的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1132970880",
+  "slot": "armor",
+  "name": "沉默之山的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "4秒期間若未移動，攻擊力增加22%。",
+  "uniqueId": "u_沉默之山的刻印",
+  "passiveStats": {
+   "atkPct": 22
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c545717084",
+  "slot": "armor",
+  "name": "沙塵暴的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "技能使用速度和攻擊速度增加10%。命中無防備狀態的敵人時，10秒期間技能使用速度和攻擊速度額外增加24%。",
+  "uniqueId": "u_沙塵暴的刻印",
+  "passiveStats": {
+   "atkSpd": 10
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c741176223",
+  "slot": "armor",
+  "name": "流星的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "攻擊時，對敵人造成0.1778倍基準傷害 * 96的傷害。將持有的所有充能轉換為電力，並額外造成轉換後的電力數值 × 0.1778倍基準傷害的傷害。(冷卻時間：15秒) 在持有100以上電力的狀態下使用覺醒或絕招時，進入超載狀態。每1秒向自身當前目標周圍3.5m範圍內的敵人發射造成7.6倍基準傷害傷害的魔力砲，並消耗100電力。電力低於100時，超載立即結束。",
+  "uniqueId": "u_流星的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c193166015",
+  "slot": "armor",
+  "name": "混沌的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "被自身攻擊命中的目標從自身受到持續傷害：灼燒、持續傷害：冰凍、持續傷害：觸電、持續傷害：創傷、持續傷害：中毒、持續傷害：絕望、持續傷害：恐懼、持續傷害：審判效果時，每次都會累積層數。當層數累積至3次時，消耗全部層數造成10.2倍基準傷害的傷害。此效果對每個目標在4秒內只能發動一次。",
+  "uniqueId": "u_混沌的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1712143794",
+  "slot": "armor",
+  "name": "準備萬全者的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "使用快捷欄道具時，15秒期間對敵人造成的傷害增加20%。快捷欄的恢復藥水數量增加2個，繃帶數量增加2個。",
+  "uniqueId": "u_準備萬全者的刻印",
+  "passiveStats": {
+   "dmgPct": 20
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1031963405",
+  "slot": "armor",
+  "name": "無法者的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "戰鬥中，每5秒有75%機率在5秒期間使對敵人造成的傷害增加20%，暴擊機率增加10%。 缺陷：若未增加，則減少相同數值。",
+  "uniqueId": "u_無法者的刻印",
+  "passiveStats": {
+   "dmgPct": 20,
+   "critRate": 10
+  },
+  "awakenedStats": {},
+  "requiresCleanse": true
+ },
+ {
+  "id": "c1954090669",
+  "slot": "armor",
+  "name": "獵人的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "對敵人造成的傷害增加10%。 攻擊時，若目標體力在80%以上或30%以下，10秒期間對敵人造成的傷害增加15%。",
+  "uniqueId": "u_獵人的刻印",
+  "passiveStats": {
+   "dmgPct": 25
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c122432487",
+  "slot": "armor",
+  "name": "盲眼預言者的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "覺醒的冷卻時間減少38秒。",
+  "uniqueId": "u_盲眼預言者的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1135483900",
+  "slot": "armor",
+  "name": "神殿騎士的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "連擊傷害增加23%。 缺陷:暴擊率減少8%。",
+  "uniqueId": "u_神殿騎士的刻印",
+  "passiveStats": {
+   "dmgPct": 23
+  },
+  "awakenedStats": {},
+  "requiresCleanse": true
+ },
+ {
+  "id": "c917799283",
+  "slot": "armor",
+  "name": "神聖敕令的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "恢復隊友體力時，5秒期間攻擊力增加15%，恢復量增加9%。",
+  "uniqueId": "u_神聖敕令的刻印",
+  "passiveStats": {
+   "atkPct": 15
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1460910121",
+  "slot": "armor",
+  "name": "突擊隊長的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "挑釁敵人時，賦予弱化效果：防具破壞，在10秒期間內使受到的傷害增加10%，並在15秒期間內使自身攻擊力增加20%。 防具破壞不會重複適用。",
+  "uniqueId": "u_突擊隊長的刻印",
+  "passiveStats": {
+   "dmgPct": 10,
+   "atkPct": 20
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c585670232",
+  "slot": "armor",
+  "name": "粉碎的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "攻擊力增加6%。命中無防備狀態的敵人時，10秒期間對敵人造成的傷害增加28%。",
+  "uniqueId": "u_粉碎的刻印",
+  "passiveStats": {
+   "atkPct": 6,
+   "dmgPct": 28
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1931728381",
+  "slot": "armor",
+  "name": "細膩手法的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "連擊傷害增加6%，攻擊力增加6%，追擊機率增加4%。徽章的覺醒效果啟用時，20秒內此符文增加的能力值變為兩倍。",
+  "uniqueId": "u_細膩手法的刻印",
+  "passiveStats": {
+   "dmgPct": 6,
+   "atkPct": 6,
+   "chasePct": 4
+  },
+  "awakenedStats": {
+   "dmgPct": 6,
+   "atkPct": 6,
+   "chasePct": 4
+  },
+  "requiresAwakening": true
+ },
+ {
+  "id": "c43240797",
+  "slot": "armor",
+  "name": "翡翠森林的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "積累:累積效果所需次數時，額外累積1次。 對敵人造成的傷害增加10%。",
+  "uniqueId": "u_翡翠森林的刻印",
+  "passiveStats": {
+   "dmgPct": 10
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1577675418",
+  "slot": "armor",
+  "name": "聖域的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "護盾類效果持續期間內攻擊力增加17%。使用恢復藥水或每經過30秒，會生成吸收最大體力 8%傷害的護盾。",
+  "uniqueId": "u_聖域的刻印",
+  "passiveStats": {
+   "atkPct": 17
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1093736775",
+  "slot": "armor",
+  "name": "荒蕪的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "持有資源低於50%時，對敵人造成的傷害增加12%，追擊機率增加7%。",
+  "uniqueId": "u_荒蕪的刻印",
+  "passiveStats": {
+   "dmgPct": 12,
+   "chasePct": 7
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1349673358",
+  "slot": "armor",
+  "name": "蒼白閃光的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "攻擊時，暴擊率在15秒期間內增加8%。將持有的所有充電轉換為電力，並根據轉換的電力數值 × 0.09%額外增加暴擊率。（冷卻時間:15秒） 在持有50以上電力的狀態下使用覺醒或終極技時，進入過載狀態。暴擊傷害增加32%，每秒消耗50電力。當電力低於50時，立即結束過載狀態。",
+  "uniqueId": "u_蒼白閃光的刻印",
+  "passiveStats": {
+   "critDmg": 32
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c830297532",
+  "slot": "armor",
+  "name": "蒼翠巨木的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "積累:技能使用5次時，直到戰鬥結束為止技能傷害量增加2.2%。此效果最多可疊加10次。",
+  "uniqueId": "u_蒼翠巨木的刻印",
+  "passiveStats": {
+   "dmgPct": 2.2
+  },
+  "awakenedStats": {},
+  "stackable": true,
+  "maxLayers": 10
+ },
+ {
+  "id": "c631207095",
+  "slot": "armor",
+  "name": "被遺忘的聖所的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "積累:技能或基本攻擊使用60次時，以火焰、閃電或冰霜之力包圍自身，在周圍2.5m範圍內持續5秒，每0.1秒對1.5m範圍進行1.5倍基準傷害傷害的元素箭矢亂射攻擊。",
+  "uniqueId": "u_被遺忘的聖所的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c459394585",
+  "slot": "armor",
+  "name": "西沉之月的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "累積:攻擊力和防禦力增加6%。戰鬥開始時，直到戰鬥結束為止，每30秒攻擊力和防禦力額外增加2%，該效果最多可疊加10次。",
+  "uniqueId": "u_西沉之月的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c303912373",
+  "slot": "armor",
+  "name": "解決者的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "對敵人造成的傷害增加7%。 攻擊速度增加30%，基本攻擊的追擊機率增加30%。",
+  "uniqueId": "u_解決者的刻印",
+  "passiveStats": {
+   "dmgPct": 7,
+   "atkSpd": 30,
+   "chasePct": 30
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1852219368",
+  "slot": "armor",
+  "name": "超新星的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "攻擊時，對敵人造成 0.1016倍基準傷害 * 75 的傷害，並在 15秒 期間內攻擊力增加 5%。將持有的所有充電轉換為電力，每轉換1點電力額外造成 0.1016倍基準傷害 的傷害，攻擊力額外增加 0.04%。（ 冷卻時間:15秒 ） 覺醒或使用終極技時，消耗所有電力對周圍10m範圍內的敵人造成電力數值 × 0.0762倍基準傷害 的傷害。",
+  "uniqueId": "u_超新星的刻印",
+  "passiveStats": {
+   "atkPct": 5
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c668176860",
+  "slot": "armor",
+  "name": "近衛兵的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "攻擊力增加23%。 缺陷:冷卻時間恢復速度減少7%。",
+  "uniqueId": "u_近衛兵的刻印",
+  "passiveStats": {
+   "atkPct": 23
+  },
+  "awakenedStats": {},
+  "requiresCleanse": true
+ },
+ {
+  "id": "c1917096750",
+  "slot": "armor",
+  "name": "迫近的死亡的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "向敵人發射緩慢飛行的黑暗球體。黑暗球體飛行距離越遠，造成的傷害越高，最少造成0.5773倍基準傷害 * 25傷害，在最大18m距離時造成0.5773倍基準傷害 * 54傷害。（冷卻時間:10秒）",
+  "uniqueId": "u_迫近的死亡的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1390320434",
+  "slot": "armor",
+  "name": "迴響雷鳴的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "攻擊時技能使用速度、攻擊速度、施法及蓄力速度在15秒期間內增加6%。將持有的所有充電轉換為電力，並根據轉換的電力數值 × 0.06%額外增加技能使用速度、攻擊速度、施法及蓄力速度。（冷卻時間:15秒） 在持有100以上電力的狀態下使用覺醒或終極技時，進入過載狀態。攻擊命中時，向目標方向釋放電力造成7.6倍基準傷害的傷害並消耗100電力。當電力低於100時立即結束過載。",
+  "uniqueId": "u_迴響雷鳴的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1340552177",
+  "slot": "armor",
+  "name": "野火的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "攻擊擁有持續傷害：灼燒的敵人時，暴擊率在5秒內增加14%。（冷卻時間:3秒）",
+  "uniqueId": "u_野火的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c299073819",
+  "slot": "armor",
+  "name": "鉤爪的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "破防技能造成的傷害增加24%。此外，對敵人造成的破防傷害增加24%，無防備傷害增加24%。",
+  "uniqueId": "u_鉤爪的刻印",
+  "passiveStats": {
+   "dmgPct": 72
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c967517285",
+  "slot": "armor",
+  "name": "鍛造之光的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "對敵人造成的傷害增加24%。 無防備傷害減少15%。",
+  "uniqueId": "u_鍛造之光的刻印",
+  "passiveStats": {
+   "dmgPct": 24
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1432391429",
+  "slot": "armor",
+  "name": "雙子星的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "發生累積效果時，會額外再發生一次。 施法與蓄力速度、技能使用速度增加7%。",
+  "uniqueId": "u_雙子星的刻印",
+  "passiveStats": {
+   "castSpd": 7
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c410408953",
+  "slot": "armor",
+  "name": "雪山的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "攻擊擁有持續傷害：冰凍的敵人時，追擊機率在5秒內增加16%。（冷卻時間:3秒）",
+  "uniqueId": "u_雪山的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1256155884",
+  "slot": "armor",
+  "name": "雷電之鞭的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "攻擊時，對敵人造成的傷害在15秒期間內增加9%。將持有的所有充電轉換為電力，並根據轉換的電力數值 × 0.09%，對敵人造成的傷害額外增加。（冷卻時間:15秒） 在持有100以上電力的狀態下使用覺醒或終極技時，進入過載狀態。攻擊命中時，朝目標方向揮舞鎖鏈造成7.6倍基準傷害的傷害並消耗100電力。當電力低於100時，過載狀態立即結束。",
+  "uniqueId": "u_雷電之鞭的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1237923501",
+  "slot": "armor",
+  "name": "風之箭的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "移動10m後，下次攻擊時向目標發射風之箭，造成12.7倍基準傷害的傷害，並在10秒期間使移動速度增加20%。 此效果每10秒最多發動2次。",
+  "uniqueId": "u_風之箭的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c896284665",
+  "slot": "armor",
+  "name": "鬥士的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "自身周圍6範圍內敵人數量越多，對敵人造成的傷害最少增加12%、最多增加16%。受到敵人的傷害最少減少8%、最多減少12%。敵人為3名時效果達到最大。",
+  "uniqueId": "u_鬥士的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c258822208",
+  "slot": "armor",
+  "name": "黃昏的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "累積:每次攻擊命中時，在8秒內對敵人造成的傷害增加1.4%。該效果最多可疊加16次，每層持續時間獨立計算。",
+  "uniqueId": "u_黃昏的刻印",
+  "passiveStats": {
+   "dmgPct": 1.4
+  },
+  "awakenedStats": {},
+  "stackable": true,
+  "maxLayers": 16
+ },
+ {
+  "id": "c435767169",
+  "slot": "armor",
+  "name": "黃金原野的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "體力在75%以上時，攻擊力增加20%。",
+  "uniqueId": "u_黃金原野的刻印",
+  "passiveStats": {
+   "atkPct": 20
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1344262593",
+  "slot": "armor",
+  "name": "黎明的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "累積:每次使用技能時，攻擊力在10秒內增加3.5%。該效果最多可疊加6次，持續時間各層獨立計算。",
+  "uniqueId": "u_黎明的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1601678327",
+  "slot": "armor",
+  "name": "黑暗預兆的刻印",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 310
+  },
+  "desc": "累積:使用終極技時，直到戰鬥結束攻擊力增加0.6%，暴擊率增加0.6%，對敵人造成的傷害增加0.6%。此效果最多可疊加30次。",
+  "uniqueId": "u_黑暗預兆的刻印",
+  "passiveStats": {
+   "atkPct": 0.6,
+   "critRate": 0.6,
+   "dmgPct": 0.6
+  },
+  "awakenedStats": {},
+  "stackable": true,
+  "maxLayers": 30
+ },
+ {
+  "id": "c875708740",
+  "slot": "armor",
+  "name": "不穩之力的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "使用強化消耗品時，20秒內對敵人造成的傷害增加 30%。",
+  "uniqueId": "u_不穩之力的刻印",
+  "passiveStats": {
+   "dmgPct": 30
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1755815114",
+  "slot": "armor",
+  "name": "乾涸之地的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "持有資源低於 50% 時，對敵人造成的傷害增加9%，追加攻擊機率增加6%。",
+  "uniqueId": "u_乾涸之地的刻印",
+  "passiveStats": {
+   "dmgPct": 9
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1940580356",
+  "slot": "armor",
+  "name": "亂鬥的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "自身周圍 5m 範圍內敵人數量越多，受到敵人的傷害最多減少15%。",
+  "uniqueId": "u_亂鬥的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1883862039",
+  "slot": "armor",
+  "name": "侵蝕的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "攻擊持有持續傷害：絕望的敵人時，根據自身賦予的弱化效果數量造成4.16倍基準傷害/5.2倍基準傷害/7.8倍基準傷害的傷害。(冷卻時間:5秒)",
+  "uniqueId": "u_侵蝕的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1497174625",
+  "slot": "armor",
+  "name": "傭兵王的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "自身周圍 5m 範圍內敵人數量越多，對敵人造成的傷害最多增加12%，受到傷害最多減少6%。",
+  "uniqueId": "u_傭兵王的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1842009795",
+  "slot": "armor",
+  "name": "傾盆烈焰的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "攻擊命中時，向目標發射火球，造成3.2倍基準傷害的傷害，並生成持續5秒的火焰區域。火焰區域每1秒造成1.75倍基準傷害的傷害。持有燃燒之心的刻印時，將發射共3顆火球。(冷卻時間:10秒)",
+  "uniqueId": "u_傾盆烈焰的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1938991650",
+  "slot": "armor",
+  "name": "元素術士的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "攻擊持有持續傷害：灼傷、冰凍、觸電的敵人時，9秒期間內攻擊力增加 3.5%。(冷卻時間:各10秒)",
+  "uniqueId": "u_元素術士的刻印",
+  "passiveStats": {
+   "atkPct": 3.5
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c872618175",
+  "slot": "armor",
+  "name": "兇暴意志的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "受到敵人傷害時，35% 機率獲得9點絕招量條。(冷卻時間:3秒)",
+  "uniqueId": "u_兇暴意志的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1336237190",
+  "slot": "armor",
+  "name": "共鳴水晶的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "戰鬥中，每1秒獲得強化效果：共鳴，對敵人造成的傷害增加2%。該效果最多可疊加12次，疊加至12次時，疊加數會逐漸減少直至全部失去。若存在持有弱化效果：毀滅烙印的敵人，每層疊加傷害額外增加 0.6%。",
+  "uniqueId": "u_共鳴水晶的刻印",
+  "passiveStats": {
+   "dmgPct": 2
+  },
+  "awakenedStats": {},
+  "stackable": true,
+  "maxLayers": 12
+ },
+ {
+  "id": "c277099715",
+  "slot": "armor",
+  "name": "冰封火苗的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "刻印於上衣時，基本攻擊 30% 機率對目標造成12.5倍基準傷害的持續傷害：灼傷。 刻印於下著時，技能攻擊 30% 機率對目標造成12.5倍基準傷害的持續傷害：冰凍。(冷卻時間:10秒)",
+  "uniqueId": "u_冰封火苗的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1133665423",
+  "slot": "armor",
+  "name": "冰封的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "攻擊持有持續傷害：冰凍的敵人時，5秒後造成5.2倍基準傷害的追加傷害。(冷卻時間:5秒)",
+  "uniqueId": "u_冰封的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1006591660",
+  "slot": "armor",
+  "name": "冷酷勝負師的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "對持有持續傷害：中毒、創傷的敵人造成的傷害增加12%，對無防備的敵人造成的傷害增加5%。(盜賊系職業專用)",
+  "uniqueId": "u_冷酷勝負師的刻印",
+  "passiveStats": {
+   "dmgPct": 17
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1703485856",
+  "slot": "armor",
+  "name": "刀刃堡壘的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "強擊命中時，造成該技能威力 20% 的持續傷害：創傷。(戰士系職業專用)",
+  "uniqueId": "u_刀刃堡壘的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c808528104",
+  "slot": "armor",
+  "name": "初期的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "戰鬥開始時，30秒期間內攻擊力增加20%。",
+  "uniqueId": "u_初期的刻印",
+  "passiveStats": {
+   "atkPct": 20
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c113698705",
+  "slot": "armor",
+  "name": "劇痛的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "攻擊持有持續傷害：恐懼的敵人時，對敵人周圍 6m 內的敵人造成4倍基準傷害的持續傷害：恐懼。(冷卻時間:5秒)",
+  "uniqueId": "u_劇痛的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c244225605",
+  "slot": "armor",
+  "name": "原型：傭兵王的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 256
+  },
+  "desc": "自身周圍 5m 範圍內敵人數量越多，對敵人造成的傷害最多增加12%，受到傷害最多減少6%。",
+  "uniqueId": "u_原型：傭兵王的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c2084249593",
+  "slot": "armor",
+  "name": "原型：元素術士的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 256
+  },
+  "desc": "攻擊持有持續傷害：灼傷、冰凍、觸電的敵人時，9秒期間內攻擊力增加 3.5%。(冷卻時間:各10秒)",
+  "uniqueId": "u_原型：元素術士的刻印",
+  "passiveStats": {
+   "atkPct": 3.5
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c997924328",
+  "slot": "armor",
+  "name": "原型：冷酷勝負師的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 256
+  },
+  "desc": "對持有持續傷害：中毒、創傷的敵人造成的傷害增加12%，對無防備的敵人造成的傷害增加5%。(盜賊系職業專用)",
+  "uniqueId": "u_原型：冷酷勝負師的刻印",
+  "passiveStats": {
+   "dmgPct": 17
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1375600697",
+  "slot": "armor",
+  "name": "原型：刀刃堡壘的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 256
+  },
+  "desc": "強擊命中時，造成該技能威力 20% 的持續傷害：創傷。(戰士系職業專用)",
+  "uniqueId": "u_原型：刀刃堡壘的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c589767994",
+  "slot": "armor",
+  "name": "原型：寂靜之風的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 256
+  },
+  "desc": "周圍 3m 範圍內沒有敵人時，對敵人造成的傷害增加13%。(弓手系職業專用)",
+  "uniqueId": "u_原型：寂靜之風的刻印",
+  "passiveStats": {
+   "dmgPct": 13
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1985755016",
+  "slot": "armor",
+  "name": "原型：戰慄樂想的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 256
+  },
+  "desc": "組隊遊戲時攻擊力增加12%。(吟遊詩人系職業專用)",
+  "uniqueId": "u_原型：戰慄樂想的刻印",
+  "passiveStats": {
+   "atkPct": 12
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1843046730",
+  "slot": "armor",
+  "name": "原型：流浪騎士的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 256
+  },
+  "desc": "嘲諷敵人時，製造可吸收 5% 體力傷害的護盾，並對被嘲諷的敵人造成3.8倍基準傷害的持續傷害：恐懼和3.8倍基準傷害的持續傷害：創傷。",
+  "uniqueId": "u_原型：流浪騎士的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1827272719",
+  "slot": "armor",
+  "name": "原型：濃縮魔力的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 256
+  },
+  "desc": "持有資源低於50%時，攻擊力增加15%。(魔法師系職業專用)",
+  "uniqueId": "u_原型：濃縮魔力的刻印",
+  "passiveStats": {
+   "atkPct": 15
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c456591307",
+  "slot": "armor",
+  "name": "原型：火炬的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 256
+  },
+  "desc": "攻擊持有持續傷害：灼傷的敵人時，5秒期間暴擊機率增加10%。(冷卻時間:3秒)",
+  "uniqueId": "u_原型：火炬的刻印",
+  "passiveStats": {
+   "critRate": 10
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1238246670",
+  "slot": "armor",
+  "name": "原型：狙擊的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 256
+  },
+  "desc": "3秒期間若未移動，攻擊力增加15%。",
+  "uniqueId": "u_原型：狙擊的刻印",
+  "passiveStats": {
+   "atkPct": 15
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c225817383",
+  "slot": "armor",
+  "name": "原型：碎冰的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 256
+  },
+  "desc": "攻擊持有持續傷害：冰凍的敵人時，5秒期間追加攻擊機率增加10%。(冷卻時間:3秒)",
+  "uniqueId": "u_原型：碎冰的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1618410072",
+  "slot": "armor",
+  "name": "原型：神聖修養的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 256
+  },
+  "desc": "使用輔助技能時，10秒期間攻擊力和對隊友的治療量各增加4%，該效果最多可疊加3次。(治癒師系職業專用)",
+  "uniqueId": "u_原型：神聖修養的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c248399562",
+  "slot": "armor",
+  "name": "原型：穩定的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 256
+  },
+  "desc": "體力在75%以上時，攻擊力增加11%。",
+  "uniqueId": "u_原型：穩定的刻印",
+  "passiveStats": {
+   "atkPct": 11
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c413790082",
+  "slot": "armor",
+  "name": "原型：超自然的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 256
+  },
+  "desc": "使用技能或基本攻擊時，55%機率5秒期間施法及蓄力速度增加25%。",
+  "uniqueId": "u_原型：超自然的刻印",
+  "passiveStats": {
+   "castSpd": 25
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1315894129",
+  "slot": "armor",
+  "name": "原型：陰影逼近的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 256
+  },
+  "desc": "連擊命中時，對目標造成0.55倍基準傷害的持續傷害：絕望，10秒期間對敵人造成的傷害增加3%。該效果最多可疊加3次。(冷卻時間:0.5秒)",
+  "uniqueId": "u_原型：陰影逼近的刻印",
+  "passiveStats": {
+   "dmgPct": 3
+  },
+  "awakenedStats": {},
+  "stackable": true,
+  "maxLayers": 3
+ },
+ {
+  "id": "c1614004718",
+  "slot": "armor",
+  "name": "原型：陰險一擊的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 256
+  },
+  "desc": "迎擊攻擊命中時，4秒期間內攻擊力增加24%。",
+  "uniqueId": "u_原型：陰險一擊的刻印",
+  "passiveStats": {
+   "atkPct": 24
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c401342750",
+  "slot": "armor",
+  "name": "原型：領悟的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 256
+  },
+  "desc": "職業等級達到40以上時攻擊力增加6%，職業等級達到65以上時額外增加4%。",
+  "uniqueId": "u_原型：領悟的刻印",
+  "passiveStats": {
+   "atkPct": 6
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1645370046",
+  "slot": "armor",
+  "name": "反作用的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "受到傷害時，50% 機率對周圍 4m 半徑內所有敵人造成1.6倍基準傷害傷害的衝擊波。(冷卻時間:0.5秒)",
+  "uniqueId": "u_反作用的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c244910465",
+  "slot": "armor",
+  "name": "吸血的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "攻擊持有持續傷害：創傷的敵人時，8秒期間內攻擊力增加15%。(冷卻時間:12秒)",
+  "uniqueId": "u_吸血的刻印",
+  "passiveStats": {
+   "atkPct": 15
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1472153452",
+  "slot": "armor",
+  "name": "寂靜之風的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "周圍 3m 範圍內沒有敵人時，對敵人造成的傷害增加13%。(弓手系職業專用)",
+  "uniqueId": "u_寂靜之風的刻印",
+  "passiveStats": {
+   "dmgPct": 13
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1859841921",
+  "slot": "armor",
+  "name": "岩石巨人的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "強擊命中時，攻擊力增加3%，該效果最多可疊加3次。達到3 層時，消耗所有層數，5秒期間內攻擊力增加20%。",
+  "uniqueId": "u_岩石巨人的刻印",
+  "passiveStats": {
+   "atkPct": 23
+  },
+  "awakenedStats": {},
+  "stackable": true,
+  "maxLayers": 3
+ },
+ {
+  "id": "c64251305",
+  "slot": "armor",
+  "name": "巨人之臂的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "攻擊命中時，對目標及周圍 2.5m 內的敵人造成10881的傷害，並賦予弱化效果:護甲破壞，在10秒內受到傷害增加10%，同時賦予破碎護甲。當破碎護甲效果結束時，若敵人身上有弱化效果:束縛之刃，則造成3662的傷害。護甲破壞效果不可重複疊加。(冷卻時間:10秒)",
+  "uniqueId": "u_巨人之臂的刻印",
+  "passiveStats": {
+   "dmgPct": 10
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c908016169",
+  "slot": "armor",
+  "name": "平原流浪者的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "使用移動技能時，10秒期間對敵人造成的傷害增加12%，移動速度增加30%。",
+  "uniqueId": "u_平原流浪者的刻印",
+  "passiveStats": {
+   "dmgPct": 12
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c685384568",
+  "slot": "armor",
+  "name": "戰慄樂想的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "組隊遊戲時攻擊力增加12%。(吟遊詩人系職業專用)",
+  "uniqueId": "u_戰慄樂想的刻印",
+  "passiveStats": {
+   "atkPct": 12
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c654490789",
+  "slot": "armor",
+  "name": "暴風雲的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "戰鬥中，每15秒對周圍半徑 8m 範圍內最多6名敵人降下雷擊，造成16.1倍基準傷害的傷害，並對各自周圍小範圍內的敵人造成2倍基準傷害的傷害。",
+  "uniqueId": "u_暴風雲的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1069718840",
+  "slot": "armor",
+  "name": "極夜的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "攻擊持有持續傷害：審判的敵人時，額外造成3.1倍基準傷害的持續傷害：絕望。(冷卻時間:3秒)",
+  "uniqueId": "u_極夜的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c944369064",
+  "slot": "armor",
+  "name": "毀滅烙印的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "攻擊命中時，賦予目標弱化效果：毀滅烙印，每1秒造成0.9倍基準傷害的闇影傷害，持續8秒。毀滅烙印只能賦予給單一目標。每當毀滅烙印結束時，下一個毀滅烙印的傷害量增加 10%，該效果最多可疊加10次。持有共鳴水晶的刻印時，將獲得初始5層疊加。",
+  "uniqueId": "u_毀滅烙印的刻印",
+  "passiveStats": {
+   "dmgPct": 10
+  },
+  "awakenedStats": {},
+  "stackable": true,
+  "maxLayers": 10
+ },
+ {
+  "id": "c706611612",
+  "slot": "armor",
+  "name": "毒瘴的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "攻擊命中時，在目標位置製造持續4秒的毒霧。毒霧每秒對 3m 範圍內的敵人造成1倍基準傷害的持續傷害：中毒。(冷卻時間:4秒)",
+  "uniqueId": "u_毒瘴的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1858702776",
+  "slot": "armor",
+  "name": "永久凍土的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "戰鬥中，每秒對周圍 4m 半徑內的敵人造成1.2倍基準傷害的持續傷害：冰凍。",
+  "uniqueId": "u_永久凍土的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1924191797",
+  "slot": "armor",
+  "name": "流浪騎士的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "嘲諷敵人時，製造可吸收 5% 體力傷害的護盾，並對被嘲諷的敵人造成3.8倍基準傷害的持續傷害：恐懼和3.8倍基準傷害的持續傷害：創傷。",
+  "uniqueId": "u_流浪騎士的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1209374809",
+  "slot": "armor",
+  "name": "濃縮魔力的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "持有資源低於50%時，攻擊力增加15%。(魔法師系職業專用)",
+  "uniqueId": "u_濃縮魔力的刻印",
+  "passiveStats": {
+   "atkPct": 15
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c2088113403",
+  "slot": "armor",
+  "name": "火炬的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "攻擊持有持續傷害：灼傷的敵人時，5秒期間暴擊機率增加10%。(冷卻時間:3秒)",
+  "uniqueId": "u_火炬的刻印",
+  "passiveStats": {
+   "critRate": 10
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1002707261",
+  "slot": "armor",
+  "name": "無盡活力的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "追加攻擊命中時，恢復自身 1.3% 體力。(冷卻時間：0.5秒)",
+  "uniqueId": "u_無盡活力的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c950735392",
+  "slot": "armor",
+  "name": "燃燒之心的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "戰鬥中，每5秒對敵人造成的傷害增加1.2%，受到傷害增加0.4%。 該效果最多可疊加10次，持有傾盆烈焰的刻印時，受到傷害增加效果將轉換為受到傷害減少效果。",
+  "uniqueId": "u_燃燒之心的刻印",
+  "passiveStats": {
+   "dmgPct": 1.6
+  },
+  "awakenedStats": {},
+  "stackable": true,
+  "maxLayers": 10
+ },
+ {
+  "id": "c1407202498",
+  "slot": "armor",
+  "name": "狙擊的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "3秒期間若未移動，攻擊力增加15%。",
+  "uniqueId": "u_狙擊的刻印",
+  "passiveStats": {
+   "atkPct": 15
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c979068327",
+  "slot": "armor",
+  "name": "猛烈驟雨的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "使用絕招時，15秒期間對敵人造成的傷害增加30%。",
+  "uniqueId": "u_猛烈驟雨的刻印",
+  "passiveStats": {
+   "dmgPct": 30
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c220033781",
+  "slot": "armor",
+  "name": "生命的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "受到敵人傷害時，10秒內防禦力增加0.5%，並總共恢復0.4%體力。該效果最多可疊加10次。",
+  "uniqueId": "u_生命的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c293599285",
+  "slot": "armor",
+  "name": "生存本能的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "被敵人攻擊破防時，6秒期間受到傷害減少30%。",
+  "uniqueId": "u_生存本能的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1455711123",
+  "slot": "armor",
+  "name": "碎冰的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "攻擊持有持續傷害：冰凍的敵人時，5秒期間追加攻擊機率增加10%。(冷卻時間:3秒)",
+  "uniqueId": "u_碎冰的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c539090678",
+  "slot": "armor",
+  "name": "神聖修養的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "使用輔助技能時，10秒期間攻擊力和對隊友的治療量各增加4%，該效果最多可疊加3次。(治癒師系職業專用)",
+  "uniqueId": "u_神聖修養的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1175553783",
+  "slot": "armor",
+  "name": "祭品的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "攻擊持有持續傷害：審判的敵人時，恢復0.018體力。(冷卻時間:5秒)",
+  "uniqueId": "u_祭品的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c788496704",
+  "slot": "armor",
+  "name": "穩定的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "體力在75%以上時，攻擊力增加11%。",
+  "uniqueId": "u_穩定的刻印",
+  "passiveStats": {
+   "atkPct": 11
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1227968034",
+  "slot": "armor",
+  "name": "紅色盟約的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "攻擊命中時，在自身位置製造持續10秒的魔力符文。站在符文上時攻擊力增加18%。(冷卻時間:15秒)",
+  "uniqueId": "u_紅色盟約的刻印",
+  "passiveStats": {
+   "atkPct": 18
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c952888480",
+  "slot": "armor",
+  "name": "衰弱的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "攻擊持有持續傷害：中毒的敵人時，造成5.2倍基準傷害的追加傷害。(冷卻時間:5秒)",
+  "uniqueId": "u_衰弱的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c2080704043",
+  "slot": "armor",
+  "name": "要塞的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "體力在75%以上時，受到敵人的傷害減少10%。",
+  "uniqueId": "u_要塞的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1678890003",
+  "slot": "armor",
+  "name": "超自然的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "使用技能或基本攻擊時，55%機率5秒期間施法及蓄力速度增加25%。",
+  "uniqueId": "u_超自然的刻印",
+  "passiveStats": {
+   "castSpd": 25
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1030679825",
+  "slot": "armor",
+  "name": "連勝的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "終結攻擊命中時，下次攻擊對目標周圍 3m 範圍內的敵人造成傷害量 30% 的持續傷害：創傷。(冷卻時間:1秒)",
+  "uniqueId": "u_連勝的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c291688575",
+  "slot": "armor",
+  "name": "過載的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "使用絕招時，10秒期間每秒對周圍敵人造成4.8倍基準傷害的持續傷害：觸電。",
+  "uniqueId": "u_過載的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1281874320",
+  "slot": "armor",
+  "name": "銀色尖塔的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "恢復隊友體力時，15秒期間對敵人造成的傷害增加5%。該效果最多可疊加3次。(冷卻時間:5秒)",
+  "uniqueId": "u_銀色尖塔的刻印",
+  "passiveStats": {
+   "dmgPct": 5
+  },
+  "awakenedStats": {},
+  "stackable": true,
+  "maxLayers": 3
+ },
+ {
+  "id": "c800863866",
+  "slot": "armor",
+  "name": "防護的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "受到的持續傷害減少20%。",
+  "uniqueId": "u_防護的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1726845078",
+  "slot": "armor",
+  "name": "陰影逼近的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "連擊命中時，對目標造成0.55倍基準傷害的持續傷害：絕望，10秒期間對敵人造成的傷害增加3%。該效果最多可疊加3次。(冷卻時間:0.5秒)",
+  "uniqueId": "u_陰影逼近的刻印",
+  "passiveStats": {
+   "dmgPct": 3
+  },
+  "awakenedStats": {},
+  "stackable": true,
+  "maxLayers": 3
+ },
+ {
+  "id": "c1489689432",
+  "slot": "armor",
+  "name": "陰險一擊的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "迎擊攻擊命中時，4秒期間內攻擊力增加24%。",
+  "uniqueId": "u_陰險一擊的刻印",
+  "passiveStats": {
+   "atkPct": 24
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1583381850",
+  "slot": "armor",
+  "name": "領悟的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "職業等級達到40以上時攻擊力增加6%，職業等級達到65以上時額外增加4%。",
+  "uniqueId": "u_領悟的刻印",
+  "passiveStats": {
+   "atkPct": 6
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1706670479",
+  "slot": "armor",
+  "name": "風暴的刻印+",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "命中無防備狀態的敵人時，5秒期間技能施放速度和攻擊速度增加40%。",
+  "uniqueId": "u_風暴的刻印",
+  "passiveStats": {
+   "atkSpd": 40
+  },
+  "awakenedStats": {}
+ },
+ {
+  "id": "c745484069",
+  "slot": "armor",
+  "name": "飢渴之刃的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "攻擊時對前方敵人造成3.8倍基準傷害的傷害及3.5倍基準傷害的持續傷害：創傷，並賦予弱化效果：束縛之刃，使移動速度降低30%。 對持有弱化效果：破碎護甲的目標造成兩倍的直接傷害。 (冷卻時間:8秒)",
+  "uniqueId": "u_飢渴之刃的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c800390392",
+  "slot": "armor",
+  "name": "魔力激流的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "每次使用技能時，5秒期間內攻擊力增加 3.5%，該效果最多可疊加4次。",
+  "uniqueId": "u_魔力激流的刻印",
+  "passiveStats": {
+   "atkPct": 3.5
+  },
+  "awakenedStats": {},
+  "stackable": true,
+  "maxLayers": 4
+ },
+ {
+  "id": "c1030647912",
+  "slot": "armor",
+  "name": "黑色火焰的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "交叉迎擊命中時，對 3m 範圍內的敵人造成6.8倍基準傷害的持續傷害：灼傷。迎擊攻擊時，對目標造成8.7倍基準傷害的持續傷害：恐懼。(冷卻時間:各3秒)",
+  "uniqueId": "u_黑色火焰的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1863311371",
+  "slot": "armor",
+  "name": "黑色誓約的刻印",
+  "tier": "S0 ★6 傳說",
+  "jobs": [
+   "ALL"
+  ],
+  "baseStats": {
+   "defFlat": 236
+  },
+  "desc": "攻擊命中時，在自身位置製造持續10秒的保護符文。站在符文上時受到傷害減少18%。(冷卻時間:15秒)",
+  "uniqueId": "u_黑色誓約的刻印",
+  "passiveStats": {},
+  "awakenedStats": {}
+ },
+ {
+  "id": "c1037617961",
+  "slot": "accessory",
+  "name": "一閃的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "劍術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更劍術士的看破技能。 使用看破時，不再受對手行動影響，立即攻擊對手。 此外，進入集中狀態時，看破的冷卻時間立即重置。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_一閃的刻印",
+  "passiveStats": {},
+  "skillChange": "劍術士主動技能：5"
+ },
+ {
+  "id": "c502292983",
+  "slot": "accessory",
+  "name": "二重奏的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "樂師"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更樂師的技巧：漸強技能。 冷卻時間小幅增加，但最大疊層數增加 1。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_二重奏的刻印",
+  "passiveStats": {},
+  "skillChange": "樂師主動技能：4"
+ },
+ {
+  "id": "c488501035",
+  "slot": "accessory",
+  "name": "來臨的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "舞者"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更舞者的前進步技能。 根據前進步移動的距離按比例減少冷卻時間。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_來臨的刻印",
+  "passiveStats": {},
+  "skillChange": "舞者主動技能：3"
+ },
+ {
+  "id": "c383874469",
+  "slot": "accessory",
+  "name": "兇星的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "樂師"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "將樂師的演奏：星之奏鳴曲技能替換為演奏：混沌夜曲。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_兇星的刻印",
+  "passiveStats": {},
+  "skillChange": "樂師主動技能：3"
+ },
+ {
+  "id": "c1831861423",
+  "slot": "accessory",
+  "name": "光暈的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "治癒師"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更治癒師的召喚輝光技能。 在治癒師和以生命連結連結的目標位置召喚支援戰鬥的光之結晶，持續一定時間。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_光暈的刻印",
+  "passiveStats": {},
+  "skillChange": "治癒師主動技能：5"
+ },
+ {
+  "id": "c763161079",
+  "slot": "accessory",
+  "name": "光束的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "祭司"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "將祭司的聖矛技能替換為穿刺之光。 發射小型光之矛，貫穿直線路徑上的所有敵人。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_光束的刻印",
+  "passiveStats": {},
+  "skillChange": "祭司主動技能：5"
+ },
+ {
+  "id": "c1352170657",
+  "slot": "accessory",
+  "name": "光輝的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "修道士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更修道士的化身技能。 冷卻時間與持續時間大幅減少，化身啟動時，修道士身上會迸發強烈的光芒，對周圍所有敵人造成傷害。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_光輝的刻印",
+  "passiveStats": {},
+  "skillChange": "修道士主動技能：5"
+ },
+ {
+  "id": "c1795440955",
+  "slot": "accessory",
+  "name": "光輪的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "治癒師"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更治癒師的防護技能。 使用技能時，將擴散圓形波動，對周圍廣大範圍的對象造成傷害或進行恢復，並賦予護盾與弱化效果：衰弱。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_光輪的刻印",
+  "passiveStats": {},
+  "skillChange": "治癒師主動技能：4"
+ },
+ {
+  "id": "c1173637752",
+  "slot": "accessory",
+  "name": "內傷的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "長弓兵"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更長弓兵的破殼者技能。 技能攻擊時追加造成持續傷害：創傷的弱化效果：內傷效果。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_內傷的刻印",
+  "passiveStats": {},
+  "skillChange": "長弓兵主動技能：1"
+ },
+ {
+  "id": "c490979334",
+  "slot": "accessory",
+  "name": "共鳴的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "樂師"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更樂師的演奏：琶音技能。 弱化效果：迷惑的持續傷害最多可疊加8次。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_共鳴的刻印",
+  "passiveStats": {},
+  "skillChange": "樂師主動技能：1"
+ },
+ {
+  "id": "c1051104091",
+  "slot": "accessory",
+  "name": "冬的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "冰霜術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更冰霜術士的冰封領域技能。 在一定時間內每秒傷害量增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_冬的刻印",
+  "passiveStats": {},
+  "skillChange": "冰霜術士主動技能：4"
+ },
+ {
+  "id": "c202523040",
+  "slot": "accessory",
+  "name": "冰劍的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "冰霜術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更冰霜術士的水晶之刃技能。 每生成一定量的霜氣就獲得霜劍，霜劍累積到一定數量以上時強化為水晶之劍。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_冰劍的刻印",
+  "passiveStats": {},
+  "skillChange": "冰霜術士主動技能：1"
+ },
+ {
+  "id": "c922353660",
+  "slot": "accessory",
+  "name": "冰川的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "冰霜術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更冰霜術士的冰封領域技能。 對受冰封領域影響的目標，命中冰霜術士的技能達到一定次數，或施加持續傷害：冰凍時，造成追加傷害並使其冰凍。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_冰川的刻印",
+  "passiveStats": {},
+  "skillChange": "冰霜術士主動技能：4"
+ },
+ {
+  "id": "c1825867379",
+  "slot": "accessory",
+  "name": "冰柱的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "冰霜術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更冰霜術士的冰棘技能。 體力降至一定以下時，自動發動冰棘且不消耗資源和冷卻時間。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_冰柱的刻印",
+  "passiveStats": {},
+  "skillChange": "冰霜術士主動技能：3"
+ },
+ {
+  "id": "c1090598714",
+  "slot": "accessory",
+  "name": "前進的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "格鬥家"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "對格鬥家的推進踢技能進行變化。 變更為突進技能，最後的連段技能、連段技能傷害量增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%",
+  "uniqueId": "u_前進的刻印",
+  "passiveStats": {},
+  "skillChange": "格鬥家主動技能：2"
+ },
+ {
+  "id": "c431767509",
+  "slot": "accessory",
+  "name": "力場的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "電擊術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更電擊術士的電磁風暴技能。 發動魔力爆發攻擊時，電磁風暴消失之處會短暫生成一個造成傷害並吸引敵人的力場。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_力場的刻印",
+  "passiveStats": {},
+  "skillChange": "電擊術士主動技能：2"
+ },
+ {
+  "id": "c1689435843",
+  "slot": "accessory",
+  "name": "勇氣的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "騎士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更騎士的振奮士氣技能。 使用振奮士氣技能時，下一次基本攻擊強化為盾牌打擊。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_勇氣的刻印",
+  "passiveStats": {},
+  "skillChange": "騎士主動技能：5"
+ },
+ {
+  "id": "c45931139",
+  "slot": "accessory",
+  "name": "包覆的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "治癒師"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更治癒師的防護技能。 短暫時間內受到傷害額外減少。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_包覆的刻印",
+  "passiveStats": {},
+  "skillChange": "治癒師主動技能：4"
+ },
+ {
+  "id": "c1518948523",
+  "slot": "accessory",
+  "name": "北風的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "冰霜術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更冰霜術士的冰川裂刃技能。 冰川裂刃的技能施放速度和可使用次數增加，冷卻時間減少。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_北風的刻印",
+  "passiveStats": {},
+  "skillChange": "冰霜術士主動技能：2"
+ },
+ {
+  "id": "c578715843",
+  "slot": "accessory",
+  "name": "千針的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "雙刀客"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "將雙刀客的分裂斬、分裂下劈技能替換為千針。 快速連續攻擊前方敵人造成範圍傷害，施放期間，千針的傷害量逐漸增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_千針的刻印",
+  "passiveStats": {},
+  "skillChange": "雙刀客主動技能：1"
+ },
+ {
+  "id": "c1854275263",
+  "slot": "accessory",
+  "name": "博愛的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "樂師"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更樂師的演奏：小夜曲技能。 魅惑前方所有敵人。以漸強強化時威力大幅增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_博愛的刻印",
+  "passiveStats": {},
+  "skillChange": "樂師主動技能：2"
+ },
+ {
+  "id": "c1606995507",
+  "slot": "accessory",
+  "name": "即興的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "吟遊詩人"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更吟遊詩人的吟遊詩歌技能。 沒有想起的樂想時，以不協調的變奏演奏對周圍所有敵人造成強力傷害。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_即興的刻印",
+  "passiveStats": {},
+  "skillChange": "吟遊詩人主動技能：4"
+ },
+ {
+  "id": "c51786028",
+  "slot": "accessory",
+  "name": "反擊的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "大劍戰士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更大劍戰士的上升重擊技能。 可以進行技能蓄力造成更大傷害。 蓄力中若受到傷害，蓄力階段會立刻達到最大。若受到破防傷害，則以更強的破防傷害反擊。 此外，獲得雙倍的強化效果：不屈。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_反擊的刻印",
+  "passiveStats": {},
+  "skillChange": "大劍戰士主動技能：2"
+ },
+ {
+  "id": "c357495512",
+  "slot": "accessory",
+  "name": "反轉的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "弩手"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更弩手的滑步技能。 向前滑行並一次裝填2個強化弩箭彈匣。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_反轉的刻印",
+  "passiveStats": {},
+  "skillChange": "弩手主動技能：3"
+ },
+ {
+  "id": "c841737447",
+  "slot": "accessory",
+  "name": "咆哮的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "戰士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更戰士的戰場怒吼技能。 鬥志達到最高峰時，賦予我方的傷害增加效果會強化，並引發極為強力的衝擊波擊倒周圍所有敵人。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_咆哮的刻印",
+  "passiveStats": {},
+  "skillChange": "戰士主動技能：5"
+ },
+ {
+  "id": "c1569276634",
+  "slot": "accessory",
+  "name": "和弦的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "吟遊詩人"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更吟遊詩人的三連音技能。 根據想起的樂想演奏三首曲子之一來獲得額外效果。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_和弦的刻印",
+  "passiveStats": {},
+  "skillChange": "吟遊詩人主動技能：3"
+ },
+ {
+  "id": "c1077201325",
+  "slot": "accessory",
+  "name": "喚起的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "電擊術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更電擊術士的過載技能。 引導過載期間，將獲得過載效果疊加，每次使用技能時將失去一層疊加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_喚起的刻印",
+  "passiveStats": {},
+  "skillChange": "電擊術士主動技能：5"
+ },
+ {
+  "id": "c812005035",
+  "slot": "accessory",
+  "name": "喝采的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "舞者"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更舞者的即興演出技能。 對一定範圍內的隊友賦予技能攻擊時的追加攻擊效果。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_喝采的刻印",
+  "passiveStats": {},
+  "skillChange": "舞者主動技能：5"
+ },
+ {
+  "id": "c1056350835",
+  "slot": "accessory",
+  "name": "嘲弄的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "吟遊詩人"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更吟遊詩人的旋律衝擊技能。 使用旋律衝擊時，可以使用一次進行勝利演奏的凱旋表演技能。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_嘲弄的刻印",
+  "passiveStats": {},
+  "skillChange": "吟遊詩人主動技能：2"
+ },
+ {
+  "id": "c1277512205",
+  "slot": "accessory",
+  "name": "噴發的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "火焰術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更火焰術士的閃燃技能。 技能啟動期間，每消耗30點熱氣，技能持續時間增加1秒。 持續時間增加時會額外釋放火焰波動，且追加火焰波動不受持續時間增加量影響，只會發生1次。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_噴發的刻印",
+  "passiveStats": {},
+  "skillChange": "火焰術士主動技能：4"
+ },
+ {
+  "id": "c1190602255",
+  "slot": "accessory",
+  "name": "因果的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "修道士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更修道士的奔襲技能。 啟動的真言越多，連擊次數越多。 此外，奔襲會改為也視為基本攻擊，並受到攻擊速度影響。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_因果的刻印",
+  "passiveStats": {},
+  "skillChange": "修道士主動技能：1"
+ },
+ {
+  "id": "c840299686",
+  "slot": "accessory",
+  "name": "地獄的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "暗黑術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "將暗黑術士的扭曲的聖域技能替換為扭曲的誓約。 對敵人刻下不祥紋章，造成強力的持續傷害。施放時暗黑術士被侵蝕至極限，依此時生成的侵蝕值成正比增加威力。 攻擊被刻上紋章的敵人時，持續傷害量會逐漸增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_地獄的刻印",
+  "passiveStats": {},
+  "skillChange": "暗黑術士主動技能：4"
+ },
+ {
+  "id": "c1466429724",
+  "slot": "accessory",
+  "name": "基本的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "雙刀客"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更雙刀客的旋轉突襲、螺旋突襲技能。 移動效果消失，旋轉突襲、螺旋突襲傷害判定視為基本攻擊。 旋轉突襲冷卻時間增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_基本的刻印",
+  "passiveStats": {},
+  "skillChange": "雙刀客主動技能：3"
+ },
+ {
+  "id": "c1968917985",
+  "slot": "accessory",
+  "name": "報應的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "修道士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更修道士的霹靂擊技能。 同時啟動力量、光、淨化真言時，可在10秒內使用一次霹靂掌。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_報應的刻印",
+  "passiveStats": {},
+  "skillChange": "修道士主動技能：2"
+ },
+ {
+  "id": "c457095560",
+  "slot": "accessory",
+  "name": "增幅的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "魔法師"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更魔法師的魔力風暴技能。 元素和諧在一定時間內發動，元素持續傷害量增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_增幅的刻印",
+  "passiveStats": {},
+  "skillChange": "魔法師主動技能：5"
+ },
+ {
+  "id": "c808080027",
+  "slot": "accessory",
+  "name": "墮落的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "暗黑術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更暗黑術士的扭曲的聖域技能。 引導結束時，聖域將依引導時間成正比，額外維持一段時間。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_墮落的刻印",
+  "passiveStats": {},
+  "skillChange": "暗黑術士主動技能：4"
+ },
+ {
+  "id": "c1721849693",
+  "slot": "accessory",
+  "name": "壓抑的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "治癒師"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更治癒師的幻痛技能。 凝聚生命力的魔力球體在敵人和隊友之間移動，引發多次爆炸。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_壓抑的刻印",
+  "passiveStats": {},
+  "skillChange": "治癒師主動技能：2"
+ },
+ {
+  "id": "c1743228767",
+  "slot": "accessory",
+  "name": "壓迫的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "劍術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更劍術士的鞘擊技能。 鞘擊或秘劍：鞘擊技能的攻擊強化為影響敵人周圍的範圍傷害。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_壓迫的刻印",
+  "passiveStats": {},
+  "skillChange": "劍術士主動技能：2"
+ },
+ {
+  "id": "c1146327508",
+  "slot": "accessory",
+  "name": "奉獻的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "騎士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更騎士的破碎技能。 使用強化的破碎技能時，在地面設置紋章，持續治癒自己與隊友。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_奉獻的刻印",
+  "passiveStats": {},
+  "skillChange": "騎士主動技能：2"
+ },
+ {
+  "id": "c678319181",
+  "slot": "accessory",
+  "name": "審判的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "祭司"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更祭司的凱爾特十字技能。 以巨大符號痛擊敵人，對目標周圍狹小範圍的敵人造成傷害，並使隊友恢復。 對被破防的敵人造成追加傷害。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_審判的刻印",
+  "passiveStats": {},
+  "skillChange": "祭司主動技能：3"
+ },
+ {
+  "id": "c426903980",
+  "slot": "accessory",
+  "name": "封鎖的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "大劍戰士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更大劍戰士的跺腳和肩撞技能。 無論姿勢如何都能使用肩撞。施放肩撞時，提高戰鬥節奏；突進期間防禦力增加，不會倒地並產生護盾。 此外，肩撞技能冷卻時間減少。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_封鎖的刻印",
+  "passiveStats": {},
+  "skillChange": "大劍戰士主動技能：3"
+ },
+ {
+  "id": "c1125085371",
+  "slot": "accessory",
+  "name": "導管的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "電擊術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "將電擊術士的分岔閃電技能替換為閃電導管。 對單一目標造成傷害並施加弱化效果：閃電導管。 攻擊被施加閃電導管的敵人時，造成額外範圍傷害並少量恢復魔力。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_導管的刻印",
+  "passiveStats": {},
+  "skillChange": "電擊術士主動技能：3"
+ },
+ {
+  "id": "c1225747075",
+  "slot": "accessory",
+  "name": "山崩的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "魔法師"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更魔法師的念動力技能。 將大量岩石碎片連續射向目標造成傷害，並在一定時間內提高對敵人造成的元素傷害。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_山崩的刻印",
+  "passiveStats": {},
+  "skillChange": "魔法師主動技能：4"
+ },
+ {
+  "id": "c541698668",
+  "slot": "accessory",
+  "name": "岩石的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "魔法師"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更魔法師的念動力技能。 生成的岩石環繞身體並向目標飛去造成範圍傷害。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_岩石的刻印",
+  "passiveStats": {},
+  "skillChange": "魔法師主動技能：4"
+ },
+ {
+  "id": "c1050656642",
+  "slot": "accessory",
+  "name": "崩壞的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "戰士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更戰士的劍刃重擊技能。 攻擊範圍縮小但威力大幅增加，對體力低於一定值的敵人使用時，獲得強化效果：壓制，短暫提升對敵人造成的最終傷害量。 鬥志達到最高峰時傷害量增加，目標體力越低獲得的鬥志越多。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_崩壞的刻印",
+  "passiveStats": {},
+  "skillChange": "戰士主動技能：2"
+ },
+ {
+  "id": "c183400000",
+  "slot": "accessory",
+  "name": "崩落的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "長弓兵"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更長弓兵的震盪射擊技能。 技能傷害量增加，以迎擊命中時，使目標進入破防狀態。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_崩落的刻印",
+  "passiveStats": {},
+  "skillChange": "長弓兵主動技能：4"
+ },
+ {
+  "id": "c1735168882",
+  "slot": "accessory",
+  "name": "席捲的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "弓手"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更弓手的強力射擊技能。 將風生成至最大值，並在短時間內增加對敵人造成的傷害。 冷卻時間增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_席捲的刻印",
+  "passiveStats": {},
+  "skillChange": "弓手主動技能：2"
+ },
+ {
+  "id": "c1959158878",
+  "slot": "accessory",
+  "name": "帷幕的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "電擊術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更電擊術士的電漿披風技能。 效果持續期間，技能追擊機率與要害迴避機率增加，要害迴避時會釋放閃電波，對周圍敵人造成傷害。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_帷幕的刻印",
+  "passiveStats": {},
+  "skillChange": "電擊術士主動技能：4"
+ },
+ {
+  "id": "c1194519592",
+  "slot": "accessory",
+  "name": "干擾的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "弩手"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更弩手的滑步技能。 向前方廣範圍發射擴散弩箭，對多數敵人造成更大傷害。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_干擾的刻印",
+  "passiveStats": {},
+  "skillChange": "弩手主動技能：3"
+ },
+ {
+  "id": "c1124322942",
+  "slot": "accessory",
+  "name": "平靜的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "劍術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更劍術士的秘劍技能。 使用秘劍時，消耗集中，使自己造成的傷害在一定時間內增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_平靜的刻印",
+  "passiveStats": {},
+  "skillChange": "劍術士主動技能：4"
+ },
+ {
+  "id": "c1181552176",
+  "slot": "accessory",
+  "name": "弱點的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "格鬥家"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "對格鬥家的蓄力拳技能進行變化。 蓄力動作消失，迎擊時留下弱化效果：弱點暴露。 對被賦予弱點暴露的敵人造成的下一次1回連段技能會無視部分防禦力並增加暴擊率。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%",
+  "uniqueId": "u_弱點的刻印",
+  "passiveStats": {},
+  "skillChange": "格鬥家主動技能：1"
+ },
+ {
+  "id": "c970975743",
+  "slot": "accessory",
+  "name": "強化的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "雙刀客"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更雙刀客的怒號疾風、狂嘯風暴技能。 使用強化技能時，怒號疾風、狂嘯風暴技能傷害量增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_強化的刻印",
+  "passiveStats": {},
+  "skillChange": "雙刀客主動技能：4"
+ },
+ {
+  "id": "c19632862",
+  "slot": "accessory",
+  "name": "強擊的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "格鬥家"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更格鬥家的空翻踢技能。 連續技動作取消，空翻踢以迎擊命中時，冷卻時間減少。 超越刻印時，對敵人造成的最終傷害量每階段增加 1.5％。",
+  "uniqueId": "u_強擊的刻印",
+  "passiveStats": {},
+  "skillChange": "格鬥家主動技能：5"
+ },
+ {
+  "id": "c1496493921",
+  "slot": "accessory",
+  "name": "彈力的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "大劍戰士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更大劍戰士的劈斬技能。 可以進行技能蓄力造成更大傷害。 使用劈斬時，根據蓄力階段獲得彈力效果。 使用劈斬以外的蓄力技能時，消耗彈力效果來增加蓄力階段。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_彈力的刻印",
+  "passiveStats": {},
+  "skillChange": "大劍戰士主動技能：4"
+ },
+ {
+  "id": "c1918107392",
+  "slot": "accessory",
+  "name": "忘我的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "吟遊詩人"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更吟遊詩人的吟遊詩歌技能。 使用戰鬥交響曲或想起樂想時，有低機率獲得終極樂想。 獲得終極樂想時，可演奏一次傳說的舞曲。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_忘我的刻印",
+  "passiveStats": {},
+  "skillChange": "吟遊詩人主動技能：4"
+ },
+ {
+  "id": "c965187084",
+  "slot": "accessory",
+  "name": "急襲的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "吟遊詩人"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更吟遊詩人的弦音射擊技能。 使用弦音射擊時，短時間內技能施放速度增加；接續演奏技能使用時，弦音射擊的冷卻時間會依狂熱效果階段額外減少。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_急襲的刻印",
+  "passiveStats": {},
+  "skillChange": "吟遊詩人主動技能：1"
+ },
+ {
+  "id": "c118942905",
+  "slot": "accessory",
+  "name": "悸動的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "治癒師"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更治癒師的生命脈動技能。 冷卻時間減少，且即使對未處於破防狀態的敵人，也會始終造成增加後的傷害。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_悸動的刻印",
+  "passiveStats": {},
+  "skillChange": "治癒師主動技能：3"
+ },
+ {
+  "id": "c1367715945",
+  "slot": "accessory",
+  "name": "憤怒的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "大劍戰士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更大劍戰士的跺腳和肩撞技能。 使用肩撞時，戰鬥節奏上升。 跺腳的話會追加破防傷害。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_憤怒的刻印",
+  "passiveStats": {},
+  "skillChange": "大劍戰士主動技能：3"
+ },
+ {
+  "id": "c1324380278",
+  "slot": "accessory",
+  "name": "截斷的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "大劍戰士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更大劍戰士的迴旋斬技能。 技能的冷卻時間與傷害量增加，且最大疊層數增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_截斷的刻印",
+  "passiveStats": {},
+  "skillChange": "大劍戰士主動技能：1"
+ },
+ {
+  "id": "c245277924",
+  "slot": "accessory",
+  "name": "投擲的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "盜賊"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更盜賊的投擲炸彈技能。 盜賊技能造成暴擊時，投擲炸彈的冷卻時間減少。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_投擲的刻印",
+  "passiveStats": {},
+  "skillChange": "盜賊主動技能：1"
+ },
+ {
+  "id": "c906789818",
+  "slot": "accessory",
+  "name": "擊破的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "格鬥家"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更格鬥家的爆裂拳技能。 爆裂拳命中時，如果周圍沒有其他敵人，則對目標發動追加攻擊。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_擊破的刻印",
+  "passiveStats": {},
+  "skillChange": "格鬥家主動技能：4"
+ },
+ {
+  "id": "c1855897275",
+  "slot": "accessory",
+  "name": "放電的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "電擊術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "使電擊術士的過載技能產生變化。 過載持續期間，會向周圍敵人放出閃電束造成週期性傷害。依過載效果的疊加數，閃電束的數量與威力會增加，但作為交換，增加其他技能傷害量的效果將會消失。 此外，將破壞的閃光技能替換為可對周圍造成範圍傷害的閃電風暴。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%",
+  "uniqueId": "u_放電的刻印",
+  "passiveStats": {},
+  "skillChange": "電擊術士主動技能：5"
+ },
+ {
+  "id": "c1916622796",
+  "slot": "accessory",
+  "name": "散彈的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "弩手"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更弩手的擴散弩箭技能。 獲得大量絕招量條並造成強力傷害，但技能會進入冷卻。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_散彈的刻印",
+  "passiveStats": {},
+  "skillChange": "弩手主動技能：5"
+ },
+ {
+  "id": "c1503444837",
+  "slot": "accessory",
+  "name": "斬擊的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "戰士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更戰士的劍刃重擊技能。 總是快速攻擊周圍圓形範圍內的敵人，並額外使其陷入持續傷害：灼傷狀態。 依命中的敵人數量，傷害量會增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_斬擊的刻印",
+  "passiveStats": {},
+  "skillChange": "戰士主動技能：2"
+ },
+ {
+  "id": "c11232701",
+  "slot": "accessory",
+  "name": "旋轉的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "大劍戰士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更大劍戰士的迴旋斬技能。 增加旋轉次數，斬擊更多敵人。 使用時間和冷卻時間大幅增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_旋轉的刻印",
+  "passiveStats": {},
+  "skillChange": "大劍戰士主動技能：1"
+ },
+ {
+  "id": "c1687710594",
+  "slot": "accessory",
+  "name": "暮色的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "盜賊"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更盜賊的隱身技能。 使用隱身技能時，除隱身技能以外的其他技能冷卻時間減少。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_暮色的刻印",
+  "passiveStats": {},
+  "skillChange": "盜賊主動技能：5"
+ },
+ {
+  "id": "c1677287843",
+  "slot": "accessory",
+  "name": "會心的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "大劍戰士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更大劍戰士的大劍術技能。 使用大劍術時，根據蓄力階段獲得增加的暴擊機率，敵人體力低於一定比例時，暴擊機率加倍。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_會心的刻印",
+  "passiveStats": {},
+  "skillChange": "大劍戰士主動技能：5"
+ },
+ {
+  "id": "c1860816563",
+  "slot": "accessory",
+  "name": "束縛的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "暗黑術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更暗黑術士的黑暗之握技能。 對一定範圍內的所有敵人套用效果，越接近中心位置造成的傷害越大。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_束縛的刻印",
+  "passiveStats": {},
+  "skillChange": "暗黑術士主動技能：2"
+ },
+ {
+  "id": "c1363977493",
+  "slot": "accessory",
+  "name": "枯竭的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "騎士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更騎士的破碎技能。 將百合印記變更為凋零的百合印記。 凋零的百合印記不再恢復隊友，但在到期時造成傷害。重複賦予時，持續時間會減少。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_枯竭的刻印",
+  "passiveStats": {},
+  "skillChange": "騎士主動技能：2"
+ },
+ {
+  "id": "c1238063599",
+  "slot": "accessory",
+  "name": "業火的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "修道士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "將修道士的治癒技能替換為業火。 消耗所有神聖力對目標造成傷害並恢復周圍隊友。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_業火的刻印",
+  "passiveStats": {},
+  "skillChange": "修道士主動技能：4"
+ },
+ {
+  "id": "c1914335750",
+  "slot": "accessory",
+  "name": "極光的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "冰霜術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "將冰霜術士的霜凍法球技能替換為霜凍天球。 引爆霜凍球體造成範圍傷害，並製造冰幕保護隊友。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_極光的刻印",
+  "passiveStats": {},
+  "skillChange": "冰霜術士主動技能：5"
+ },
+ {
+  "id": "c599712756",
+  "slot": "accessory",
+  "name": "極點的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "戰士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更戰士的突刺技能。 變更為單一目標技能，持有把握時機效果期間威力大幅增加。 鬥志達到最高峰時，額外造成持續傷害：創傷，並減少其他技能的剩餘冷卻時間。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_極點的刻印",
+  "passiveStats": {},
+  "skillChange": "戰士主動技能：4"
+ },
+ {
+  "id": "c1544199321",
+  "slot": "accessory",
+  "name": "榨取的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "暗黑術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更暗黑術士的生命力吸收技能。 暗黑術士剩餘體力越少，威力越增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_榨取的刻印",
+  "passiveStats": {},
+  "skillChange": "暗黑術士主動技能：1"
+ },
+ {
+  "id": "c312442809",
+  "slot": "accessory",
+  "name": "榮譽的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "騎士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更騎士的振奮士氣技能。 使用振奮士氣技能時，重置下一個使用的非振奮士氣技能的冷卻時間。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_榮譽的刻印",
+  "passiveStats": {},
+  "skillChange": "騎士主動技能：5"
+ },
+ {
+  "id": "c138829763",
+  "slot": "accessory",
+  "name": "機智的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "吟遊詩人"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "將吟遊詩人的裝死技能替換為假裝被打。 向後退開並奇襲敵人，並想起樂想：反擊。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_機智的刻印",
+  "passiveStats": {},
+  "skillChange": "吟遊詩人主動技能：5"
+ },
+ {
+  "id": "c52691217",
+  "slot": "accessory",
+  "name": "欺瞞的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "吟遊詩人"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "將吟遊詩人的上升風車技能替換為驚喜射擊。 倒地狀態時，立即起身並向周圍敵人發射特殊彈進行攻擊和弱化。 此外，微調技能的傷害量與絕招量條獲得量增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_欺瞞的刻印",
+  "passiveStats": {},
+  "skillChange": "吟遊詩人主動技能：5"
+ },
+ {
+  "id": "c134364677",
+  "slot": "accessory",
+  "name": "毒性的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "盜賊"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更盜賊的投擲炸彈技能。 爆炸屬性變更為毒屬性，並造成持續傷害：中毒。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_毒性的刻印",
+  "passiveStats": {},
+  "skillChange": "盜賊主動技能：1"
+ },
+ {
+  "id": "c1962092736",
+  "slot": "accessory",
+  "name": "毒霧的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "盜賊"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更盜賊的毒陷阱技能。 毒霧在一定時間內跟隨自身移動，對範圍內的敵人造成持續傷害：中毒。 在毒霧範圍內時，自身的要害迴避增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_毒霧的刻印",
+  "passiveStats": {},
+  "skillChange": "盜賊主動技能：4"
+ },
+ {
+  "id": "c1394911778",
+  "slot": "accessory",
+  "name": "水晶的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "冰霜術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更冰霜術士的水晶之刃技能。 使用水晶之刃時，命中受持續傷害：冰凍影響的對象時暴擊機率增加，暴擊命中時對其套用持續傷害：冰凍。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_水晶的刻印",
+  "passiveStats": {},
+  "skillChange": "冰霜術士主動技能：1"
+ },
+ {
+  "id": "c528111847",
+  "slot": "accessory",
+  "name": "決意的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "騎士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更騎士的橫掃技能。 使用強化的橫掃技能時，賦予持續傷害：創傷並將周圍敵人拉近。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_決意的刻印",
+  "passiveStats": {},
+  "skillChange": "騎士主動技能：4"
+ },
+ {
+  "id": "c1334037521",
+  "slot": "accessory",
+  "name": "波浪的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "治癒師"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更治癒師的生命脈動技能。 最大疊層數增加，對更多隊友和敵人目標分別給予治療或傷害。 此外，透過生命脈動傳遞生命連結效果時，賦予周圍隊友的強化效果威力提升。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_波浪的刻印",
+  "passiveStats": {},
+  "skillChange": "治癒師主動技能：3"
+ },
+ {
+  "id": "c1466835657",
+  "slot": "accessory",
+  "name": "注入的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "盜賊"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更盜賊的隱身技能。 一定時間內，毒爆造成的傷害增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_注入的刻印",
+  "passiveStats": {},
+  "skillChange": "盜賊主動技能：5"
+ },
+ {
+  "id": "c51636931",
+  "slot": "accessory",
+  "name": "海嘯的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "修道士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更修道士的奔襲技能。 施加覺悟效果時，奔襲的威力大幅強化。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_海嘯的刻印",
+  "passiveStats": {},
+  "skillChange": "修道士主動技能：1"
+ },
+ {
+  "id": "c1460223550",
+  "slot": "accessory",
+  "name": "淨化的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "修道士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更修道士的守護陣技能。 製造護盾時，解除隊友的所有屬性持續傷害。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_淨化的刻印",
+  "passiveStats": {},
+  "skillChange": "修道士主動技能：3"
+ },
+ {
+  "id": "c1993737550",
+  "slot": "accessory",
+  "name": "深淵的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "暗黑術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更暗黑術士的黑色長槍技能。 於附身狀態下，將消耗部分剩餘體力，變化為造成龐大傷害的深淵之槍。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_深淵的刻印",
+  "passiveStats": {},
+  "skillChange": "暗黑術士主動技能：3"
+ },
+ {
+  "id": "c103859263",
+  "slot": "accessory",
+  "name": "清爽的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "舞者"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更舞者的旋轉步技能。 以旋轉步強化的遠程攻擊傷害量在一定次數內增加，持有該效果期間攻擊速度加快。此外，被強化的基本攻擊命中的敵人在一定時間內受到自身更大傷害。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_清爽的刻印",
+  "passiveStats": {},
+  "skillChange": "舞者主動技能：4"
+ },
+ {
+  "id": "c1914810950",
+  "slot": "accessory",
+  "name": "滿月的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "雙刀客"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更雙刀客的雙重新月、新月昇技能。 對被破防的敵人使用時，雙重新月冷卻時間完全減少。 冷卻時間減少效果每隔一定時間只能發動一次。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_滿月的刻印",
+  "passiveStats": {},
+  "skillChange": "雙刀客主動技能：2"
+ },
+ {
+  "id": "c1117560250",
+  "slot": "accessory",
+  "name": "漩渦的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "雙刀客"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "將雙刀客的螺旋突襲技能替換為3960颶風。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_漩渦的刻印",
+  "passiveStats": {},
+  "skillChange": "雙刀客主動技能：3"
+ },
+ {
+  "id": "c993296635",
+  "slot": "accessory",
+  "name": "激烈的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "騎士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更騎士的橫掃技能。 可以進行技能蓄力，造成更大傷害。強化的橫掃一律視為以最大值蓄力。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_激烈的刻印",
+  "passiveStats": {},
+  "skillChange": "騎士主動技能：4"
+ },
+ {
+  "id": "c1892085338",
+  "slot": "accessory",
+  "name": "火力的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "火焰術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更火焰術士的烈焰火炮技能。 熱氣在50以上時，消耗5點熱氣，以強化形態施放。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_火力的刻印",
+  "passiveStats": {},
+  "skillChange": "火焰術士主動技能：3"
+ },
+ {
+  "id": "c1114609228",
+  "slot": "accessory",
+  "name": "火柱的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "火焰術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更火焰術士的火焰風暴技能。 技能啟動時立即造成爆炸傷害，正在施放技能的敵人會被高高拋向空中。 威力減少，但技能連續使用次數增加且冷卻時間減少。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_火柱的刻印",
+  "passiveStats": {},
+  "skillChange": "火焰術士主動技能：2"
+ },
+ {
+  "id": "c587990888",
+  "slot": "accessory",
+  "name": "火種的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "火焰術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更火焰術士的疾火連彈技能。 同時發射多顆火球，對前方所有敵人造成傷害。 冷卻時間增加，但攻擊範圍與熱氣生成量增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_火種的刻印",
+  "passiveStats": {},
+  "skillChange": "火焰術士主動技能：1"
+ },
+ {
+  "id": "c821344741",
+  "slot": "accessory",
+  "name": "火藥的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "弩手"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更弩手的爆裂射擊技能。 使用技能時，於一定時間內自身造成的火焰屬性傷害增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_火藥的刻印",
+  "passiveStats": {},
+  "skillChange": "弩手主動技能：1"
+ },
+ {
+  "id": "c1636529480",
+  "slot": "accessory",
+  "name": "灰燼的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "火焰術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "將火焰術士的爆炸技能替換為交叉火力。 不立即引爆周圍的火焰，而是將其凝聚成火球形態向目標發射。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_灰燼的刻印",
+  "passiveStats": {},
+  "skillChange": "火焰術士主動技能：5"
+ },
+ {
+  "id": "c1039779305",
+  "slot": "accessory",
+  "name": "熱情的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "舞者"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更舞者的風車技能。 使用風車時對敵人造成持續傷害，該效果可透過熱情類型的技能延長持續時間。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_熱情的刻印",
+  "passiveStats": {},
+  "skillChange": "舞者主動技能：2"
+ },
+ {
+  "id": "c1821955520",
+  "slot": "accessory",
+  "name": "熱血的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "格鬥家"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更格鬥家的空翻踢技能。 將腳上蓄積的火焰之力以劍刃形態釋放，對前方敵人造成範圍傷害。 超越刻印時，對敵人造成的最終傷害量每階段增加 1.5％。",
+  "uniqueId": "u_熱血的刻印",
+  "passiveStats": {},
+  "skillChange": "格鬥家主動技能：5"
+ },
+ {
+  "id": "c793845067",
+  "slot": "accessory",
+  "name": "熱風的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "火焰術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更火焰術士的火焰風暴技能。 火焰漩渦持續時間和傷害大幅增加，並依造成傷害的敵人數量生成熱氣。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_熱風的刻印",
+  "passiveStats": {},
+  "skillChange": "火焰術士主動技能：2"
+ },
+ {
+  "id": "c1403325724",
+  "slot": "accessory",
+  "name": "爆炸的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "盜賊"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更盜賊的奇襲技能。 透過奇襲發動毒爆時，對目標施加持續傷害：中毒後引發毒性爆炸，對周圍大範圍的敵人也造成傷害。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_爆炸的刻印",
+  "passiveStats": {},
+  "skillChange": "盜賊主動技能：3"
+ },
+ {
+  "id": "c1657104747",
+  "slot": "accessory",
+  "name": "爆發力的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "格鬥家"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更格鬥家的後退步技能。 以後退步對敵人造成傷害時，敵人的移動速度減慢。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_爆發力的刻印",
+  "passiveStats": {},
+  "skillChange": "格鬥家主動技能：3"
+ },
+ {
+  "id": "c1568985892",
+  "slot": "accessory",
+  "name": "犧牲的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "祭司"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更祭司的聖域技能。 消耗雙倍體力，製造提供雙倍神聖力持續恢復效果和更強力恢復效果的強化聖域。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_犧牲的刻印",
+  "passiveStats": {},
+  "skillChange": "祭司主動技能：4"
+ },
+ {
+  "id": "c2140573243",
+  "slot": "accessory",
+  "name": "狂戰士的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "大劍戰士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更大劍戰士的大劍術技能。 當戰鬥節奏為0時，可使用生機爆發，獲得多項能力值加成、恢復戰鬥節奏，並獲得強化效果：猛攻。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_狂戰士的刻印",
+  "passiveStats": {},
+  "skillChange": "大劍戰士主動技能：5"
+ },
+ {
+  "id": "c21411968",
+  "slot": "accessory",
+  "name": "狂氣的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "暗黑術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更暗黑術士的混沌的祭禮技能。 所有儀式技能各使用一次後，可使用一次儀式：黃昏時刻。 立即進入附身狀態並使攻擊力增加，被侵蝕至極限後數值固定。在被破防或施放黑暗之前，黃昏時刻將無限持續。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_狂氣的刻印",
+  "passiveStats": {},
+  "skillChange": "暗黑術士主動技能：5"
+ },
+ {
+  "id": "c772435039",
+  "slot": "accessory",
+  "name": "狡猾的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "盜賊"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更盜賊的螺旋匕首技能。 攻擊範圍增加，且過載階段上限提升至3階段。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_狡猾的刻印",
+  "passiveStats": {},
+  "skillChange": "盜賊主動技能：2"
+ },
+ {
+  "id": "c1657225419",
+  "slot": "accessory",
+  "name": "猛攻的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "戰士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更戰士的連續斬技能。 在格擋狀態下，技能將轉化為制壓，對敵人發動猛烈的連續攻擊，並短暫增加攻擊力。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_猛攻的刻印",
+  "passiveStats": {},
+  "skillChange": "戰士主動技能：1"
+ },
+ {
+  "id": "c550018722",
+  "slot": "accessory",
+  "name": "猛烈的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "劍術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更劍術士的看破技能。 看破成功時，一定時間內劍術士對敵人造成追加傷害。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_猛烈的刻印",
+  "passiveStats": {},
+  "skillChange": "劍術士主動技能：5"
+ },
+ {
+  "id": "c881667933",
+  "slot": "accessory",
+  "name": "疾馳的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "雙刀客"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更雙刀客的滑行狂怒、雷電狂怒技能。 使用雷電狂怒時重置滑行狂怒的冷卻時間，34% 機率額外獲得1個疾風資源。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_疾馳的刻印",
+  "passiveStats": {},
+  "skillChange": "雙刀客主動技能：5"
+ },
+ {
+  "id": "c1466900070",
+  "slot": "accessory",
+  "name": "盟約的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "騎士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更騎士的盾牌突擊技能。 使用盾牌突擊技能時，依自身被賦予的所有誓約進行強化。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_盟約的刻印",
+  "passiveStats": {},
+  "skillChange": "騎士主動技能：3"
+ },
+ {
+  "id": "c284879643",
+  "slot": "accessory",
+  "name": "矯捷的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "弓手"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更弓手的強力射擊技能。 立即躍起，發射使目標周圍敵人昏厥的強力箭矢。強力射擊的最大疊層數增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_矯捷的刻印",
+  "passiveStats": {},
+  "skillChange": "弓手主動技能：2"
+ },
+ {
+  "id": "c991073468",
+  "slot": "accessory",
+  "name": "破碎的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "長弓兵"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更長弓兵的破殼者技能。 破殼者命中目標時，在其周圍產生衝擊波造成範圍傷害。 被範圍傷害命中的敵人，所受到傷害增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_破碎的刻印",
+  "passiveStats": {},
+  "skillChange": "長弓兵主動技能：1"
+ },
+ {
+  "id": "c49744266",
+  "slot": "accessory",
+  "name": "碎片的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "冰霜術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更冰霜術士的冰棘技能。 冰棘啟動狀態下，每次受到攻擊時，反擊傷害與效果結束時的爆炸傷害增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_碎片的刻印",
+  "passiveStats": {},
+  "skillChange": "冰霜術士主動技能：3"
+ },
+ {
+  "id": "c2037716283",
+  "slot": "accessory",
+  "name": "祝福的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "祭司"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更祭司的召喚連結者技能。 當連結者連接到隊友目標時，自己與連結對象對敵人造成的傷害會大幅增加。 此外，追加攻擊效果變更為造成範圍傷害，且發動機率增加為100%，但發動週期增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_祝福的刻印",
+  "passiveStats": {},
+  "skillChange": "祭司主動技能：1"
+ },
+ {
+  "id": "c1213432182",
+  "slot": "accessory",
+  "name": "祝聖的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "修道士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更修道士的化身技能。 化身效果持續期間恢復力增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_祝聖的刻印",
+  "passiveStats": {},
+  "skillChange": "修道士主動技能：5"
+ },
+ {
+  "id": "c957192775",
+  "slot": "accessory",
+  "name": "祭司長的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "暗黑術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更暗黑術士的混沌的祭禮技能。 使用儀式技能時，短暫期間內攻擊力、技能使用速度、施法速度增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_祭司長的刻印",
+  "passiveStats": {},
+  "skillChange": "暗黑術士主動技能：5"
+ },
+ {
+  "id": "c1024888320",
+  "slot": "accessory",
+  "name": "突擊的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "戰士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "將戰士的突刺技能替換為貫穿。 將全力集中於劍尖，對目標發動強力突進攻擊。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_突擊的刻印",
+  "passiveStats": {},
+  "skillChange": "戰士主動技能：4"
+ },
+ {
+  "id": "c59491383",
+  "slot": "accessory",
+  "name": "突破的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "騎士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更騎士的突刺技能。 突刺技能的總傷害量與攻擊次數增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_突破的刻印",
+  "passiveStats": {},
+  "skillChange": "騎士主動技能：1"
+ },
+ {
+  "id": "c361722134",
+  "slot": "accessory",
+  "name": "突進的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "戰士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更戰士的盾牌猛擊技能。 短距離突進攻擊敵人，若敵人正在準備技能，則造成2倍傷害。 被破防狀態下也可以使用。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_突進的刻印",
+  "passiveStats": {},
+  "skillChange": "戰士主動技能：3"
+ },
+ {
+  "id": "c1561703303",
+  "slot": "accessory",
+  "name": "節制的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "暗黑術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更暗黑術士的生命力吸收技能。 冷卻時間與傷害量大幅增加，侵蝕減少效果消失。 處於附身狀態下施放時，體力恢復量不再增加，但傷害量大幅增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_節制的刻印",
+  "passiveStats": {},
+  "skillChange": "暗黑術士主動技能：1"
+ },
+ {
+  "id": "c370941014",
+  "slot": "accessory",
+  "name": "簡潔的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "舞者"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更舞者的旋轉步技能。 使用旋轉步後，下一個技能造成的傷害增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_簡潔的刻印",
+  "passiveStats": {},
+  "skillChange": "舞者主動技能：4"
+ },
+ {
+  "id": "c680305052",
+  "slot": "accessory",
+  "name": "終章的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "樂師"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更樂師的技巧：高潮技能。 變更為單一目標技能，目標身上的弱化效果越多傷害量越高。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_終章的刻印",
+  "passiveStats": {},
+  "skillChange": "樂師主動技能：5"
+ },
+ {
+  "id": "c338063648",
+  "slot": "accessory",
+  "name": "縝密的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "盜賊"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更盜賊的奇襲技能。 根據過載階段，奇襲技能的暴擊機率增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_縝密的刻印",
+  "passiveStats": {},
+  "skillChange": "盜賊主動技能：3"
+ },
+ {
+  "id": "c584819111",
+  "slot": "accessory",
+  "name": "羽翼的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "祭司"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "將祭司的神聖之翼技能替換為天堂之門。 召喚週期性散發鳥形光團的魔法陣。 根據對象給予恢復或傷害，消耗神聖力時恢復量增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_羽翼的刻印",
+  "passiveStats": {},
+  "skillChange": "祭司主動技能：2"
+ },
+ {
+  "id": "c1569015036",
+  "slot": "accessory",
+  "name": "聖戰的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "祭司"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更祭司的聖域技能。 在聖域內時，祭司所有消耗神聖力技能的傷害量增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_聖戰的刻印",
+  "passiveStats": {},
+  "skillChange": "祭司主動技能：4"
+ },
+ {
+  "id": "c1648615890",
+  "slot": "accessory",
+  "name": "脫身的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "弓手"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更弓手的脫離步技能。 即使在破防狀態下也能使用脫離步，並解除自身的破防狀態。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_脫身的刻印",
+  "passiveStats": {},
+  "skillChange": "弓手主動技能：5"
+ },
+ {
+  "id": "c2140128322",
+  "slot": "accessory",
+  "name": "腳步的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "舞者"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更舞者的前進步技能。 進入熱情狀態時，可使用1次造成更強範圍傷害的強化：前進步。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_腳步的刻印",
+  "passiveStats": {},
+  "skillChange": "舞者主動技能：3"
+ },
+ {
+  "id": "c388061590",
+  "slot": "accessory",
+  "name": "致命性的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "弓手"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更弓手的連珠箭技能。 在疾馳之風狀態下運用時，可以使用致命射擊技能。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_致命性的刻印",
+  "passiveStats": {},
+  "skillChange": "弓手主動技能：1"
+ },
+ {
+  "id": "c1342183527",
+  "slot": "accessory",
+  "name": "舞者的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "劍術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更劍術士的疾風斬技能。 每次使用疾風斬與秘劍：疾風斬時，根據是否處於集中狀態，技能使用速度會更快。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_舞者的刻印",
+  "passiveStats": {},
+  "skillChange": "劍術士主動技能：3"
+ },
+ {
+  "id": "c936371221",
+  "slot": "accessory",
+  "name": "落花的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "劍術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更劍術士的秘劍技能。 使用所有不同的秘劍技能後，可以使用傷害量高的秘劍：落花。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_落花的刻印",
+  "passiveStats": {},
+  "skillChange": "劍術士主動技能：4"
+ },
+ {
+  "id": "c370686106",
+  "slot": "accessory",
+  "name": "落雷的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "魔法師"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更魔法師的雷電技能。 對被連鎖雷擊命中的敵人頭頂降下落雷，對周圍敵人造成範圍傷害，並施加持續傷害：觸電。 落雷可對同一敵人重複造成傷害。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_落雷的刻印",
+  "passiveStats": {},
+  "skillChange": "魔法師主動技能：1"
+ },
+ {
+  "id": "c1004791613",
+  "slot": "accessory",
+  "name": "蝴蝶的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "舞者"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更舞者的右轉步技能。 使用右轉步時，出現3隻追蹤敵人的蝴蝶飛出。 此外，技能會始終以朝目標突進的形式使用。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_蝴蝶的刻印",
+  "passiveStats": {},
+  "skillChange": "舞者主動技能：1"
+ },
+ {
+  "id": "c546968928",
+  "slot": "accessory",
+  "name": "血風的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "劍術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更劍術士的疾風斬技能。 使用技能時，額外造成持續傷害：創傷。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_血風的刻印",
+  "passiveStats": {},
+  "skillChange": "劍術士主動技能：3"
+ },
+ {
+  "id": "c1846027210",
+  "slot": "accessory",
+  "name": "衝撞的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "格鬥家"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更格鬥家的蓄力拳技能。 將擊中的敵人擊飛遠處，被擊飛的敵人撞擊地點周圍的敵人受到範圍傷害。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_衝撞的刻印",
+  "passiveStats": {},
+  "skillChange": "格鬥家主動技能：1"
+ },
+ {
+  "id": "c346884906",
+  "slot": "accessory",
+  "name": "裂傷的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "雙刀客"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更雙刀客的分裂斬、分裂下劈技能。 攻擊時釋放劍氣，對前方造成範圍傷害。 冷卻時間減少。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_裂傷的刻印",
+  "passiveStats": {},
+  "skillChange": "雙刀客主動技能：1"
+ },
+ {
+  "id": "c1416458189",
+  "slot": "accessory",
+  "name": "裂隙的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "弩手"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "將弩手的震撼爆裂技能替換為空尖射擊。 發動額外行動時，額外發射更強力的爆炸型弩箭。 不再裝填強化弩箭彈匣。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_裂隙的刻印",
+  "passiveStats": {},
+  "skillChange": "弩手主動技能：2"
+ },
+ {
+  "id": "c93775852",
+  "slot": "accessory",
+  "name": "觸電的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "弩手"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更弩手的震撼爆裂技能。 使用注入電氣屬性的弩箭對敵人造成持續傷害：觸電，一定時間內暴擊機率增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_觸電的刻印",
+  "passiveStats": {},
+  "skillChange": "弩手主動技能：2"
+ },
+ {
+  "id": "c1215364920",
+  "slot": "accessory",
+  "name": "誓約的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "治癒師"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更治癒師的生命連結技能。 根據連結對象是敵人還是隊友，給予持續恢復效果並增加移動速度，或造成持續傷害並減少移動速度。 此外，與隊友連結時產生的光之波動威力增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_誓約的刻印",
+  "passiveStats": {},
+  "skillChange": "治癒師主動技能：1"
+ },
+ {
+  "id": "c1817205364",
+  "slot": "accessory",
+  "name": "調律的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "樂師"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更樂師的演奏：琶音技能。 使用技能時，氛圍依指定機率增加，依氛圍增加的量，於一定時間內強化技巧技能的威力。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_調律的刻印",
+  "passiveStats": {},
+  "skillChange": "樂師主動技能：1"
+ },
+ {
+  "id": "c210275965",
+  "slot": "accessory",
+  "name": "變奏的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "吟遊詩人"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更吟遊詩人的弦音射擊技能。 若有啟動的樂想，傷害量將會增加，且弦音射擊將被視為演奏與打擊技能。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_變奏的刻印",
+  "passiveStats": {},
+  "skillChange": "吟遊詩人主動技能：1"
+ },
+ {
+  "id": "c1636366124",
+  "slot": "accessory",
+  "name": "貫通的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "劍術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更劍術士的鋼楔技能。 使用鋼楔或秘劍：鋼楔1次後，可以使用造成範圍傷害的快劍。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_貫通的刻印",
+  "passiveStats": {},
+  "skillChange": "劍術士主動技能：1"
+ },
+ {
+  "id": "c225453328",
+  "slot": "accessory",
+  "name": "超音波的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "長弓兵"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更長弓兵的尋心者技能。 每個蓄力階段向目標方向發射半月形衝擊波。 半月形衝擊波造成傷害並向後擊退。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_超音波的刻印",
+  "passiveStats": {},
+  "skillChange": "長弓兵主動技能：3"
+ },
+ {
+  "id": "c12530049",
+  "slot": "accessory",
+  "name": "跳躍的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "格鬥家"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更格鬥家的重踏踢技能。 著地時攻擊範圍變大，根據技能的移動距離，距離越遠對敵人造成越大傷害。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_跳躍的刻印",
+  "passiveStats": {},
+  "skillChange": "格鬥家主動技能：2"
+ },
+ {
+  "id": "c1875713890",
+  "slot": "accessory",
+  "name": "車輪的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "祭司"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更祭司的凱爾特十字技能。 凱爾特十字攻擊成功時，符號的移動速度變慢，持續時間增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_車輪的刻印",
+  "passiveStats": {},
+  "skillChange": "祭司主動技能：3"
+ },
+ {
+  "id": "c925597753",
+  "slot": "accessory",
+  "name": "轉換的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "舞者"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更舞者的右轉步技能。 使用右轉步技能時，依目前靈感狀態套用持續傷害：灼傷或持續傷害：冰凍，並切換狀態。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_轉換的刻印",
+  "passiveStats": {},
+  "skillChange": "舞者主動技能：1"
+ },
+ {
+  "id": "c92164106",
+  "slot": "accessory",
+  "name": "追蹤的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "弓手"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更弓手的鷹式射擊技能。 受鷹式射擊影響的敵人死亡時，鷹式射擊的冷卻時間將重置。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_追蹤的刻印",
+  "passiveStats": {},
+  "skillChange": "弓手主動技能：4"
+ },
+ {
+  "id": "c1887302511",
+  "slot": "accessory",
+  "name": "速奏的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "樂師"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更樂師的技巧：漸強技能。 使用技巧：漸強時，演奏技能的冷卻時間減少。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_速奏的刻印",
+  "passiveStats": {},
+  "skillChange": "樂師主動技能：4"
+ },
+ {
+  "id": "c2094148253",
+  "slot": "accessory",
+  "name": "速行的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "雙刀客"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更雙刀客的怒號疾風、狂嘯風暴技能。 使用技能期間，除絕招外的主動冷卻時間恢復速度加快。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_速行的刻印",
+  "passiveStats": {},
+  "skillChange": "雙刀客主動技能：4"
+ },
+ {
+  "id": "c211315234",
+  "slot": "accessory",
+  "name": "連結的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "祭司"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更祭司的召喚連結者技能。 連結者根據連結對象進行恢復和傷害時，部分恢復神聖力。 使用召喚連結者以外的其他技能時，20%機率重新發動連結者。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_連結的刻印",
+  "passiveStats": {},
+  "skillChange": "祭司主動技能：1"
+ },
+ {
+  "id": "c145619302",
+  "slot": "accessory",
+  "name": "連鎖的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "弩手"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更弩手的狂風弩箭技能。 狂風弩箭附加電氣屬性，暴擊命中時釋放連鎖閃電，對目標和鄰近敵人也造成傷害。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_連鎖的刻印",
+  "passiveStats": {},
+  "skillChange": "弩手主動技能：4"
+ },
+ {
+  "id": "c1133701485",
+  "slot": "accessory",
+  "name": "錨的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "弓手"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "將弓手的脫離步技能替換為錨射擊技能。 使用錨射擊時，不再造成傷害，但在一定時間內自己造成的傷害和射程增加。 之後可使用回到原位並攻擊敵人的鋼絲射擊技能。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_錨的刻印",
+  "passiveStats": {},
+  "skillChange": "弓手主動技能：5"
+ },
+ {
+  "id": "c1261544199",
+  "slot": "accessory",
+  "name": "閃光的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "電擊術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更電擊術士的電磁風暴技能。 超越狀態的電磁風暴於平時也可使用，但需要少量的精神集中。 電磁風暴的最大疊層數增加1。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_閃光的刻印",
+  "passiveStats": {},
+  "skillChange": "電擊術士主動技能：2"
+ },
+ {
+  "id": "c1464856928",
+  "slot": "accessory",
+  "name": "閃爍的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "魔法師"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更魔法師的魔力風暴技能。 瞬間移動到目標位置，以猛烈的魔力風暴對周圍敵人造成範圍傷害，同時立即恢復一定量的魔力並獲得魔力護甲。 再次施放技能時，引發魔力護甲爆炸，對周圍敵人造成範圍傷害，並立即向後方移動。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_閃爍的刻印",
+  "passiveStats": {},
+  "skillChange": "魔法師主動技能：5"
+ },
+ {
+  "id": "c1466031446",
+  "slot": "accessory",
+  "name": "開花的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "治癒師"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更治癒師的召喚光靈技能。 使用技能時，將依指定機率重置生命脈動技能的冷卻時間，並使生命脈動與防護的威力短暫增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_開花的刻印",
+  "passiveStats": {},
+  "skillChange": "治癒師主動技能：1"
+ },
+ {
+  "id": "c1442245515",
+  "slot": "accessory",
+  "name": "隕石的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "魔法師"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "將魔法師的火焰球技能替換為流星打擊。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_隕石的刻印",
+  "passiveStats": {},
+  "skillChange": "魔法師主動技能：2"
+ },
+ {
+  "id": "c1912904542",
+  "slot": "accessory",
+  "name": "隼的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "弓手"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更弓手的鷹式射擊技能。 若對帶有鷹式射擊弱化效果的目標觸發風勢的跳彈效果，但附近沒有其他敵人，跳彈的箭矢將折返並再次攻擊該目標。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_隼的刻印",
+  "passiveStats": {},
+  "skillChange": "弓手主動技能：4"
+ },
+ {
+  "id": "c553573712",
+  "slot": "accessory",
+  "name": "集中的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "長弓兵"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更長弓兵的烈焰箭技能。 可以進行技能蓄力，根據蓄力階段攻擊範圍向目標集中。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_集中的刻印",
+  "passiveStats": {},
+  "skillChange": "長弓兵主動技能：5"
+ },
+ {
+  "id": "c1333900275",
+  "slot": "accessory",
+  "name": "雷霆的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "電擊術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更電擊術士的落雷技能。 蓄力階段減少，雷電的數量增加。此外，雷電集中於單一目標時的威力小幅減少。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_雷霆的刻印",
+  "passiveStats": {},
+  "skillChange": "電擊術士主動技能：1"
+ },
+ {
+  "id": "c1034501807",
+  "slot": "accessory",
+  "name": "雷震的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "修道士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更修道士的霹靂擊技能。 使用霹靂擊時，將立即發動覺悟效果。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_雷震的刻印",
+  "passiveStats": {},
+  "skillChange": "修道士主動技能：2"
+ },
+ {
+  "id": "c623974115",
+  "slot": "accessory",
+  "name": "雷鳴的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "魔法師"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "將魔法師的雷電技能替換為雷霆。 召喚雷雲，在一定時間內持續對範圍內的敵人降下雷擊。 變更為過載技能，傷害量和攻擊次數增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_雷鳴的刻印",
+  "passiveStats": {},
+  "skillChange": "魔法師主動技能：1"
+ },
+ {
+  "id": "c1242409393",
+  "slot": "accessory",
+  "name": "電流的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "弩手"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更弩手的擴散弩箭技能。 34% 機率過載，可以在不消耗強化弩箭彈匣的情況下對周圍敵人造成持續傷害：觸電的雷霆擴散弩箭。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_電流的刻印",
+  "passiveStats": {},
+  "skillChange": "弩手主動技能：5"
+ },
+ {
+  "id": "c1167217918",
+  "slot": "accessory",
+  "name": "霜刺的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "魔法師"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更魔法師的冰晶匕首技能。 召喚的冰之碎片數量增加到十二個，召喚後立即向目標連續發射冰之碎片。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_霜刺的刻印",
+  "passiveStats": {},
+  "skillChange": "魔法師主動技能：3"
+ },
+ {
+  "id": "c147387828",
+  "slot": "accessory",
+  "name": "霸氣的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "戰士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更戰士的戰場怒吼技能。 怒吼傷害大幅增加，下一次使用的技能傷害量僅限1次大幅增強。使用技能時，鬥志提升效果會消失。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_霸氣的刻印",
+  "passiveStats": {},
+  "skillChange": "戰士主動技能：5"
+ },
+ {
+  "id": "c803526194",
+  "slot": "accessory",
+  "name": "霹靂的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "電擊術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更電擊術士的落雷技能。 蓄力時間與魔力消耗量增加，攻擊集中於單一目標時的威力大幅增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_霹靂的刻印",
+  "passiveStats": {},
+  "skillChange": "電擊術士主動技能：1"
+ },
+ {
+  "id": "c1195707760",
+  "slot": "accessory",
+  "name": "靈巧的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "弓手"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更弓手的側步技能。 使用側步技能時，獲得要害迴避和移動速度增加效果。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_靈巧的刻印",
+  "passiveStats": {},
+  "skillChange": "弓手主動技能：3"
+ },
+ {
+  "id": "c1023170959",
+  "slot": "accessory",
+  "name": "青焰的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "火焰術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更火焰術士的烈焰火炮技能。 消耗所有熱氣，向目標發射爆炸的火球。 火球會對目標周圍的敵人造成與消耗熱氣量成比例的傷害。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_青焰的刻印",
+  "passiveStats": {},
+  "skillChange": "火焰術士主動技能：3"
+ },
+ {
+  "id": "c2065970990",
+  "slot": "accessory",
+  "name": "頑強的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "長弓兵"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更長弓兵的翼之穿刺技能。 投槍支援攻擊以目標為中心落下3次，總傷害量小幅增加。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_頑強的刻印",
+  "passiveStats": {},
+  "skillChange": "長弓兵主動技能：2"
+ },
+ {
+  "id": "c856734043",
+  "slot": "accessory",
+  "name": "颶風的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "長弓兵"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "將長弓兵的震盪射擊技能替換為龍捲射擊。 發射製造旋風的特殊箭矢，將目標周圍的敵人吸向中心並造成傷害。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_颶風的刻印",
+  "passiveStats": {},
+  "skillChange": "長弓兵主動技能：4"
+ },
+ {
+  "id": "c2078243430",
+  "slot": "accessory",
+  "name": "飛燕的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "長弓兵"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更長弓兵的尋心者技能。 蓄力動作消失使技能快速使用，命中時造成持續傷害：創傷。 使用技能時發動狙擊術。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_飛燕的刻印",
+  "passiveStats": {},
+  "skillChange": "長弓兵主動技能：3"
+ },
+ {
+  "id": "c2045478747",
+  "slot": "accessory",
+  "name": "魅惑的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "樂師"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更樂師的演奏：小夜曲技能。 變更為單一目標技能，將為對象賦予弱化效果：餘韻，使其每次受到樂師攻擊時都受到追加傷害。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_魅惑的刻印",
+  "passiveStats": {},
+  "skillChange": "樂師主動技能：2"
+ },
+ {
+  "id": "c603173160",
+  "slot": "accessory",
+  "name": "點火的刻印+",
+  "tier": "S1 ★8 傳說",
+  "jobs": [
+   "火焰術士"
+  ],
+  "baseStats": {
+   "hpFlat": 756
+  },
+  "desc": "變更火焰術士的爆炸技能。 使用技能時，將依引爆的敵人與火焰數量成正比生成熱氣一段時間。 超越刻印時，對敵人造成的最終傷害量每階段增加1.5%。",
+  "uniqueId": "u_點火的刻印",
+  "passiveStats": {},
+  "skillChange": "火焰術士主動技能：5"
+ }
 ];
 
 const RUNE_BY_ID = new Map(RUNES.map(r => [r.id, r]));
@@ -563,11 +7226,11 @@ const JOB_ACC_MAP = {
 const JOB_LIST = [
   "大劍戰士", "劍術士", "戰士",
   "弓手", "長弓兵", "弩手",
-  "法師", "火焰術士", "冰霜術士", "暗黑術士",
+  "魔法師", "火焰術士", "冰霜術士", "暗黑術士",
   "祭司", "治癒師", "修道士",
   "吟遊詩人", "舞者", "樂師",
   "雙刀客", "盜賊",
-  "電擊術士", "格鬥家"
+  "電擊術士", "格鬥家", "騎士"
 ];
 
 var appState = {
@@ -608,11 +7271,11 @@ function scoreBuildFast(build, condition) {
   const parsedStack = Number(appState.stackRatio);
   const curStackRatio = Number.isFinite(parsedStack) ? Math.max(0, Math.min(1, parsedStack)) : 1;
   for (const r of valid) {
-    if (r.id === "w_thousand_streams") {
-      totals.atkPct += 15 + Math.min(20, Math.floor(curJobLevel / 50));
+    if (r.jobLevelScaling) {
+      totals.atkPct += r.jobLevelScaling.base + Math.min(r.jobLevelScaling.max, Math.floor(curJobLevel / r.jobLevelScaling.step)) * r.jobLevelScaling.per;
       continue;
     }
-    const scale = r.stackable ? curStackRatio : 1;
+    const scale = r.stackable ? curStackRatio * (r.maxLayers || 1) : 1;
     const passive = r.passiveStats || {};
     for (const k in passive) if (k in totals) totals[k] += Math.round(passive[k] * scale * 10) / 10;
     const awakeningActive = condition === "awakened" &&
@@ -651,11 +7314,11 @@ function findOptimalBuildForJob(job, condition) {
   const curStackRatio = Number.isFinite(parsedStack) ? Math.max(0, Math.min(1, parsedStack)) : 1;
   function runeVector(r, awakeningActive) {
     const v = new Array(KEYS.length).fill(0);
-    if (r.id === "w_thousand_streams") {
-      v[0] = 15 + Math.min(20, Math.floor(curJobLevel / 50));
+    if (r.jobLevelScaling) {
+      v[0] = r.jobLevelScaling.base + Math.min(r.jobLevelScaling.max, Math.floor(curJobLevel / r.jobLevelScaling.step)) * r.jobLevelScaling.per;
       return v;
     }
-    const scale = r.stackable ? curStackRatio : 1;
+    const scale = r.stackable ? curStackRatio * (r.maxLayers || 1) : 1;
     const add = stats => {
       if (!stats) return;
       KEYS.forEach((k, i) => { if (stats[k]) v[i] += Math.round(stats[k] * scale * 10) / 10; });
@@ -700,9 +7363,14 @@ function findOptimalBuildForJob(job, condition) {
   let bestAcc = accCombos.slice().sort((a, b) => scoreVector(b.vector, false) - scoreVector(a.vector, false))[0];
   if (!bestAcc) bestAcc = { ids: ["", "", ""], vector: new Array(KEYS.length).fill(0) };
 
-  const weapons = RUNES.filter(r => r.slot === "weapon" && (r.jobs.includes("ALL") || r.jobs.includes(job)));
-  const emblems = RUNES.filter(r => r.slot === "emblem" && (r.jobs.includes("ALL") || r.jobs.includes(job)));
-  const armors = RUNES.filter(r => r.slot === "armor" && (r.jobs.includes("ALL") || r.jobs.includes(job)));
+  const prune = (list, keep) => list
+    .map(r => ({ r, score: scoreVector(runeVector(r, condition === "awakened" && (r.hasAwakening || r.requiresAwakening)), false) }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, keep)
+    .map(x => x.r);
+  const weapons = prune(RUNES.filter(r => r.slot === "weapon" && (r.jobs.includes("ALL") || r.jobs.includes(job))), 14);
+  const emblems = prune(RUNES.filter(r => r.slot === "emblem" && (r.jobs.includes("ALL") || r.jobs.includes(job))), 10);
+  const armors = prune(RUNES.filter(r => r.slot === "armor" && (r.jobs.includes("ALL") || r.jobs.includes(job))), 16);
   const armorCombos = [];
   (function pickArmors(startIdx, chosen, usedUid, usedConflict) {
     if (chosen.length === 5) {
@@ -1016,15 +7684,15 @@ function evaluateBuild(build, condition) {
       ((r.slot === "emblem" && r.hasAwakening) ||
        (r.slot === "armor" && r.requiresAwakening && hasEmblemAwakening));
 
-    if (r.id === "w_thousand_streams") {
-      const layers = Math.min(20, Math.floor(curJobLevel / 50));
-      const dynamicAtk = 15 + layers;
+    if (r.jobLevelScaling) {
+      const layers = Math.min(r.jobLevelScaling.max, Math.floor(curJobLevel / r.jobLevelScaling.step));
+      const dynamicAtk = r.jobLevelScaling.base + layers * r.jobLevelScaling.per;
       totals.atkPct += dynamicAtk;
       effectLogs.push({ text: `【${slot.label}】${r.name}（Lv.${curJobLevel} → ${layers}/20層）：套用攻擊力 +${dynamicAtk}%`, ignored: false });
       return;
     }
 
-    const scale = r.stackable ? curStackRatio : 1;
+    const scale = r.stackable ? curStackRatio * (r.maxLayers || 1) : 1;
     Object.keys(r.passiveStats || {}).forEach(k => {
       totals[k] = (totals[k] || 0) + Math.round(r.passiveStats[k] * scale * 10) / 10;
     });
@@ -1261,6 +7929,7 @@ function decodeSharePayload(raw) {
 }
 
 function sanitizeImportedBuild(data) {
+  if (data && data.j === "法師") data.j = "魔法師";
   if (!data || !JOB_LIST.includes(data.j) || !data.e || typeof data.e !== "object") {
     throw new Error("配置格式不完整或職業無效");
   }
@@ -1454,6 +8123,7 @@ function sanitizeSavedState(saved) {
   if (saved.presets && typeof saved.presets === "object") {
     ["A", "B", "C"].forEach(key => {
       const preset = saved.presets[key];
+      if (preset && preset.job === "法師") preset.job = "魔法師";
       if (!preset || !JOB_LIST.includes(preset.job) || !preset.equipped) return;
       const equipped = {};
       SLOTS.forEach(slot => {
