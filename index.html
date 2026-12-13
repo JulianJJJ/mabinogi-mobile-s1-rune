@@ -171,7 +171,7 @@
 
 <header>
   <div>
-    <h1>瑪奇M 符文模擬器<span class="badge-s1">S1 圖鑑資料版 v8.3.1</span></h1>
+    <h1>瑪奇M 符文模擬器<span class="badge-s1">S1 圖鑑資料版 v8.3.2</span></h1>
     <div style="font-size:11px; color:#94a3b8; margin-top:2px;">作者：<span style="color:#38bdf8; font-weight:600;">佛格斯殺手</span></div>
   </div>
   <div style="display:flex; gap:6px;">
@@ -471,12 +471,12 @@ const RUNES = [
   },
   "desc": "累積:每次攻擊命中時，在10秒內攻擊力增加2%，暴擊率增加1%。該效果最多可疊加10次，持續時間各層獨立計算。",
   "uniqueId": "u_劍舞的刻印",
-  "passiveStats": {
+  "passiveStats": {},
+  "awakenedStats": {},
+  "stackStats": {
    "atkPct": 2,
    "critRate": 1
   },
-  "awakenedStats": {},
-  "stackable": true,
   "maxLayers": 10
  },
  {
@@ -545,12 +545,12 @@ const RUNES = [
   },
   "desc": "累積:戰鬥時，獲得天體排列效果，每10秒攻擊力和對敵人造成的傷害增加3%。此效果最多可疊加6次。 達到最大疊加時，每次攻擊時額外產生造成先行攻擊20%傷害的追加攻擊，並在20秒後失去所有疊加。 戰鬥開始時，立即獲得2疊加。",
   "uniqueId": "u_天體排列的刻印",
-  "passiveStats": {
+  "passiveStats": {},
+  "awakenedStats": {},
+  "stackStats": {
    "atkPct": 3,
    "dmgPct": 3
   },
-  "awakenedStats": {},
-  "stackable": true,
   "maxLayers": 6
  },
  {
@@ -588,9 +588,7 @@ const RUNES = [
    "critDmg": 3.5
   },
   "awakenedStats": {},
-  "requiresCleanse": true,
-  "stackable": true,
-  "maxLayers": 10
+  "requiresCleanse": true
  },
  {
   "id": "c2001155066",
@@ -713,10 +711,7 @@ const RUNES = [
   },
   "desc": "攻擊力增加18%，無防備傷害增加48%。",
   "uniqueId": "u_破壞者的刻印",
-  "passiveStats": {
-   "atkPct": 18,
-   "dmgPct": 48
-  },
+  "passiveStats": {},
   "awakenedStats": {}
  },
  {
@@ -736,7 +731,9 @@ const RUNES = [
    "atkPct": 24
   },
   "awakenedStats": {},
-  "stackable": true,
+  "stackStats": {
+   "atkPct": 2
+  },
   "maxLayers": 10
  },
  {
@@ -1035,11 +1032,11 @@ const RUNES = [
   },
   "desc": "連擊命中時，造成的傷害增加2%，該效果最多可疊加12次。非連擊攻擊命中時，效果立即解除。",
   "uniqueId": "u_原型：盲目憤怒的刻印",
-  "passiveStats": {
+  "passiveStats": {},
+  "awakenedStats": {},
+  "stackStats": {
    "dmgPct": 2
   },
-  "awakenedStats": {},
-  "stackable": true,
   "maxLayers": 12
  },
  {
@@ -1108,9 +1105,7 @@ const RUNES = [
   "passiveStats": {
    "dmgPct": 12
   },
-  "awakenedStats": {},
-  "stackable": true,
-  "maxLayers": 3
+  "awakenedStats": {}
  },
  {
   "id": "c57883734",
@@ -1323,11 +1318,11 @@ const RUNES = [
   },
   "desc": "連擊命中時，造成的傷害增加2%，該效果最多可疊加12次。非連擊攻擊命中時，效果立即解除。",
   "uniqueId": "u_盲目憤怒的刻印",
-  "passiveStats": {
+  "passiveStats": {},
+  "awakenedStats": {},
+  "stackStats": {
    "dmgPct": 2
   },
-  "awakenedStats": {},
-  "stackable": true,
   "maxLayers": 12
  },
  {
@@ -1426,11 +1421,12 @@ const RUNES = [
   "desc": "攻擊持有持續傷害：恐懼的敵人時，對目標賦予弱化效果：防具破壞，10秒期間受到傷害增加10%。此外，10秒期間內攻擊力增加10%，該效果最多可疊加2次。防具破壞效果不重複適用。",
   "uniqueId": "u_靈魂收割者的刻印",
   "passiveStats": {
-   "dmgPct": 10,
-   "atkPct": 10
+   "dmgPct": 10
   },
   "awakenedStats": {},
-  "stackable": true,
+  "stackStats": {
+   "atkPct": 10
+  },
   "maxLayers": 2
  },
  {
@@ -1465,9 +1461,7 @@ const RUNES = [
   "passiveStats": {
    "dmgPct": 12
   },
-  "awakenedStats": {},
-  "stackable": true,
-  "maxLayers": 3
+  "awakenedStats": {}
  },
  {
   "id": "c716380323",
@@ -1546,9 +1540,7 @@ const RUNES = [
   "desc": "無防備攻擊時覺醒，在20秒期間內對敵人造成的技能傷害增加55%，並且所有技能的冷卻時間都會重置。（冷卻時間:90秒） 常駐效果:對敵人造成的傷害增加21%。",
   "uniqueId": "u_無情掠食者的刻印",
   "hasAwakening": true,
-  "awakenedStats": {
-   "dmgPct": 55
-  },
+  "awakenedStats": {},
   "passiveStats": {
    "dmgPct": 21
   }
@@ -1795,9 +1787,7 @@ const RUNES = [
   },
   "desc": "對敵人造成的破防傷害增加30%，無防備傷害增加18%。",
   "uniqueId": "u_狂暴的刻印",
-  "passiveStats": {
-   "dmgPct": 48
-  },
+  "passiveStats": {},
   "awakenedStats": {}
  },
  {
@@ -1864,9 +1854,7 @@ const RUNES = [
   },
   "desc": "對持有元素持續傷害的敵人造成的傷害增加16%，對敵人造成的無防備傷害增加16%。 裝備強化至 +10、+15 時，對敵人造成的傷害分別額外增加3%。",
   "uniqueId": "u_吞噬世界惡意的刻印",
-  "passiveStats": {
-   "dmgPct": 32
-  },
+  "passiveStats": {},
   "awakenedStats": {}
  },
  {
@@ -1953,7 +1941,9 @@ const RUNES = [
   },
   "desc": "戰鬥中，每5秒使攻擊力在5秒內增加10% ~ 30%。 裝備強化至 +15 時，攻擊力增加的最大值變更為40%。",
   "uniqueId": "u_無名混沌的刻印",
-  "passiveStats": {},
+  "passiveStats": {
+   "atkPct": 10
+  },
   "awakenedStats": {}
  },
  {
@@ -1972,9 +1962,7 @@ const RUNES = [
   "passiveStats": {
    "atkPct": 5.5
   },
-  "awakenedStats": {},
-  "stackable": true,
-  "maxLayers": 5
+  "awakenedStats": {}
  },
  {
   "id": "c59115336",
@@ -2059,7 +2047,9 @@ const RUNES = [
   },
   "desc": "攻擊擁有持續傷害：創傷的敵人時，攻擊力在5秒內增加20%。（冷卻時間:3秒）",
   "uniqueId": "u_切割的刻印",
-  "passiveStats": {},
+  "passiveStats": {
+   "atkPct": 20
+  },
   "awakenedStats": {}
  },
  {
@@ -2227,9 +2217,7 @@ const RUNES = [
   "passiveStats": {
    "atkPct": 10
   },
-  "awakenedStats": {},
-  "stackable": true,
-  "maxLayers": 8
+  "awakenedStats": {}
  },
  {
   "id": "c955969609",
@@ -2385,12 +2373,8 @@ const RUNES = [
   },
   "desc": "強擊、連擊、無防備、暴擊、追擊攻擊時，8秒期間攻擊力增加4.5%，該效果最多可疊加5次。每層攻擊力增加效果的持續時間各自獨立計算。",
   "uniqueId": "u_指揮官的刻印",
-  "passiveStats": {
-   "atkPct": 4.5
-  },
-  "awakenedStats": {},
-  "stackable": true,
-  "maxLayers": 5
+  "passiveStats": {},
+  "awakenedStats": {}
  },
  {
   "id": "c492981333",
@@ -2423,7 +2407,9 @@ const RUNES = [
   },
   "desc": "攻擊時，追加打擊機率在15秒期間內增加8%。將持有的所有充電轉換為電力，並根據轉換的電力數值 × 0.09%額外增加追加打擊機率。（冷卻時間:15秒） 在持有50以上電力的狀態下使用覺醒或終極技時，進入過載狀態。攻擊命中時會發生造成先行打擊30%傷害的追加攻擊，每秒消耗50電力。當電力低於50時，立即結束過載。",
   "uniqueId": "u_搖曳火焰的刻印",
-  "passiveStats": {},
+  "passiveStats": {
+   "chasePct": 8
+  },
   "awakenedStats": {}
  },
  {
@@ -2455,7 +2441,9 @@ const RUNES = [
   },
   "desc": "積累:追加打擊攻擊命中6次時，下次攻擊命中時造成5.6倍基準傷害的傷害，並且自身攻擊力在10秒內增加12%。（冷卻時間:4秒）",
   "uniqueId": "u_木鹿的刻印",
-  "passiveStats": {},
+  "passiveStats": {
+   "atkPct": 12
+  },
   "awakenedStats": {}
  },
  {
@@ -2471,9 +2459,7 @@ const RUNES = [
   },
   "desc": "攻擊時，對目標造成25.4倍基準傷害的傷害。此外，當目標處於無防備狀態時，對目標施加弱化效果：防具破壞，在10秒期間內使其受到的傷害增加10%。（冷卻時間:10秒） 防具破壞不會重複適用。",
   "uniqueId": "u_楔子的刻印",
-  "passiveStats": {
-   "dmgPct": 10
-  },
+  "passiveStats": {},
   "awakenedStats": {}
  },
  {
@@ -2559,7 +2545,9 @@ const RUNES = [
   },
   "desc": "積累:暴擊攻擊命中6次時，下次攻擊命中時造成4.5倍基準傷害的傷害，自身攻擊力在10秒期間內增加12%。（冷卻時間:3秒）",
   "uniqueId": "u_水晶花瓣的刻印",
-  "passiveStats": {},
+  "passiveStats": {
+   "atkPct": 12
+  },
   "awakenedStats": {}
  },
  {
@@ -2772,8 +2760,7 @@ const RUNES = [
   "desc": "攻擊力增加6%。命中無防備狀態的敵人時，10秒期間對敵人造成的傷害增加28%。",
   "uniqueId": "u_粉碎的刻印",
   "passiveStats": {
-   "atkPct": 6,
-   "dmgPct": 28
+   "atkPct": 6
   },
   "awakenedStats": {}
  },
@@ -2871,6 +2858,7 @@ const RUNES = [
   "desc": "攻擊時，暴擊率在15秒期間內增加8%。將持有的所有充電轉換為電力，並根據轉換的電力數值 × 0.09%額外增加暴擊率。（冷卻時間:15秒） 在持有50以上電力的狀態下使用覺醒或終極技時，進入過載狀態。暴擊傷害增加32%，每秒消耗50電力。當電力低於50時，立即結束過載狀態。",
   "uniqueId": "u_蒼白閃光的刻印",
   "passiveStats": {
+   "critRate": 8,
    "critDmg": 32
   },
   "awakenedStats": {}
@@ -2891,9 +2879,7 @@ const RUNES = [
   "passiveStats": {
    "dmgPct": 2.2
   },
-  "awakenedStats": {},
-  "stackable": true,
-  "maxLayers": 10
+  "awakenedStats": {}
  },
  {
   "id": "c631207095",
@@ -3013,7 +2999,9 @@ const RUNES = [
   },
   "desc": "攻擊時技能使用速度、攻擊速度、施法及蓄力速度在15秒期間內增加6%。將持有的所有充電轉換為電力，並根據轉換的電力數值 × 0.06%額外增加技能使用速度、攻擊速度、施法及蓄力速度。（冷卻時間:15秒） 在持有100以上電力的狀態下使用覺醒或終極技時，進入過載狀態。攻擊命中時，向目標方向釋放電力造成7.6倍基準傷害的傷害並消耗100電力。當電力低於100時立即結束過載。",
   "uniqueId": "u_迴響雷鳴的刻印",
-  "passiveStats": {},
+  "passiveStats": {
+   "castSpd": 6
+  },
   "awakenedStats": {}
  },
  {
@@ -3029,7 +3017,9 @@ const RUNES = [
   },
   "desc": "攻擊擁有持續傷害：灼燒的敵人時，暴擊率在5秒內增加14%。（冷卻時間:3秒）",
   "uniqueId": "u_野火的刻印",
-  "passiveStats": {},
+  "passiveStats": {
+   "critRate": 14
+  },
   "awakenedStats": {}
  },
  {
@@ -3045,9 +3035,7 @@ const RUNES = [
   },
   "desc": "破防技能造成的傷害增加24%。此外，對敵人造成的破防傷害增加24%，無防備傷害增加24%。",
   "uniqueId": "u_鉤爪的刻印",
-  "passiveStats": {
-   "dmgPct": 72
-  },
+  "passiveStats": {},
   "awakenedStats": {}
  },
  {
@@ -3099,7 +3087,9 @@ const RUNES = [
   },
   "desc": "攻擊擁有持續傷害：冰凍的敵人時，追擊機率在5秒內增加16%。（冷卻時間:3秒）",
   "uniqueId": "u_雪山的刻印",
-  "passiveStats": {},
+  "passiveStats": {
+   "chasePct": 16
+  },
   "awakenedStats": {}
  },
  {
@@ -3115,7 +3105,9 @@ const RUNES = [
   },
   "desc": "攻擊時，對敵人造成的傷害在15秒期間內增加9%。將持有的所有充電轉換為電力，並根據轉換的電力數值 × 0.09%，對敵人造成的傷害額外增加。（冷卻時間:15秒） 在持有100以上電力的狀態下使用覺醒或終極技時，進入過載狀態。攻擊命中時，朝目標方向揮舞鎖鏈造成7.6倍基準傷害的傷害並消耗100電力。當電力低於100時，過載狀態立即結束。",
   "uniqueId": "u_雷電之鞭的刻印",
-  "passiveStats": {},
+  "passiveStats": {
+   "dmgPct": 9
+  },
   "awakenedStats": {}
  },
  {
@@ -3163,11 +3155,11 @@ const RUNES = [
   },
   "desc": "累積:每次攻擊命中時，在8秒內對敵人造成的傷害增加1.4%。該效果最多可疊加16次，每層持續時間獨立計算。",
   "uniqueId": "u_黃昏的刻印",
-  "passiveStats": {
+  "passiveStats": {},
+  "awakenedStats": {},
+  "stackStats": {
    "dmgPct": 1.4
   },
-  "awakenedStats": {},
-  "stackable": true,
   "maxLayers": 16
  },
  {
@@ -3202,7 +3194,11 @@ const RUNES = [
   "desc": "累積:每次使用技能時，攻擊力在10秒內增加3.5%。該效果最多可疊加6次，持續時間各層獨立計算。",
   "uniqueId": "u_黎明的刻印",
   "passiveStats": {},
-  "awakenedStats": {}
+  "awakenedStats": {},
+  "stackStats": {
+   "atkPct": 3.5
+  },
+  "maxLayers": 6
  },
  {
   "id": "c1601678327",
@@ -3217,13 +3213,13 @@ const RUNES = [
   },
   "desc": "累積:使用終極技時，直到戰鬥結束攻擊力增加0.6%，暴擊率增加0.6%，對敵人造成的傷害增加0.6%。此效果最多可疊加30次。",
   "uniqueId": "u_黑暗預兆的刻印",
-  "passiveStats": {
+  "passiveStats": {},
+  "awakenedStats": {},
+  "stackStats": {
    "atkPct": 0.6,
    "critRate": 0.6,
    "dmgPct": 0.6
   },
-  "awakenedStats": {},
-  "stackable": true,
   "maxLayers": 30
  },
  {
@@ -3376,9 +3372,7 @@ const RUNES = [
   "passiveStats": {
    "dmgPct": 2
   },
-  "awakenedStats": {},
-  "stackable": true,
-  "maxLayers": 12
+  "awakenedStats": {}
  },
  {
   "id": "c277099715",
@@ -3425,9 +3419,7 @@ const RUNES = [
   },
   "desc": "對持有持續傷害：中毒、創傷的敵人造成的傷害增加12%，對無防備的敵人造成的傷害增加5%。(盜賊系職業專用)",
   "uniqueId": "u_冷酷勝負師的刻印",
-  "passiveStats": {
-   "dmgPct": 17
-  },
+  "passiveStats": {},
   "awakenedStats": {}
  },
  {
@@ -3527,9 +3519,7 @@ const RUNES = [
   },
   "desc": "對持有持續傷害：中毒、創傷的敵人造成的傷害增加12%，對無防備的敵人造成的傷害增加5%。(盜賊系職業專用)",
   "uniqueId": "u_原型：冷酷勝負師的刻印",
-  "passiveStats": {
-   "dmgPct": 17
-  },
+  "passiveStats": {},
   "awakenedStats": {}
  },
  {
@@ -3738,9 +3728,7 @@ const RUNES = [
   "passiveStats": {
    "dmgPct": 3
   },
-  "awakenedStats": {},
-  "stackable": true,
-  "maxLayers": 3
+  "awakenedStats": {}
  },
  {
   "id": "c1614004718",
@@ -3844,10 +3832,12 @@ const RUNES = [
   "desc": "強擊命中時，攻擊力增加3%，該效果最多可疊加3次。達到3 層時，消耗所有層數，5秒期間內攻擊力增加20%。",
   "uniqueId": "u_岩石巨人的刻印",
   "passiveStats": {
-   "atkPct": 23
+   "atkPct": 20
   },
   "awakenedStats": {},
-  "stackable": true,
+  "stackStats": {
+   "atkPct": 3
+  },
   "maxLayers": 3
  },
  {
@@ -3949,12 +3939,8 @@ const RUNES = [
   },
   "desc": "攻擊命中時，賦予目標弱化效果：毀滅烙印，每1秒造成0.9倍基準傷害的闇影傷害，持續8秒。毀滅烙印只能賦予給單一目標。每當毀滅烙印結束時，下一個毀滅烙印的傷害量增加 10%，該效果最多可疊加10次。持有共鳴水晶的刻印時，將獲得初始5層疊加。",
   "uniqueId": "u_毀滅烙印的刻印",
-  "passiveStats": {
-   "dmgPct": 10
-  },
-  "awakenedStats": {},
-  "stackable": true,
-  "maxLayers": 10
+  "passiveStats": {},
+  "awakenedStats": {}
  },
  {
   "id": "c706611612",
@@ -4072,9 +4058,7 @@ const RUNES = [
   "passiveStats": {
    "dmgPct": 1.6
   },
-  "awakenedStats": {},
-  "stackable": true,
-  "maxLayers": 10
+  "awakenedStats": {}
  },
  {
   "id": "c1407202498",
@@ -4326,9 +4310,7 @@ const RUNES = [
   "passiveStats": {
    "dmgPct": 5
   },
-  "awakenedStats": {},
-  "stackable": true,
-  "maxLayers": 3
+  "awakenedStats": {}
  },
  {
   "id": "c800863866",
@@ -4362,9 +4344,7 @@ const RUNES = [
   "passiveStats": {
    "dmgPct": 3
   },
-  "awakenedStats": {},
-  "stackable": true,
-  "maxLayers": 3
+  "awakenedStats": {}
  },
  {
   "id": "c1489689432",
@@ -4415,9 +4395,7 @@ const RUNES = [
   },
   "desc": "命中無防備狀態的敵人時，5秒期間技能施放速度和攻擊速度增加40%。",
   "uniqueId": "u_風暴的刻印",
-  "passiveStats": {
-   "atkSpd": 40
-  },
+  "passiveStats": {},
   "awakenedStats": {}
  },
  {
@@ -4449,11 +4427,11 @@ const RUNES = [
   },
   "desc": "每次使用技能時，5秒期間內攻擊力增加 3.5%，該效果最多可疊加4次。",
   "uniqueId": "u_魔力激流的刻印",
-  "passiveStats": {
+  "passiveStats": {},
+  "awakenedStats": {},
+  "stackStats": {
    "atkPct": 3.5
   },
-  "awakenedStats": {},
-  "stackable": true,
   "maxLayers": 4
  },
  {
@@ -7275,15 +7253,18 @@ function scoreBuildFast(build, condition) {
       totals.atkPct += r.jobLevelScaling.base + Math.min(r.jobLevelScaling.max, Math.floor(curJobLevel / r.jobLevelScaling.step)) * r.jobLevelScaling.per;
       continue;
     }
-    const scale = r.stackable ? curStackRatio * (r.maxLayers || 1) : 1;
     const passive = r.passiveStats || {};
-    for (const k in passive) if (k in totals) totals[k] += Math.round(passive[k] * scale * 10) / 10;
+    for (const k in passive) if (k in totals) totals[k] += passive[k];
+    if (r.stackStats) {
+      const stackScale = curStackRatio * (r.maxLayers || 1);
+      for (const k in r.stackStats) if (k in totals) totals[k] += Math.round(r.stackStats[k] * stackScale * 10) / 10;
+    }
     const awakeningActive = condition === "awakened" &&
       ((r.slot === "emblem" && r.hasAwakening) ||
        (r.slot === "armor" && r.requiresAwakening && hasEmblemAwakening));
     if (awakeningActive) {
       const awakened = r.awakenedStats || {};
-      for (const k in awakened) if (k in totals) totals[k] += Math.round(awakened[k] * scale * 10) / 10;
+      for (const k in awakened) if (k in totals) totals[k] += awakened[k];
     }
   }
   if (valid.some(r => r.needsStarLink) && valid.some(r => r.hasStarLink)) {
@@ -7318,13 +7299,13 @@ function findOptimalBuildForJob(job, condition) {
       v[0] = r.jobLevelScaling.base + Math.min(r.jobLevelScaling.max, Math.floor(curJobLevel / r.jobLevelScaling.step)) * r.jobLevelScaling.per;
       return v;
     }
-    const scale = r.stackable ? curStackRatio * (r.maxLayers || 1) : 1;
-    const add = stats => {
+    const add = (stats, scale) => {
       if (!stats) return;
       KEYS.forEach((k, i) => { if (stats[k]) v[i] += Math.round(stats[k] * scale * 10) / 10; });
     };
-    add(r.passiveStats);
-    if (awakeningActive) add(r.awakenedStats);
+    add(r.passiveStats, 1);
+    if (r.stackStats) add(r.stackStats, curStackRatio * (r.maxLayers || 1));
+    if (awakeningActive) add(r.awakenedStats, 1);
     return v;
   }
   function scoreVector(v, starLink) {
@@ -7697,16 +7678,21 @@ function evaluateBuild(build, condition) {
       return;
     }
 
-    const scale = r.stackable ? curStackRatio * (r.maxLayers || 1) : 1;
     Object.keys(r.passiveStats || {}).forEach(k => {
-      totals[k] = (totals[k] || 0) + Math.round(r.passiveStats[k] * scale * 10) / 10;
+      totals[k] = (totals[k] || 0) + r.passiveStats[k];
     });
-    if (awakeningActive) {
-      Object.keys(r.awakenedStats || {}).forEach(k => {
-        totals[k] = (totals[k] || 0) + Math.round(r.awakenedStats[k] * scale * 10) / 10;
+    if (r.stackStats) {
+      const stackScale = curStackRatio * (r.maxLayers || 1);
+      Object.keys(r.stackStats).forEach(k => {
+        totals[k] = (totals[k] || 0) + Math.round(r.stackStats[k] * stackScale * 10) / 10;
       });
     }
-    const suffix = r.stackable ? `（疊層達成率 ${Math.round(curStackRatio * 100)}%）` : "";
+    if (awakeningActive) {
+      Object.keys(r.awakenedStats || {}).forEach(k => {
+        totals[k] = (totals[k] || 0) + r.awakenedStats[k];
+      });
+    }
+    const suffix = r.stackStats ? `（疊層達成率 ${Math.round(curStackRatio * 100)}%，上限 ${r.maxLayers} 層）` : "";
     effectLogs.push({ text: `【${slot.label}】${r.name}${suffix}：${r.desc}`, ignored: false });
   });
 
