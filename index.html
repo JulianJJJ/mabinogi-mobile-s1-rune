@@ -171,7 +171,7 @@
 
 <header>
   <div>
-    <h1>瑪奇M 符文模擬器<span class="badge-s1">S1 圖鑑資料版 v8.3.3</span></h1>
+    <h1>瑪奇M 符文模擬器<span class="badge-s1">S1 圖鑑資料版 v8.3.4</span></h1>
     <div style="font-size:11px; color:#94a3b8; margin-top:2px;">作者：<span style="color:#38bdf8; font-weight:600;">佛格斯殺手</span></div>
   </div>
   <div style="display:flex; gap:6px;">
@@ -199,7 +199,7 @@
       </div>
       <div id="shareBox" class="hidden" style="background:#0f172a; border:1px solid var(--primary); border-radius:10px; padding:10px; margin-bottom:10px;">
         <div style="font-size:12px; color:#34d399; font-weight:700; margin-bottom:6px;" id="shareBoxTitle"></div>
-        <textarea id="shareCodeInput" aria-label="配置分享碼" rows="4" style="width:100%; border-radius:8px; border:1px solid var(--border); background:#1e293b; color:#f8fafc; font-size:12px; padding:8px; font-family:monospace;" placeholder="請貼上朋友傳來的配置碼（MABI2:...）"></textarea>
+        <textarea id="shareCodeInput" aria-label="配置分享碼" rows="4" style="width:100%; border-radius:8px; border:1px solid var(--border); background:#1e293b; color:#f8fafc; font-size:12px; padding:8px; font-family:monospace;" placeholder="請貼上朋友傳來的配置碼（MABI3:...）"></textarea>
         <div id="exportBtnRow" class="row-2" style="margin-top:6px;">
           <button type="button" class="btn-sm btn-accent" id="btnCopyShare" style="width:100%; font-weight:700;">📋 一鍵全選複製</button>
           <button type="button" class="btn-sm" id="btnCloseShare1" style="width:100%;">關閉</button>
@@ -7883,31 +7883,49 @@ function recalculate() {
     : `<li>尚未選擇任何符文</li>`;
 }
 
+const SHARE_DATA_VERSION = 3; // bump when RUNES order/content changes
 function encodeCompactCode(build) {
-  // V2 uses stable rune IDs (not array positions) and carries the advanced
-  // settings that affect the displayed estimate.
-  const payload = {
-    v: 2,
-    j: build.job,
-    e: build.equipped,
-    s: {
-      condition: appState.condition,
-      chasePoints: appState.chasePoints,
-      jobLevel: appState.jobLevel,
-      stackRatio: appState.stackRatio,
-      baseCritRate: appState.baseCritRate,
-      baseCritDmg: appState.baseCritDmg
-    }
-  };
-  const bytes = new TextEncoder().encode(JSON.stringify(payload));
-  let bin = "";
-  bytes.forEach(b => { bin += String.fromCharCode(b); });
-  const b64url = btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
-  return "MABI2:" + b64url;
+  // V3 short code: job(1) + 10 rune indices(2 each, base36) + settings(5).
+  // Indices refer to the current RUNES order, guarded by SHARE_DATA_VERSION.
+  const b36 = (n, len) => Math.max(0, Math.min(36 ** len - 1, Math.round(n))).toString(36).toUpperCase().padStart(len, "0");
+  const jobIdx = Math.max(0, JOB_LIST.indexOf(build.job));
+  const runeIdx = new Map(RUNES.map((r, i) => [r.id, i + 1])); // 0 = empty
+  let code = b36(jobIdx, 1);
+  SLOTS.forEach(slot => { code += b36(runeIdx.get(build.equipped[slot.key]) || 0, 2); });
+  const stackBucket = Math.round(Math.max(0, Math.min(1, appState.stackRatio)) * 10);
+  code += (appState.condition === "awakened" ? "1" : "0");
+  code += b36(stackBucket, 1);
+  code += b36(Math.round(appState.jobLevel / 50), 1);
+  code += b36(appState.baseCritRate, 2);
+  code += b36(Math.round(appState.baseCritDmg / 10), 1);
+  code += b36(Math.round(appState.chasePoints / 100), 2);
+  return `MABI${SHARE_DATA_VERSION}:` + code;
 }
 
 function decodeSharePayload(raw) {
   const trimmed = (raw || "").trim();
+  const v3Match = trimmed.match(/MABI3:[0-9A-Z]{29}/i);
+  if (v3Match) {
+    const payload = v3Match[0].slice(6).toUpperCase();
+    const job = JOB_LIST[parseInt(payload[0], 36)] || "大劍戰士";
+    const equipped = {};
+    SLOTS.forEach((slot, i) => {
+      const idx = parseInt(payload.slice(1 + i * 2, 3 + i * 2), 36);
+      equipped[slot.key] = (idx > 0 && RUNES[idx - 1]) ? RUNES[idx - 1].id : "";
+    });
+    return {
+      j: job,
+      e: equipped,
+      s: {
+        condition: payload[21] === "1" ? "awakened" : "normal",
+        stackRatio: parseInt(payload[22], 36) / 10,
+        jobLevel: parseInt(payload[23], 36) * 50,
+        baseCritRate: parseInt(payload.slice(24, 26), 36),
+        baseCritDmg: parseInt(payload[26], 36) * 10,
+        chasePoints: parseInt(payload.slice(27, 29), 36) * 100
+      }
+    };
+  }
   const v2Match = trimmed.match(/MABI2:[A-Za-z0-9_-]+/);
   if (v2Match) {
     let b64 = v2Match[0].slice("MABI2:".length).replace(/-/g, "+").replace(/_/g, "/");
@@ -8081,7 +8099,7 @@ function importBuildCode() {
     syncUIFromState();
     alert(`已成功匯入「${imported.job}」的配置到套裝 ${appState.activePreset}！`);
   } catch (err) {
-    alert("匯入失敗：請確認有完整複製到 MABI2:... 開頭的配置碼。");
+    alert("匯入失敗：請確認有完整複製到 MABI3:... 開頭的配置碼。");
   }
 }
 
