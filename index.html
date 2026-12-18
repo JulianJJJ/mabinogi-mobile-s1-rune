@@ -171,7 +171,7 @@
 
 <header>
   <div>
-    <h1>瑪奇M 符文模擬器<span class="badge-s1">S1 圖鑑資料版 v8.4.5</span></h1>
+    <h1>瑪奇M 符文模擬器<span class="badge-s1">S1 圖鑑資料版 v8.4.6</span></h1>
     <div style="font-size:11px; color:#94a3b8; margin-top:2px;">作者：<span style="color:#38bdf8; font-weight:600;">佛格斯殺手</span></div>
   </div>
   <div style="display:flex; gap:6px;">
@@ -7652,6 +7652,7 @@ const COMMUNITY_PRESETS = {
   "魔法師": { weapon: "霜風+", emblem: "大魔法師", armorCore: ["壓倒性力量", "細膩手法", "執念+"], armorAlt: ["古代守護者", "黃昏", "不死"], acc: ["隕石+", "雷鳴+", "霜刺+"], note: "徽章大魔法師或遙遠之光；神話非必要。", confidence: "中高" },
   "火焰術士": { weapon: "劍舞+", emblem: "遙遠之光", armorCore: ["細膩手法", "壓倒性力量"], armorAlt: ["野火", "古代守護者", "黃昏", "吞噬世界惡意"], acc: ["噴發+", "灰燼+", "火柱+"], note: "神話吞噬世界惡意首選。", confidence: "中高" },
   "冰霜術士": { weapon: "劍舞+", emblem: "遙遠之光", armorCore: ["壓倒性力量", "細膩手法", "鉤爪+", "突擊隊長+", "雪山"], armorAlt: [], acc: ["冰川+", "冰劍+", "北風+"], note: "無必拿神話。", confidence: "高" },
+  "暗黑術士": { weapon: "劍舞+", emblem: "遙遠之光", armorCore: ["壓倒性力量", "細膩手法", "黃昏", "不死"], armorAlt: ["古代守護者", "盲眼預言者"], acc: ["束縛+", "狂氣+", "墮落+"], note: "台服 2026-12-16 開放；武器劍舞+（首領）或破壞者+/結晶；防具第五格來源未列，替代池為通用填補；已砍台服未開團本防具（蒼白閃光/搖曳火焰）。", confidence: "中", source: "nipponhashi 暗黑術士台服 S1 配裝頁 2026-12-17，韓服 S1 使用率為主" },
   "電擊術士": { weapon: "結晶", emblem: "遙遠之光", armorCore: ["壓倒性力量", "細膩手法"], armorAlt: ["古代守護者", "黃昏", "不死"], acc: ["雷霆+", "導管+", "閃光+"], note: "拚上限武器烈焰；神話推薦查不到。", confidence: "中" },
   "祭司": { weapon: "霜風+", emblem: "遙遠之光", armorCore: ["細膩手法", "壓倒性力量"], armorAlt: ["咒文繩結", "不死", "古代守護者", "執念+"], acc: ["連結+", "聖戰+", "審判+"], note: "高點暴君＋永恆＋大魔法師；無神話霜風+＋遙遠之光完整。", confidence: "中" },
   "治癒師": { weapon: "劍舞+", emblem: "遙遠之光", armorCore: ["細膩手法", "壓倒性力量"], armorAlt: ["盲眼預言者", "古代守護者", "神聖敕令", "咒文繩結", "封閉命運"], acc: ["光輪+", "波浪+", "開花+"], note: "神話封閉的命運首選。", confidence: "中" },
@@ -7675,7 +7676,7 @@ function applyCommunityPreset() {
     alert(`「${job}」目前沒有社群推薦預設（台服未開放或資料不足），不硬湊。`);
     return;
   }
-  if (!confirm(`要用社群推薦配裝覆寫目前的套裝 ${appState.activePreset}（${job}）嗎？\n來源：nipponhashi 職業配裝頁 2026-12-08，使用率多為韓服 S1 統計。`)) return;
+  if (!confirm(`要用社群推薦配裝覆寫目前的套裝 ${appState.activePreset}（${job}）嗎？\n來源：${preset.source || "nipponhashi 職業配裝頁 2026-12-08，使用率多為韓服 S1 統計"}。`)) return;
   const armorNames = [...preset.armorCore, ...preset.armorAlt].slice(0, 5);
   const equipped = {};
   const weapon = findRuneByShortName(preset.weapon, "weapon");
@@ -7695,7 +7696,7 @@ function applyCommunityPreset() {
   if (noteEl) {
     noteEl.textContent = `社群推薦（${job}，信心${preset.confidence}）：防具核心 ${preset.armorCore.join("、")}` +
       (preset.armorAlt.length ? `；替代池 ${preset.armorAlt.join("、")}（缺格已用替代池前順位填入）` : "") +
-      `。${preset.note} 來源：nipponhashi 2026-12-08，韓服使用率為主。指數未量化覺醒覆蓋與飾品技能變更，勿用指數排名社群配裝。`;
+      `。${preset.note} 來源：${preset.source || "nipponhashi 2026-12-08，韓服使用率為主"}。指數未量化覺醒覆蓋與飾品技能變更，勿用指數排名社群配裝。`;
     noteEl.style.display = "block";
   }
   syncUIFromState();
